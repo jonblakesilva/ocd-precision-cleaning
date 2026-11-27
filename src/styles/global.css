@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+
+@theme {
+  /* Typography */
+  --font-sans:
+    "DM Sans Variable", "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading:
+    "Space Grotesk Variable", "Bricolage Grotesque Variable", "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Primary: O.C.D. Charcoal ──
+     Used for: dark sections, headings, nav backgrounds, footer */
+  --color-primary-50: #F6F6F6;
+  --color-primary-100: #ECECEC;
+  --color-primary-200: #D9D9D9;
+  --color-primary-300: #B8B8B8;
+  --color-primary-400: #8C8C8C;
+  --color-primary-500: #5F6368;
+  --color-primary-600: #454545;
+  --color-primary-700: #333333;
+  --color-primary-800: #2B2B2B;
+  --color-primary-900: #161616;
+
+  /* ── Accent: O.C.D. Yellow (#F4C400). Buttons on yellow use dark text. ──
+     Used for: CTA buttons, badges, highlights, hover states */
+  --color-accent-50: #FFFBE6;
+  --color-accent-100: #FFF4BF;
+  --color-accent-200: #FFE980;
+  --color-accent-300: #FFDD40;
+  --color-accent-400: #F9CF1A;
+  --color-accent-500: #F4C400;
+  --color-accent-600: #DDB100;
+  --color-accent-700: #8A6D00;
+  --color-accent-800: #6B5500;
+  --color-accent-900: #4D3D00;
+
+  /* ── Neutral: Warm Gray ── */
+  --color-neutral-50:  #FAFAF9;
+  --color-neutral-100: #F5F5F4;
+  --color-neutral-200: #E7E5E4;
+  --color-neutral-300: #D6D3D1;
+  --color-neutral-400: #A8A29E;
+  --color-neutral-500: #78716C;
+  --color-neutral-600: #57534E;
+  --color-neutral-700: #44403C;
+  --color-neutral-800: #292524;
+  --color-neutral-900: #1C1917;
+
+  /* ── Functional ── */
+  --color-success:       #16A34A;
+  --color-success-light: #F0FDF4;
+  --color-warning:       #D97706;
+  --color-warning-light: #FFFBEB;
+  --color-error:         #DC2626;
+  --color-error-light:   #FEF2F2;
+
+  /* ── Radii ── */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-2xl: 24px;
+
+  /* ── Shadows ── */
+  --shadow-card:       0 1px 3px 0 rgb(0 0 0 / 0.10), 0 1px 2px -1px rgb(0 0 0 / 0.10);
+  --shadow-card-hover: 0 10px 25px -5px rgb(0 0 0 / 0.15), 0 8px 10px -6px rgb(0 0 0 / 0.10);
+  --shadow-nav:        0 4px 20px rgb(0 0 0 / 0.10);
+  --shadow-glow:       0 0 0 3px rgb(244 196 0 / 0.35);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-neutral-200, currentColor);
+  }
+
+  body {
+    color: var(--color-neutral-900);
+    background-color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-primary-900);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  a { text-decoration: none; }
+}
+
+/* ── Keyframes ──────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes countUp {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Hero entrance animations */
+.hero-1 { animation: fadeUp  0.7s ease 0.10s both; }
+.hero-2 { animation: fadeUp  0.7s ease 0.25s both; }
+.hero-3 { animation: fadeUp  0.7s ease 0.40s both; }
+.hero-4 { animation: fadeUp  0.7s ease 0.55s both; }
+.hero-5 { animation: fadeUp  0.7s ease 0.70s both; }
+.hero-card { animation: scaleIn 0.6s ease 0.35s both; }
+
+/* ── Sticky Nav ─────────────────────────────────────────── */
+#site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: white;
+  transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+#site-nav.scrolled {
+  box-shadow: var(--shadow-nav);
+}
+
+/* ── Performance ────────────────────────────────────────── */
+img { content-visibility: auto; }
+
+/* Lucide icons inside a hovered card (.group) get a small springy nudge. */
+.group svg[data-icon] { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.group:hover svg[data-icon] { transform: scale(1.12) rotate(-6deg); }
+@media (prefers-reduced-motion: reduce) { .group:hover svg[data-icon] { transform: none; } }
+
+/* ── Premium finish ─────────────────────────────────────── */
+/* Buttons on the accent color use dark text: white on amber or orange fails contrast. */
+:is(a, button).bg-accent-500 { color: var(--color-neutral-900); }
+:is(a, button).bg-accent-500 svg { color: inherit; }
+
+/* Keyboard focus is always visible. */
+:focus-visible { outline: 2px solid var(--color-accent-500); outline-offset: 3px; }
+
+/* Hero glow: a soft light from the primary color, never a flat slab. */
+.hero-glow {
+  background-image:
+    radial-gradient(60rem 36rem at 85% -10%, color-mix(in srgb, var(--color-primary-600) 55%, transparent), transparent 60%),
+    radial-gradient(40rem 28rem at -10% 110%, color-mix(in srgb, var(--color-accent-500) 9%, transparent), transparent 60%);
+}
+
+/* Soft lift for cards that link somewhere. */
+.card-lift { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease; }
+.card-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
+.card-lift:active { transform: translateY(-1px) scale(0.99); }
+@media (prefers-reduced-motion: reduce) { .card-lift, .card-lift:hover { transform: none; } }

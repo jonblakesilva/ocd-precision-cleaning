@@ -1,0 +1,52 @@
+{
+  "name": "ocd-precision-cleaning",
+  "type": "module",
+  "version": "3.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check-placeholders": "node scripts/check-placeholders.js",
+    "audit": "node scripts/seo-audit.js",
+    "open-items": "node scripts/open-items.js",
+    "gen-images": "node scripts/generate-images.js",
+    "speed": "node scripts/speed-check.js",
+    "check-live": "node scripts/check-live.js",
+    "images": "node scripts/optimize-images.js",
+    "niche": "node scripts/use-niche.js",
+    "deploy": "astro build && wrangler deploy",
+    "cf-preview": "astro build && wrangler dev"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.1",
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/bricolage-grotesque": "^5.2.5",
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/outfit": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@iconify-json/bx": "^1.2.2",
+    "@iconify-json/lucide": "^1.2.125",
+    "@iconify-json/simple-icons": "^1.2.28",
+    "@iconify-json/uil": "^1.2.3",
+    "@tailwindcss/typography": "^0.5.16",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.4.2",
+    "astro-icon": "^1.2.0",
+    "astro-navbar": "^2.3.9",
+    "astro-seo": "^1.2.0",
+    "motion": "^14.6.0",
+    "sharp": "^0.33.5",
+    "tailwindcss": "^4.3.3"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.169.0"
+  }
+}

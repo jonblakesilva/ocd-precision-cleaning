@@ -1,0 +1,23 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import Cta from "@/components/cta.astro";
+import { Icon } from "astro-icon/components";
+import { business } from "@/config/business";
+const points = ["Professional service on every visit", "Detailed cleaning with real attention to detail", "Clear communication before, during and after", "Free quotes with no hidden fees or obligation", "A local, fully insured cleaning company"];
+---
+<Layout title="Our 24-Hour Reclean Promise" description="O.C.D. Precision Cleaning's satisfaction promise: if any area of your cleaning is not right, tell us within 24 hours and we will reclean it at no extra cost.">
+  <PageHeader eyebrow="Satisfaction Promise" title="Our 24-Hour Reclean Promise" subtitle="Your space matters. If something is not right, tell us so we can fix it." crumbs={[{ label: "Satisfaction Promise" }]} />
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="rounded-2xl bg-accent-50 ring-1 ring-accent-200 p-8">
+        <Icon name="lucide:badge-check" class="w-10 h-10 text-primary-900" />
+        <h2 class="font-heading text-2xl font-bold text-primary-900 mt-4">How it works</h2>
+        <p class="text-lg text-neutral-800 mt-3 leading-relaxed">If you are ever unhappy with any part of your recent cleaning, contact us at <a href={`tel:${business.phoneRaw}`} class="font-bold text-primary-900 underline">{business.phone}</a> within 24 hours. We will come back and reclean that area at no extra cost to you.</p>
+      </div>
+      <h2 class="font-heading text-2xl font-bold text-primary-900 mt-12">The O.C.D. Precision Promise</h2>
+      <ul class="mt-5 space-y-3">{points.map((p) => <li class="flex gap-3 text-neutral-700"><Icon name="lucide:circle-check" class="w-5 h-5 text-accent-700 shrink-0" />{p}</li>)}</ul>
+    </div>
+  </section>
+  <Cta />
+</Layout>

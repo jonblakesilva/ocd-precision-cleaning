@@ -1,0 +1,22 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import ReviewWidget from "@/components/reviewwidget.astro";
+import Cta from "@/components/cta.astro";
+import { business } from "@/config/business";
+---
+<Layout title="Customer Reviews" description={`Read real reviews of O.C.D. Precision Cleaning from customers in Fostoria, Findlay and Northwest Ohio. ${business.reviewSummary}.`}>
+  <PageHeader eyebrow="Reviews" title="What Our Customers Say" subtitle={`${business.reviewSummary}. Real feedback from homes and businesses we clean.`} crumbs={[{ label: "Reviews" }]} />
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-5">
+      <ReviewWidget minHeight={700} />
+      <div class="mt-12 rounded-2xl bg-primary-50 ring-1 ring-primary-100 p-8 text-center">
+        <h2 class="font-heading text-2xl font-bold text-primary-900">Have we cleaned for you?</h2>
+        <p class="text-neutral-600 mt-2">Tell your neighbors how we did. It takes a minute and helps a small local business a lot.</p>
+        <a href={business.reviewUrl} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center bg-accent-500 hover:bg-accent-600 text-neutral-900 font-bold px-7 py-3.5 rounded-xl">Leave a Google review</a>
+        {business.socials.facebook && <p class="text-sm mt-4"><a href={business.socials.facebook} target="_blank" rel="noopener noreferrer" class="text-accent-700 underline underline-offset-2">Or recommend us on Facebook</a></p>}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Layout>

@@ -1,0 +1,38 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import Cta from "@/components/cta.astro";
+
+// Real photos from O.C.D. jobs only. No stock or AI images on this page.
+const photos = [
+  { src: "/images/ocd-refrigerator-before-after-move-out-cleaning.webp", alt: "Refrigerator before and after a move-out cleaning in Northwest Ohio", cap: "Refrigerator, before and after" },
+  { src: "/images/ocd-bathtub-before-after-deep-cleaning.webp", alt: "Stained bathtub before and after a deep cleaning in Northwest Ohio", cap: "Bathtub, before and after" },
+  { src: "/images/ocd-bedroom-before-after-apartment-cleaning.webp", alt: "Cluttered apartment bedroom before and after cleaning in Northwest Ohio", cap: "Bedroom, before and after" },
+  { src: "/images/ocd-move-out-living-area-cleaning.webp", alt: "Open living area and kitchen after a move-out cleaning in Ohio", cap: "Move-out clean, open living area" },
+  { src: "/images/ocd-bathroom-deep-cleaning.webp", alt: "Bathroom vanity, toilet and tub after a deep cleaning in Ohio", cap: "Bathroom deep clean" },
+  { src: "/images/ocd-kitchen-deep-cleaning.webp", alt: "Kitchen counters and stovetop after a deep cleaning in Northwest Ohio", cap: "Kitchen deep clean" },
+  { src: "/images/ocd-shower-tub-deep-cleaning.webp", alt: "Shower and tub after a deep cleaning by O.C.D. Precision Cleaning", cap: "Shower and tub deep clean" },
+  { src: "/images/ocd-bathtub-after-deep-cleaning.webp", alt: "Bright white bathtub after a deep cleaning in Northwest Ohio", cap: "Bathtub after a deep clean" },
+  { src: "/images/ocd-bathroom-vanity-shower-cleaning.webp", alt: "Bathroom vanity and glass shower cleaned in Northwest Ohio", cap: "Vanity and shower clean" },
+  { src: "/images/ocd-bathroom-detail-cleaning.webp", alt: "Bathroom detail cleaning of toilet and walls in Ohio", cap: "Bathroom detail clean" },
+  { src: "/images/ocd-move-out-room-cleaning.webp", alt: "Empty room after a move-out cleaning in Northwest Ohio", cap: "Move-out room clean" },
+  { src: "/images/ocd-kitchen-cabinets-move-out-cleaning.webp", alt: "Rental kitchen cabinets during a move-out cleaning in Ohio", cap: "Rental kitchen turnover" },
+  { src: "/images/ocd-carpet-vacuuming-residential-cleaning.webp", alt: "Team member vacuuming carpet during a residential cleaning in Ohio", cap: "Carpet vacuuming" },
+  { src: "/images/ocd-precision-cleaning-team-three-owners-nw-ohio.webp", alt: "The three owners of O.C.D. Precision Cleaning in Fostoria, Ohio", cap: "The O.C.D. team" },
+];
+---
+
+<Layout title="Cleaning Photos & Before and After" description="Real before and after photos from O.C.D. Precision Cleaning jobs: kitchens, bathrooms, move-outs and apartments across Fostoria, Findlay and Northwest Ohio.">
+  <PageHeader eyebrow="Gallery" title="Our Work, Before and After" subtitle="Real photos from our own cleaning jobs around Northwest Ohio." crumbs={[{ label: "Gallery" }]} />
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5 columns-1 sm:columns-2 lg:columns-3 gap-5 [&>figure]:mb-5">
+      {photos.map((p, i) => (
+        <figure class="break-inside-avoid rounded-2xl overflow-hidden ring-1 ring-neutral-200 bg-neutral-50">
+          <img src={p.src} alt={p.alt} width="1200" height="900" loading={i < 3 ? "eager" : "lazy"} class="w-full h-auto" />
+          <figcaption class="px-4 py-3 text-sm font-medium text-primary-900">{p.cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Layout>

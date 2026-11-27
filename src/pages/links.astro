@@ -1,0 +1,68 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import FormEmbed from "@/components/formembed.astro";
+import { Icon } from "astro-icon/components";
+import { business } from "@/config/business";
+
+const btn = "flex items-center justify-center gap-2 w-full font-bold text-lg py-4 rounded-2xl transition-colors text-center";
+const light = `${btn} bg-white hover:bg-neutral-100 text-primary-900`;
+const socials = [
+  { url: business.socials.facebook, icon: "simple-icons:facebook", label: "Facebook" },
+  { url: business.socials.instagram, icon: "simple-icons:instagram", label: "Instagram" },
+  { url: business.socials.tiktok, icon: "simple-icons:tiktok", label: "TikTok" },
+  { url: business.socials.youtube, icon: "simple-icons:youtube", label: "YouTube" },
+  { url: business.socials.google, icon: "simple-icons:google", label: "Google" },
+  { url: business.socials.nextdoor, icon: "simple-icons:nextdoor", label: "Nextdoor" },
+].filter((s) => s.url);
+---
+
+<Layout
+  title="Links"
+  description={`Book, call, text or learn more about ${business.name}.`}
+  noindex
+  minimal
+>
+  <div class="min-h-screen bg-primary-900 px-5 py-10">
+    <div class="max-w-md mx-auto">
+      <div class="text-center mb-8">
+        <div class="w-20 h-20 rounded-full bg-accent-500 text-neutral-900 font-heading font-bold text-3xl flex items-center justify-center mx-auto mb-4">
+          {business.name.charAt(0)}
+        </div>
+        <h1 class="font-heading text-2xl font-bold text-white">{business.name}</h1>
+        <p class="text-white/70 mt-2">{business.tagline}</p>
+      </div>
+
+      <div class="space-y-3">
+        <a href={business.bookingUrl} class={`${btn} bg-accent-500 hover:bg-accent-600 text-neutral-900`}>Book a free estimate</a>
+        <a href={`tel:${business.phoneRaw}`} class={light}>Call {business.phone}</a>
+        <a href={`sms:+1${business.phoneRaw}`} class={light}>Text us</a>
+        <a href="/quiz" class={light}>Take the 60-second quiz</a>
+        <a href={business.reviewUrl} target="_blank" rel="noopener noreferrer" class={light}>Leave a review</a>
+        <a href="/services" class={light}>Our services</a>
+        {business.storeUrl && (
+          <a href={business.storeUrl} target="_blank" rel="noopener noreferrer" class={light}>Visit our store</a>
+        )}
+      </div>
+
+      {socials.length > 0 && (
+        <div class="flex justify-center flex-wrap gap-3 mt-8">
+          {socials.map((s) => (
+            <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}
+              class="w-11 h-11 bg-white/10 hover:bg-accent-500 text-neutral-900 rounded-full flex items-center justify-center transition-colors">
+              <Icon name={s.icon} class="w-5 h-5" />
+            </a>
+          ))}
+        </div>
+      )}
+
+      <div class="bg-white rounded-2xl p-6 mt-10">
+        <h2 class="font-heading text-xl font-bold text-primary-900 mb-4">Send us a message</h2>
+        <FormEmbed slot="linksContactEmbed" />
+      </div>
+
+      <p class="text-center text-white/50 text-xs mt-8">
+        {business.name} &middot; {business.city}, {business.state}
+      </p>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,39 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import FormEmbed from "@/components/formembed.astro";
+import { Icon } from "astro-icon/components";
+import { business } from "@/config/business";
+const why = [
+  { icon: "lucide:heart-handshake", title: "Small, respectful team", desc: "We are a tight-knit crew that treats each other like family. You are part of the team, not a number." },
+  { icon: "lucide:trending-up", title: "Room to grow", desc: "As we grow, we promote from within. Hard workers move up." },
+  { icon: "lucide:sparkles", title: "Work that matters", desc: "There is real pride in leaving a home or business spotless." },
+  { icon: "lucide:calendar-check", title: "Steady work", desc: "Recurring clients mean steady, consistent hours." },
+];
+const lookFor = ["Reliable and on time", "Detail-oriented, you notice the little things", "Positive attitude", "Trustworthy and respectful of clients' homes", "Able to do active, hands-on work", "Valid driver's license and reliable transportation"];
+const roles = ["Cleaning Specialist", "Move-Out Specialist"];
+---
+<Layout title="Cleaning Jobs in Fostoria & Northwest Ohio" description="O.C.D. Precision Cleaning is hiring cleaning specialists and move-out specialists in Fostoria, Findlay and Northwest Ohio. Steady work and a respectful team.">
+  <PageHeader eyebrow="Careers" title="Join the O.C.D. Team" subtitle="We are looking for reliable, detail-oriented people who take pride in their work." crumbs={[{ label: "Careers" }]} />
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+      <h2 class="font-heading text-3xl font-bold text-primary-900">Why work here</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">{why.map((w) => <div class="rounded-2xl bg-primary-50 ring-1 ring-primary-100 p-6"><Icon name={w.icon} class="w-7 h-7 text-primary-900" /><h3 class="font-heading font-bold text-primary-900 mt-3">{w.title}</h3><p class="text-sm text-neutral-600 mt-1.5">{w.desc}</p></div>)}</div>
+      <div class="grid lg:grid-cols-2 gap-12 mt-14">
+        <div>
+          <h2 class="font-heading text-2xl font-bold text-primary-900">Open roles</h2>
+          <ul class="mt-4 space-y-2">{roles.map((r) => <li class="flex gap-2 font-medium text-primary-900"><Icon name="lucide:briefcase" class="w-5 h-5 text-accent-700" />{r}</li>)}</ul>
+          <p class="text-sm text-neutral-600 mt-3">Pay and schedule details available on request.</p>
+          <h2 class="font-heading text-2xl font-bold text-primary-900 mt-10">What we look for</h2>
+          <ul class="mt-4 space-y-2.5">{lookFor.map((l) => <li class="flex gap-2 text-neutral-700"><Icon name="lucide:check" class="w-5 h-5 text-accent-700 shrink-0" />{l}</li>)}</ul>
+          <p class="mt-8 text-neutral-700">Questions about the job? Call or text <a href={`tel:${business.phoneRaw}`} class="font-semibold text-accent-700">{business.phone}</a>.</p>
+        </div>
+        <div class="rounded-2xl bg-neutral-50 ring-1 ring-neutral-200 p-6 lg:p-8">
+          <h2 class="font-heading text-2xl font-bold text-primary-900 mb-1">Apply now</h2>
+          <p class="text-sm text-neutral-600 mb-6">Tell us a bit about yourself, your experience and when you are available.</p>
+          <FormEmbed slot="contactEmbed" />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

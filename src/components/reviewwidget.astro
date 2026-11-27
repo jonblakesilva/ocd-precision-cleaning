@@ -1,0 +1,26 @@
+---
+// Live reviews pulled from the business's review platform (set reviewWidgetUrl in business.ts).
+// Real reviews only: nothing here is typed in by hand.
+import { business } from "@/config/business";
+interface Props { minHeight?: number }
+const { minHeight = 560 } = Astro.props;
+---
+{business.reviewWidgetUrl && (
+  <div class="w-full">
+    <iframe
+      class="lc_reviews_widget w-full"
+      src={business.reviewWidgetUrl}
+      frameborder="0"
+      scrolling="no"
+      loading="lazy"
+      title={`${business.name} customer reviews`}
+      style={`min-width:100%;width:100%;min-height:${minHeight}px;border:0`}
+    ></iframe>
+    <script is:inline define:vars={{ src: business.reviewWidgetScript }}>
+      if (src && !document.querySelector('script[src="' + src + '"]')) {
+        var s = document.createElement("script");
+        s.src = src; s.async = true; document.body.appendChild(s);
+      }
+    </script>
+  </div>
+)}

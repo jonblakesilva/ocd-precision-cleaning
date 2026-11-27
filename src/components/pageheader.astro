@@ -1,0 +1,22 @@
+---
+// Dark page header used by the simple content pages.
+interface Props { eyebrow?: string; title: string; subtitle?: string; crumbs?: { label: string; href?: string }[] }
+const { eyebrow, title, subtitle, crumbs = [] } = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-primary-900 text-white py-16 lg:py-20">
+  <div class="hero-glow absolute inset-0 -z-10 opacity-70"></div>
+  <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+    {crumbs.length > 0 && (
+      <nav class="text-sm text-white/60 mb-6 flex flex-wrap items-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        {crumbs.map((c) => (<><span>›</span>{c.href ? <a href={c.href} class="hover:text-white transition-colors">{c.label}</a> : <span class="text-white/85">{c.label}</span>}</>))}
+      </nav>
+    )}
+    <div class="max-w-3xl">
+      {eyebrow && <p class="text-accent-400 font-semibold text-sm uppercase tracking-widest mb-4">{eyebrow}</p>}
+      <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight">{title}</h1>
+      {subtitle && <p class="text-white/75 text-lg mt-4 leading-relaxed">{subtitle}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

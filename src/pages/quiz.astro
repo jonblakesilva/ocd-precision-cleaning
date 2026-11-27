@@ -1,0 +1,48 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import FormEmbed from "@/components/formembed.astro";
+import { business } from "@/config/business";
+---
+
+<Layout
+  title="Find the Right Service"
+  description={`Answer a few quick questions and ${business.name} will point you to the right service for your ${business.city}, ${business.state} property.`}
+>
+  <section class="bg-primary-900 text-white py-14 lg:py-16">
+    <div class="max-w-2xl mx-auto px-5 text-center">
+      <p class="text-accent-400 font-semibold text-sm uppercase tracking-widest mb-3">60-second quiz</p>
+      <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight">Find the right service</h1>
+      <p class="text-white/70 text-lg mt-4">Not sure what you need? Answer a few quick questions and we will point you in the right direction.</p>
+    </div>
+  </section>
+
+  <section class="py-12 bg-neutral-50">
+    <div class="max-w-2xl mx-auto px-5 space-y-8">
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-9">
+        <FormEmbed slot="quizEmbed" fallbackText="Prefer to talk it through? Give us a call." />
+      </div>
+
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-9 text-center">
+        <h2 class="font-heading text-2xl font-bold text-primary-900 mb-2">Ready to pick a time?</h2>
+        <p class="text-neutral-600 mb-6">Book your free estimate now, or call us.</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <a
+            href={business.bookingUrl}
+            class="bg-accent-500 hover:bg-accent-600 text-neutral-900 font-bold py-4 rounded-xl transition-colors"
+          >
+            Book a free estimate
+          </a>
+          <a
+            href={`tel:${business.phoneRaw}`}
+            class="bg-primary-900 hover:bg-primary-800 text-white font-bold py-4 rounded-xl transition-colors"
+          >
+            Call {business.phone}
+          </a>
+        </div>
+        {business.ctaProof.length > 0 && (
+          <p class="text-neutral-500 text-sm mt-4">{business.ctaProof.join(" · ")} · Rated {business.rating}/5 by {business.reviewCount}+ customers</p>
+        )}
+      </div>
+    </div>
+  </section>
+</Layout>

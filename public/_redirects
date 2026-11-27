@@ -1,0 +1,7 @@
+# Old site URLs that moved (301 = permanent, keeps search rankings)
+/locations /service-areas 301
+/locations/ /service-areas 301
+/locations/:town /service-areas/:town 301
+/proof /reviews 301
+/tools /cleaning-prices 301
+/tools/* /cleaning-prices 301

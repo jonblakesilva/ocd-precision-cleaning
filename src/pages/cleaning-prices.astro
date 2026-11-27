@@ -1,0 +1,82 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import FaqAccordion from "@/components/faqaccordion.astro";
+import FormEmbed from "@/components/formembed.astro";
+import { Icon } from "astro-icon/components";
+import { business } from "@/config/business";
+
+const services = (await getCollection("services", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const factors = [
+  { icon: "lucide:ruler", title: "Size of the space", desc: "Bigger homes take more time and supplies, so they cost more than smaller spaces." },
+  { icon: "lucide:sparkles", title: "Condition", desc: "A home that has not been cleaned in a while needs more work than one that is kept up." },
+  { icon: "lucide:calendar-check", title: "How often", desc: "Recurring clients pay less per visit than one-time cleanings. Weekly and bi-weekly plans get the best per-visit rate." },
+  { icon: "lucide:list-checks", title: "Type of cleaning", desc: "Deep, move-out and commercial cleaning cost more than standard cleaning because they include more detail work." },
+  { icon: "lucide:plus-circle", title: "Add-ons", desc: "Inside the fridge, inside the oven, interior windows and blinds can be added to any visit." },
+];
+const faqs = [
+  { question: "How much does house cleaning cost in Fostoria and Findlay?", answer: "Standard house cleaning starts at $90. Your exact price depends on the size of your home, its condition, the type of cleaning and how often you want service. Call or text (567) 806-1698 for a free quote." },
+  { question: "Do recurring cleaning clients pay less?", answer: "Yes. Weekly, bi-weekly and monthly clients pay a lower per-visit rate than one-time cleanings." },
+  { question: "Is the quote free?", answer: "Yes. Every quote is free and there is no obligation." },
+  { question: "Why does a deep clean cost more than a standard clean?", answer: "A deep clean covers buildup and hard-to-reach areas like grout, baseboards and behind appliances, so it takes more time." },
+];
+---
+<Layout title="Cleaning Prices in Fostoria & Findlay, OH" description="What house cleaning costs in Fostoria, Findlay and Northwest Ohio. Starting prices for standard, deep, move-out, apartment and recurring cleaning. Free quotes.">
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) })} /></Fragment>
+  <PageHeader eyebrow="Pricing" title="How Much Does House Cleaning Cost?" subtitle="Every home is different. Here are our starting prices and what changes the final number." crumbs={[{ label: "Cleaning Prices" }]} />
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+      <h2 class="font-heading text-3xl font-bold text-primary-900">Starting prices</h2>
+      <p class="text-neutral-600 mt-2">"From" prices are for a typical small home in good shape. Your free quote gives your exact price.</p>
+      <div class="mt-8 overflow-hidden rounded-2xl ring-1 ring-neutral-200">
+        <table class="w-full text-left">
+          <thead class="bg-primary-900 text-white text-sm"><tr><th class="px-5 py-3 font-semibold">Service</th><th class="px-5 py-3 font-semibold">Starting at</th></tr></thead>
+          <tbody>
+            {services.map((s, i) => (
+              <tr class={i % 2 ? "bg-neutral-50" : "bg-white"}>
+                <td class="px-5 py-4"><a href={`/services/${s.data.urlSlug}`} class="font-medium text-primary-900 hover:text-accent-700">{s.data.title}</a></td>
+                <td class="px-5 py-4 font-semibold text-primary-900">{s.data.priceFrom ? `${s.data.priceFrom}+` : "Free custom quote"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-20 bg-neutral-50">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+      <h2 class="font-heading text-3xl font-bold text-primary-900">What drives the cost</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 mt-8">
+        {factors.map((f) => (
+          <div class="rounded-2xl bg-white ring-1 ring-neutral-200 p-5">
+            <Icon name={f.icon} class="w-6 h-6 text-primary-900" />
+            <h3 class="font-heading font-bold text-primary-900 mt-3">{f.title}</h3>
+            <p class="text-sm text-neutral-600 mt-1.5 leading-relaxed">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 rounded-2xl bg-primary-900 text-white p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div><h3 class="font-heading text-2xl font-bold">Recurring clients pay less per visit</h3><p class="text-white/75 mt-1">The more often we clean, the less work each visit takes, and we pass that on to you.</p></div>
+        <a href="/recurring-cleaning-plans" class="shrink-0 inline-flex items-center gap-2 bg-accent-500 hover:bg-accent-600 text-neutral-900 font-bold px-6 py-3 rounded-xl">See recurring plans <Icon name="lucide:arrow-right" class="w-4 h-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5 grid lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-heading text-3xl font-bold text-primary-900">Pricing questions</h2>
+        <div class="mt-6"><FaqAccordion items={faqs} /></div>
+        <p class="mt-8 text-neutral-600">Not sure which clean you need? Read <a href="/standard-vs-deep-cleaning" class="text-accent-700 font-semibold underline underline-offset-2">standard vs. deep vs. move-out cleaning</a>.</p>
+      </div>
+      <div class="rounded-2xl bg-neutral-50 ring-1 ring-neutral-200 p-6 lg:p-8">
+        <h2 class="font-heading text-2xl font-bold text-primary-900 mb-1">Get your free quote</h2>
+        <p class="text-sm text-neutral-600 mb-6">Or call or text <a href={`tel:${business.phoneRaw}`} class="font-semibold text-accent-700">{business.phone}</a>.</p>
+        <FormEmbed slot="contactEmbed" />
+      </div>
+    </div>
+  </section>
+</Layout>

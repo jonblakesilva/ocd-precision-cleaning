@@ -1,0 +1,30 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import Cta from "@/components/cta.astro";
+import { Icon } from "astro-icon/components";
+// Only claims the owner has stated. "Bonded" is left out until confirmed (client/intake.md).
+const rows = [
+  { feature: "Detailed cleaning", us: "Thorough, room-by-room work", them: "May rush the job" },
+  { feature: "Insurance", us: "Fully insured", them: "May not be fully covered" },
+  { feature: "Quotes", us: "Free, upfront, no obligation", them: "May have hidden fees" },
+  { feature: "Communication", us: "Easy to reach by call or text", them: "May be slow to respond" },
+  { feature: "Service range", us: "Homes, rentals and businesses", them: "May not do both" },
+  { feature: "Local", us: "Based in Fostoria, Ohio", them: "May not be local" },
+  { feature: "If something is missed", us: "24-hour reclean promise", them: "May not come back" },
+];
+---
+<Layout title="Why Choose O.C.D. Precision Cleaning" description="How O.C.D. Precision Cleaning compares to other cleaning companies in Northwest Ohio: detailed work, fully insured, free quotes and a 24-hour reclean promise.">
+  <PageHeader eyebrow="The O.C.D. Difference" title="Why Choose O.C.D. Over the Rest?" subtitle="Not all cleaning companies are the same. Here is what you get with us." crumbs={[{ label: "Us vs. Them" }]} />
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-5">
+      <div class="overflow-hidden rounded-2xl ring-1 ring-neutral-200">
+        <table class="w-full text-left text-sm">
+          <thead><tr class="bg-primary-900 text-white"><th class="px-4 py-3"></th><th class="px-4 py-3 text-accent-400">O.C.D. Precision Cleaning</th><th class="px-4 py-3">Other cleaning companies</th></tr></thead>
+          <tbody>{rows.map((r, i) => <tr class={i % 2 ? "bg-neutral-50" : "bg-white"}><th class="px-4 py-4 font-semibold text-primary-900">{r.feature}</th><td class="px-4 py-4"><span class="inline-flex gap-2 items-start"><Icon name="lucide:check" class="w-4 h-4 text-green-600 mt-0.5 shrink-0" />{r.us}</span></td><td class="px-4 py-4 text-neutral-500"><span class="inline-flex gap-2 items-start"><Icon name="lucide:x" class="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />{r.them}</span></td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Layout>

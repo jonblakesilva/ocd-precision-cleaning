@@ -1,0 +1,109 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Cta from "@/components/cta.astro";
+import { Icon } from "astro-icon/components";
+import { business } from "@/config/business";
+
+// > CONFIRM (client/intake.md): which title belongs to Chelsey and which to Olivia.
+const team = [
+  {
+    name: "Chelsey",
+    role: "Owner, Lead Cleaning Specialist",
+    bio: "Helps lead our residential and commercial cleaning, with a focus on quality, consistency and making sure every job meets O.C.D. standards.",
+    img: "/images/ocd-precision-cleaning-chelsey-owner.webp",
+  },
+  {
+    name: "Olivia",
+    role: "Owner, Operations & Client Care",
+    bio: "Works across residential and commercial jobs while helping run scheduling, customer relationships and day-to-day operations.",
+    img: "/images/ocd-precision-cleaning-olivia-owner.webp",
+  },
+  {
+    name: "Donovan",
+    role: "Owner, Business Operations & Client Relations",
+    bio: "Runs estimates, client relationships and property partnerships, and stays hands-on in the field to keep our quality high.",
+    img: "/images/ocd-precision-cleaning-donovan-owner.webp",
+  },
+];
+
+const values = [
+  { icon: "lucide:sparkles", title: "Professionally Done", desc: "Detailed cleaning for homes, offices, apartments and rentals, room by room." },
+  { icon: "lucide:shield-check", title: "Fully Insured", desc: "Peace of mind on every job, from a one-time clean to a full unit turn." },
+  { icon: "lucide:receipt", title: "Free, Upfront Quotes", desc: "No-obligation pricing by call, text or the online quote form." },
+  { icon: "lucide:thumbs-up", title: "Trusted Locally", desc: `${business.reviewSummary}. We earn it one clean at a time.` },
+];
+---
+
+<Layout
+  title="About Our Fostoria Cleaning Team"
+  description="Meet Chelsey, Olivia and Donovan, the owners of O.C.D. Precision Cleaning. A local, fully insured cleaning team serving Fostoria, Findlay and Northwest Ohio."
+>
+  <section class="bg-primary-900 text-white py-20 lg:py-24">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-accent-400 font-semibold text-sm uppercase tracking-widest mb-4">About Us</p>
+        <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight">
+          Obsessively Clean. Professionally Done.
+        </h1>
+        <p class="text-white/75 text-lg mt-5 leading-relaxed max-w-xl">
+          O.C.D. Precision Cleaning is a locally owned cleaning company in Fostoria, Ohio. We clean homes,
+          apartments, rentals and businesses across Findlay, Tiffin, Bowling Green, Toledo and the rest of Northwest Ohio.
+        </p>
+      </div>
+      <img
+        src="/images/ocd-precision-cleaning-team-standing-nw-ohio.webp"
+        alt="Chelsey, Olivia and Donovan, owners of O.C.D. Precision Cleaning in Fostoria, Ohio"
+        width="800" height="1200" class="rounded-2xl w-full max-h-[460px] object-cover object-top shadow-2xl"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <section class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-5">
+      <h2 class="font-heading text-3xl lg:text-4xl font-bold text-primary-900 leading-tight">Why we started</h2>
+      <div class="space-y-4 text-neutral-700 leading-relaxed mt-6 text-lg">
+        <p><strong>A simple mission.</strong> We started O.C.D. Precision Cleaning to give homes and businesses in Northwest Ohio honest, careful and reliable cleaning.</p>
+        <p><strong>Peace of mind.</strong> A clean space feels calmer. Whether it is a deep clean, a weekly visit, an office turnover or a move-out, we treat every space with care and real attention to detail.</p>
+        <p><strong>Earned trust.</strong> We are {business.reviewSummary.toLowerCase()}. We keep it that way with spotless results, clear communication and showing up when we say we will.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-neutral-50">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+      <h2 class="font-heading text-3xl lg:text-4xl font-bold text-primary-900 text-center">Meet the owners</h2>
+      <div class="grid md:grid-cols-3 gap-6 mt-12">
+        {team.map((m) => (
+          <article class="bg-white rounded-2xl ring-1 ring-neutral-200 overflow-hidden" data-aos="fade-up">
+            <img src={m.img} alt={`${m.name}, owner of O.C.D. Precision Cleaning in Fostoria, Ohio`} width="600" height="900" loading="lazy" class="w-full aspect-[4/5] object-cover object-top" />
+            <div class="p-6">
+              <h3 class="font-heading text-xl font-bold text-primary-900">{m.name}</h3>
+              <p class="text-accent-700 text-sm font-semibold mt-1">{m.role}</p>
+              <p class="text-neutral-600 text-sm leading-relaxed mt-3">{m.bio}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+      <h2 class="font-heading text-3xl lg:text-4xl font-bold text-primary-900">The O.C.D. Precision Promise</h2>
+      <p class="text-neutral-600 text-lg mt-3 max-w-2xl">We clean with care, communicate clearly, and work hard to leave every space fresh and detailed.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+        {values.map((v) => (
+          <div class="rounded-2xl bg-primary-50 ring-1 ring-primary-100 p-6">
+            <Icon name={v.icon} class="w-7 h-7 text-primary-900" />
+            <h3 class="font-heading font-bold text-lg text-primary-900 mt-4">{v.title}</h3>
+            <p class="text-neutral-600 text-sm mt-2 leading-relaxed">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 text-neutral-600">Not happy with an area? See our <a href="/warranty" class="text-accent-700 font-semibold underline underline-offset-2">24-hour reclean promise</a>.</p>
+    </div>
+  </section>
+
+  <Cta />
+</Layout>

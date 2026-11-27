@@ -1,0 +1,50 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import Cta from "@/components/cta.astro";
+import { Icon } from "astro-icon/components";
+const plans = [
+  { name: "Weekly", tag: "", desc: "Best for busy homes and businesses that need constant upkeep. We visit every week to keep things spotless.", features: ["Same team each week", "Priority scheduling", "Most consistent results", "Flexible focus areas"] },
+  { name: "Bi-Weekly", tag: "Most popular", desc: "We come every two weeks. A great balance of freshness and value for most homes.", features: ["Same team each visit", "Locked-in recurring rate", "Great for families", "Easy to pause or skip"] },
+  { name: "Monthly", tag: "", desc: "Great for lighter upkeep. We visit once a month to give your space a thorough refresh.", features: ["Same team each month", "Budget-friendly option", "Thorough refresh each visit", "Ideal for smaller homes"] },
+];
+const perks = ["Same trusted team member every visit", "Priority scheduling ahead of one-time clients", "Consistent, reliable pricing", "Free walkthrough before you start", "Easy to pause, skip or adjust anytime", "First deep clean sets the baseline, then maintenance keeps it fresh"];
+const steps = [
+  { title: "Free walkthrough", desc: "We learn your space and your priorities, and build a plan that fits your home and schedule." },
+  { title: "First deep clean", desc: "We start with a thorough deep clean to set the baseline, so upkeep is easier." },
+  { title: "Recurring visits", desc: "The same team comes back on schedule, weekly, bi-weekly or monthly." },
+];
+---
+<Layout title="Recurring Cleaning Plans in Northwest Ohio" description="Weekly, bi-weekly and monthly house cleaning plans in Fostoria, Findlay and Northwest Ohio. Same team every visit, lower per-visit price, easy to pause.">
+  <PageHeader eyebrow="Recurring Plans" title="Set It and Forget It Cleaning Plans" subtitle="Weekly, bi-weekly or monthly. Same team, same quality, every visit." crumbs={[{ label: "Recurring Cleaning Plans" }]} />
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+      <div class="grid md:grid-cols-3 gap-6">
+        {plans.map((p) => (
+          <div class:list={["rounded-2xl p-7 flex flex-col", p.tag ? "bg-primary-900 text-white ring-2 ring-accent-500" : "bg-white ring-1 ring-neutral-200"]}>
+            {p.tag && <span class="self-start rounded-full bg-accent-500 text-neutral-900 text-xs font-bold px-3 py-1 mb-3">{p.tag}</span>}
+            <h2 class:list={["font-heading text-2xl font-bold", p.tag ? "text-white" : "text-primary-900"]}>{p.name} Cleaning</h2>
+            <p class:list={["mt-2 text-sm leading-relaxed", p.tag ? "text-white/75" : "text-neutral-600"]}>{p.desc}</p>
+            <ul class="mt-5 space-y-2 flex-1">{p.features.map((f) => <li class="flex gap-2 text-sm"><Icon name="lucide:check" class:list={["w-4 h-4 mt-0.5 shrink-0", p.tag ? "text-accent-400" : "text-accent-700"]} />{f}</li>)}</ul>
+            <a href="/contact" class:list={["mt-6 text-center font-bold py-3 rounded-xl", p.tag ? "bg-accent-500 hover:bg-accent-600 text-neutral-900" : "ring-1 ring-primary-900 text-primary-900 hover:bg-primary-50"]}>Get my quote</a>
+          </div>
+        ))}
+      </div>
+      <p class="text-sm text-neutral-600 mt-6">Every plan starts with a free custom quote based on your home size and needs. Recurring cleaning starts at $85 per visit.</p>
+    </div>
+  </section>
+  <section class="py-16 lg:py-20 bg-neutral-50">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5 grid lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-heading text-3xl font-bold text-primary-900">Why recurring clients stay</h2>
+        <ul class="mt-6 space-y-3">{perks.map((p) => <li class="flex gap-3 text-neutral-700"><Icon name="lucide:circle-check" class="w-5 h-5 text-accent-700 shrink-0" />{p}</li>)}</ul>
+        <p class="mt-6"><a href="/services/recurring-cleaning" class="text-accent-700 font-semibold underline underline-offset-2">What's included in a recurring clean →</a></p>
+      </div>
+      <div>
+        <h2 class="font-heading text-3xl font-bold text-primary-900">How it works</h2>
+        <ol class="mt-6 space-y-4">{steps.map((s, i) => <li class="flex gap-4 rounded-2xl bg-white ring-1 ring-neutral-200 p-5"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary-900 text-white font-bold">{i + 1}</span><div><h3 class="font-heading font-bold text-primary-900">{s.title}</h3><p class="text-sm text-neutral-600 mt-1">{s.desc}</p></div></li>)}</ol>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Layout>

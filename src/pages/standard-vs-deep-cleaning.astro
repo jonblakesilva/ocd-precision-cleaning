@@ -1,0 +1,44 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import Cta from "@/components/cta.astro";
+import { Icon } from "astro-icon/components";
+const rooms = [
+  { room: "Kitchen", standard: "Counters wiped, sink cleaned, floor swept and mopped, outside of appliances wiped", deep: "Everything in standard plus inside of appliances, cabinet fronts, grout scrubbing and behind appliances", moveOut: "Everything in deep plus inside of cabinets and drawers, full appliance cleaning and a final walkthrough" },
+  { room: "Bathrooms", standard: "Sink, toilet, tub and shower cleaned, mirror wiped, floor mopped", deep: "Everything in standard plus grout scrubbing, tile detail, baseboards and exhaust fan wiped", moveOut: "Everything in deep plus inside of cabinets and vanity drawers and final sanitizing" },
+  { room: "Bedrooms", standard: "Dusting, bed made, floor vacuumed, surfaces wiped", deep: "Everything in standard plus baseboards, under furniture, ceiling fan blades and window sills", moveOut: "Everything in deep plus inside of closets and full empty-room detail" },
+  { room: "Living areas", standard: "Dusting, vacuuming, surface wiping and floor mopping", deep: "Everything in standard plus baseboards, behind furniture, light fixtures and wall spot cleaning", moveOut: "Everything in deep plus full empty-space detail and closet interiors" },
+  { room: "Floors", standard: "Vacuumed and mopped throughout", deep: "Everything in standard plus edge detailing and baseboard wiping", moveOut: "Everything in deep plus a full deep mop and corner detail" },
+];
+const addOns = ["Inside the fridge", "Inside the oven", "Interior windows", "Blinds and shutters", "Garage or basement cleanout"];
+const picks = [
+  { title: "Standard cleaning", desc: "Best if your home is already in decent shape and you just need routine upkeep.", link: "/services/residential-cleaning" },
+  { title: "Deep cleaning", desc: "Best if it has been a while, or you want extra attention on kitchens, bathrooms, baseboards and hard-to-reach spots.", link: "/services/deep-cleaning" },
+  { title: "Move-out cleaning", desc: "Best if you are moving out and want your deposit back, or getting a unit ready for new tenants. The most thorough option.", link: "/services/move-in-out-cleaning" },
+];
+---
+<Layout title="Standard vs. Deep vs. Move-Out Cleaning" description="Not sure which cleaning you need? A room-by-room comparison of standard, deep and move-out cleaning from O.C.D. Precision Cleaning in Northwest Ohio.">
+  <PageHeader eyebrow="Compare" title="Standard vs. Deep vs. Move-Out Cleaning" subtitle="A clear, room-by-room breakdown of what each clean includes." crumbs={[{ label: "Standard vs. Deep Cleaning" }]} />
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+      <h2 class="font-heading text-3xl font-bold text-primary-900">Room-by-room comparison</h2>
+      <p class="text-neutral-600 mt-2">Each level builds on the one before it.</p>
+      <div class="mt-8 overflow-x-auto rounded-2xl ring-1 ring-neutral-200">
+        <table class="w-full min-w-[720px] text-left text-sm">
+          <thead class="bg-primary-900 text-white"><tr><th class="px-4 py-3">Room</th><th class="px-4 py-3">Standard</th><th class="px-4 py-3">Deep</th><th class="px-4 py-3">Move-out</th></tr></thead>
+          <tbody>{rooms.map((r, i) => <tr class={i % 2 ? "bg-neutral-50" : "bg-white"}><th class="px-4 py-4 font-semibold text-primary-900 align-top">{r.room}</th><td class="px-4 py-4 align-top text-neutral-700">{r.standard}</td><td class="px-4 py-4 align-top text-neutral-700">{r.deep}</td><td class="px-4 py-4 align-top text-neutral-700">{r.moveOut}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <h2 class="font-heading text-2xl font-bold text-primary-900 mt-12">Add-ons for any clean</h2>
+      <ul class="flex flex-wrap gap-3 mt-4">{addOns.map((a) => <li class="rounded-full bg-primary-50 ring-1 ring-primary-100 px-4 py-2 text-sm font-medium text-primary-900">{a}</li>)}</ul>
+    </div>
+  </section>
+  <section class="py-16 lg:py-20 bg-neutral-50">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+      <h2 class="font-heading text-3xl font-bold text-primary-900">Which one do I need?</h2>
+      <div class="grid md:grid-cols-3 gap-5 mt-8">{picks.map((p) => <a href={p.link} class="group card-lift rounded-2xl bg-white ring-1 ring-neutral-200 p-6"><h3 class="font-heading text-xl font-bold text-primary-900">{p.title}</h3><p class="text-sm text-neutral-600 mt-2">{p.desc}</p><span class="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-primary-700">See details <Icon name="lucide:arrow-right" class="w-4 h-4" /></span></a>)}</div>
+      <p class="mt-8 text-neutral-600">Moving soon? Read our <a href="/blog/move-out-cleaning-checklist" class="text-accent-700 font-semibold underline underline-offset-2">move-out cleaning checklist</a>.</p>
+    </div>
+  </section>
+  <Cta />
+</Layout>

@@ -1,0 +1,71 @@
+---
+draft: false
+title: "Recurring Cleaning"
+urlSlug: "recurring-cleaning"
+shortDesc: "Weekly, bi-weekly, or monthly cleaning to keep your home or business consistently clean."
+seoTitle: "Recurring House Cleaning, Fostoria OH"
+metaDescription: "Weekly, bi-weekly and monthly house cleaning in Fostoria and Northwest Ohio. Same trusted team each visit, easy to pause or skip. Call or text for a free quote."
+icon: "lucide:calendar-check"
+order: 4
+image:
+  src: "/images/ocd-kitchen-deep-cleaning.webp"
+  alt: "Clean kitchen counters and stove after a recurring cleaning visit by O.C.D. Precision Cleaning"
+priceFrom: "$85"
+benefits:
+  - "Weekly options"
+  - "Bi-weekly plans"
+  - "Monthly visits"
+  - "Same cleaner each time"
+  - "Consistent quality"
+  - "Easy to pause or adjust"
+audiences:
+  - "homeowners"
+  - "busy-families"
+  - "offices-small-businesses"
+faqs:
+  - question: "What frequencies do you offer for recurring cleaning?"
+    answer: "We offer weekly, bi-weekly, and monthly recurring cleaning plans for homes and businesses."
+  - question: "Will I get the same cleaner each time?"
+    answer: "We strive for consistency. You'll typically have the same trusted team member for each recurring visit."
+  - question: "Can I pause or adjust my recurring schedule?"
+    answer: "Yes. Just call or text (567) 806-1698 and we'll adjust your schedule, skip a visit, or change frequency."
+  - question: "Is recurring cleaning cheaper than one-time cleaning?"
+    answer: "Recurring customers often benefit from preferred scheduling and consistent rates. Ask us about recurring plan pricing."
+---
+
+Life gets busy, and cleaning often falls to the bottom of the list. O.C.D. Precision Cleaning's recurring cleaning service takes cleaning off your plate for good. With weekly, bi-weekly, or monthly visits, we keep your home or business consistently fresh, detailed, and professionally maintained. You get the same reliable service every time, a trusted team that knows your space, your preferences, and your priorities. No more scrambling before guests arrive or stressing about a messy kitchen. Just a consistently clean space, every visit.
+
+## When people call us for recurring cleaning
+
+- Cleaning keeps falling to the bottom of the list
+- You want the same team who knows your home
+- Your house never feels caught up
+- You run a small office that needs regular upkeep
+
+## What's included
+
+- Routine dusting and surface wiping
+- Kitchen cleaning and sanitizing
+- Bathroom scrubbing and disinfecting
+- Vacuuming and floor mopping
+- Trash removal
+- Mirror and glass cleaning
+- Baseboard and detail touch-ups
+- Customized focus areas per visit
+
+## What to expect
+
+1. **Choose Your Frequency:** Tell us if you'd like weekly, bi-weekly, or monthly cleaning and what areas matter most to you.
+2. **Set Your Schedule:** We lock in recurring dates that work with your routine and confirm access and preferences.
+3. **Consistent Clean:** Our team arrives on schedule and delivers the same detailed clean, visit after visit.
+4. **Adjust Anytime:** Need to skip a week or add a deep clean? Just call or text, we make it easy.
+
+## Who it's for
+
+- [Homeowners](/who-we-serve/homeowners)
+- [Busy Families](/who-we-serve/busy-families)
+- [Offices & Small Businesses](/who-we-serve/offices-small-businesses)
+
+## Pricing
+
+Recurring Cleaning starts at **$85**. Your exact price depends on the size of the space, its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.

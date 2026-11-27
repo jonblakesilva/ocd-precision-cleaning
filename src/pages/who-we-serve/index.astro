@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import Cta from "@/components/cta.astro";
+import { Icon } from "astro-icon/components";
+const audiences = (await getCollection("audiences", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout title="Who We Serve: Homes, Rentals & Offices" description="O.C.D. Precision Cleaning works with homeowners, renters, landlords, property managers, busy families and small businesses across Fostoria and Northwest Ohio.">
+  <PageHeader eyebrow="Who We Serve" title="Cleaning Built Around You" subtitle="Homeowners, renters, landlords, property managers and businesses across Northwest Ohio each need something a little different. Here is how we help." crumbs={[{ label: "Who We Serve" }]} />
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {audiences.map((a) => (
+        <a href={`/who-we-serve/${a.data.urlSlug}`} class="group card-lift rounded-2xl ring-1 ring-neutral-200 p-6 bg-white hover:ring-primary-200">
+          <div class="grid h-12 w-12 place-items-center rounded-xl bg-primary-900 text-accent-400"><Icon name={a.data.icon ?? "lucide:users"} class="w-6 h-6" /></div>
+          <h2 class="font-heading text-xl font-bold text-primary-900 mt-5">{a.data.title}</h2>
+          <p class="text-sm text-neutral-600 mt-2 leading-relaxed">{a.data.shortDesc}</p>
+          <span class="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-primary-700 group-hover:gap-2.5 transition-all">Learn more <Icon name="lucide:arrow-right" class="w-4 h-4" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Layout>

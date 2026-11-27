@@ -1,0 +1,71 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import FaqAccordion from "@/components/faqaccordion.astro";
+import Cta from "@/components/cta.astro";
+import { Icon } from "astro-icon/components";
+import { business } from "@/config/business";
+
+export async function getStaticPaths() {
+  const items = await getCollection("audiences", ({ data }) => !data.draft);
+  return items.map((a) => ({ params: { slug: a.data.urlSlug }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+const allServices = await getCollection("services", ({ data }) => !data.draft);
+const services = (a.data.services ?? []).map((s) => allServices.find((x) => x.data.urlSlug === s)).filter(Boolean);
+const others = (await getCollection("audiences", ({ data }) => !data.draft)).filter((x) => x.id !== a.id).sort((x, y) => x.data.order - y.data.order);
+const faqs = a.data.faqs ?? [];
+---
+<Layout title={`Cleaning for ${a.data.title}`} description={`${a.data.shortDesc} Fully insured, free quotes. Call or text ${business.phone}.`.slice(0, 158)}>
+  <PageHeader eyebrow="Who We Serve" title={`Cleaning for ${a.data.title}`} subtitle={a.data.shortDesc} crumbs={[{ label: "Who We Serve", href: "/who-we-serve" }, { label: a.data.title }]} />
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5 grid lg:grid-cols-3 gap-12">
+      <div class="lg:col-span-2">
+        <div class="prose prose-neutral max-w-none prose-lg"><Content /></div>
+        <div class="grid md:grid-cols-2 gap-5 mt-10">
+          {a.data.painPoints?.length && (
+            <div class="rounded-2xl bg-neutral-50 ring-1 ring-neutral-200 p-6">
+              <h2 class="font-heading text-xl font-bold text-primary-900">The challenge</h2>
+              <ul class="mt-4 space-y-2.5">{a.data.painPoints.map((p) => <li class="flex gap-2 text-sm text-neutral-700"><Icon name="lucide:circle-alert" class="w-4 h-4 mt-0.5 text-neutral-500 shrink-0" />{p}</li>)}</ul>
+            </div>
+          )}
+          {a.data.benefits?.length && (
+            <div class="rounded-2xl bg-primary-50 ring-1 ring-primary-100 p-6">
+              <h2 class="font-heading text-xl font-bold text-primary-900">How we help</h2>
+              <ul class="mt-4 space-y-2.5">{a.data.benefits.map((p) => <li class="flex gap-2 text-sm text-neutral-800"><Icon name="lucide:check" class="w-4 h-4 mt-0.5 text-accent-700 shrink-0" />{p}</li>)}</ul>
+            </div>
+          )}
+        </div>
+        {services.length > 0 && (
+          <div class="mt-12">
+            <h2 class="font-heading text-2xl font-bold text-primary-900 mb-5">Popular services for {a.data.title.toLowerCase()}</h2>
+            <div class="grid sm:grid-cols-2 gap-3">
+              {services.map((s) => (
+                <a href={`/services/${s!.data.urlSlug}`} class="flex items-center gap-3 p-4 rounded-xl ring-1 ring-neutral-200 hover:ring-accent-400 transition">
+                  <Icon name={s!.data.icon ?? "lucide:sparkles"} class="w-5 h-5 text-primary-700" />
+                  <span class="font-medium text-primary-900 text-sm">{s!.data.title}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+        {faqs.length > 0 && (<div class="mt-12"><h2 class="font-heading text-2xl font-bold text-primary-900 mb-6">Questions</h2><FaqAccordion items={faqs} /></div>)}
+      </div>
+      <aside class="space-y-6">
+        <div class="bg-primary-900 text-white rounded-2xl p-7 sticky top-24">
+          <h2 class="font-heading font-bold text-xl">Get a free quote</h2>
+          <p class="text-white/70 text-sm mt-2 mb-6">Call or text, or send the quote form.</p>
+          <a href={`tel:${business.phoneRaw}`} class="flex items-center justify-center gap-2 w-full bg-accent-500 hover:bg-accent-600 text-neutral-900 font-bold py-3.5 rounded-xl mb-3"><Icon name="lucide:phone" class="w-5 h-5" />{business.phone}</a>
+          <a href="/contact" class="flex items-center justify-center w-full border-2 border-white/30 hover:border-white/60 text-white font-semibold py-3 rounded-xl text-sm">Request online →</a>
+        </div>
+        <div class="rounded-2xl bg-neutral-50 ring-1 ring-neutral-200 p-6">
+          <h2 class="font-semibold text-primary-900 text-sm uppercase tracking-wide mb-3">We also help</h2>
+          <ul class="space-y-1.5">{others.map((o) => <li><a href={`/who-we-serve/${o.data.urlSlug}`} class="text-sm text-neutral-700 hover:text-accent-700">{o.data.title}</a></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <Cta />
+</Layout>

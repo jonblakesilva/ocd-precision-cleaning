@@ -1,0 +1,71 @@
+---
+draft: false
+title: "Junk Removal & Trash-Outs"
+urlSlug: "junk-removal"
+shortDesc: "Removal of unwanted furniture, tenant belongings, trash, debris, and clutter from homes, rentals, apartments, garages, basements, and commercial spaces."
+seoTitle: "Junk Removal & Trash-Outs, Fostoria OH"
+metaDescription: "Junk removal and trash-outs in Fostoria and Northwest Ohio. Furniture, tenant belongings, garages and basements hauled away. Call or text for a free quote."
+icon: "lucide:trash-2"
+order: 9
+image:
+  src: "/images/ocd-junk-removal-cleanout.webp"
+  alt: "Cluttered room being cleared during a junk removal and trash-out in Northwest Ohio"
+priceFrom: "$100"
+benefits:
+  - "Full removal"
+  - "Furniture & appliances"
+  - "Tenant trash-outs"
+  - "Garage & basement cleanouts"
+  - "Commercial space clearing"
+  - "Disposal included"
+audiences:
+  - "landlords"
+  - "property-managers"
+  - "homeowners"
+  - "apartments-rentals"
+faqs:
+  - question: "What items do you remove?"
+    answer: "We remove furniture, appliances, tenant belongings, trash, debris, and general clutter. We do not remove hazardous materials."
+  - question: "Do you do trash-outs for evictions?"
+    answer: "Yes. We work with landlords and property managers for full trash-out services after evictions or move-outs."
+  - question: "Can you combine junk removal with cleaning?"
+    answer: "Absolutely. Many clients combine junk removal with our cleaning or property maintenance services for a complete turnaround."
+  - question: "How much does junk removal cost?"
+    answer: "Pricing depends on the volume and type of items. Call (567) 806-1698 for a free quote."
+---
+
+Need to clear out a space? O.C.D. Precision Cleaning offers junk removal and trash-out services for homes, rentals, apartments, garages, basements, and commercial spaces across Findlay, OH and Northwest Ohio. Whether you're a landlord clearing out a vacated unit, a homeowner decluttering, or a business removing old furniture, our team handles the heavy lifting, hauling, and disposal. Combined with our cleaning and property maintenance services, we offer a complete solution, clear it out, clean it up, and get the space ready for what's next.
+
+## When people call us for junk removal & trash-outs
+
+- A tenant left belongings behind
+- The garage or basement is full
+- You are clearing out a home before a sale
+- An office is getting rid of old furniture
+
+## What's included
+
+- Removal of unwanted furniture
+- Tenant belongings and trash removal
+- Debris and clutter clearing
+- Garage and basement cleanouts
+- Commercial space clearing
+- Responsible disposal and hauling
+
+## What to expect
+
+1. **Tell Us What to Remove:** Call or text (567) 806-1698 with details about what needs to be removed and where.
+2. **Get a Quote:** We provide an upfront quote based on the volume and type of items to be removed.
+3. **We Haul It Away:** Our team arrives, loads up everything, and hauls it away, you don't lift a finger.
+4. **Clean Space:** Optional: combine with our cleaning service to leave the space spotless after removal.
+
+## Who it's for
+
+- [Landlords](/who-we-serve/landlords)
+- [Property Managers](/who-we-serve/property-managers)
+- [Homeowners](/who-we-serve/homeowners)
+- [Apartments & Rentals](/who-we-serve/apartments-rentals)
+
+## Pricing
+
+Junk Removal & Trash-Outs starts at **$100**. Your exact price depends on the size of the space, its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.

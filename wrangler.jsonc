@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers (static assets) config for ocdprecisioncleaning.com.
+  // Deploy: npm run deploy   (builds the site, then uploads dist/ with wrangler)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ocd-precision-cleaning",
+  "account_id": "f818b81ead097a722942b699b51784ce",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": { "enabled": true }
+  // After the first deploy, add the custom domain in the dashboard (Workers > ocd-precision-cleaning > Settings > Domains)
+  // or uncomment:
+  // ,"routes": [{ "pattern": "ocdprecisioncleaning.com", "custom_domain": true }, { "pattern": "www.ocdprecisioncleaning.com", "custom_domain": true }]
+}

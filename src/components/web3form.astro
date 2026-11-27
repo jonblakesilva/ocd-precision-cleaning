@@ -1,0 +1,260 @@
+---
+// Option A form: a plain HTML form that sends submissions to your email through Web3Forms.
+// Used by formembed.astro (survey, quiz, links, contact) and the home page hero ("quote").
+// The access key is public by design. See SETUP-FORMS-AND-MARKETING.md.
+import { business } from "@/config/business";
+import { web3formsAccessKey } from "@/config/forms";
+
+interface Props {
+  variant: "contact" | "quote" | "survey" | "quiz" | "links";
+}
+
+const { variant } = Astro.props;
+
+const input =
+  "w-full px-4 py-3 border border-neutral-300 rounded-lg text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition bg-white";
+const label = "block text-sm font-medium text-neutral-700 mb-1.5";
+const legend = "block text-sm font-medium text-neutral-700 mb-2";
+const radioRow = "flex flex-wrap gap-x-5 gap-y-2";
+
+const subjects = {
+  contact: "New quote request",
+  quote: "New quote request (home page)",
+  survey: "New survey answer",
+  quiz: "New quiz answer",
+  links: "New message (link in bio)",
+};
+const subject = `${subjects[variant]} for ${business.name}`;
+const id = `w3f-${variant}`;
+const services = [...business.primaryServices, "Not sure"];
+const consentTopic = variant === "survey" ? "my feedback" : "my request";
+const buttonText = {
+  contact: "Send My Request",
+  quote: "Get My Free Quote",
+  survey: "Send My Answers",
+  quiz: "Send My Answers",
+  links: "Send Message",
+}[variant];
+const success =
+  variant === "survey" ? "Thank you. We read every answer." : "Thanks, we got it. We will be in touch soon.";
+const track = variant === "contact" || variant === "quote" || variant === "quiz" ? "quote_submitted" : "";
+---
+
+<form
+  id={id}
+  data-w3f
+  data-success={success}
+  data-track={track}
+  data-phone={business.phone}
+  data-button={buttonText}
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  class="space-y-5 text-left"
+>
+  <input type="hidden" name="access_key" value={web3formsAccessKey} />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="from_name" value={`${business.name} website`} />
+  <input type="hidden" name="source" value={`Website: ${variant}`} />
+  <!-- Spam trap. People never see or tick this box; bots often do. -->
+  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+  {variant === "survey" && (
+    <>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for={`${id}-first`} class={label}>First name</label>
+          <input id={`${id}-first`} type="text" name="first_name" required class={input} />
+        </div>
+        <div>
+          <label for={`${id}-phone`} class={label}>Phone (optional)</label>
+          <input id={`${id}-phone`} type="tel" name="phone" class={input} />
+        </div>
+      </div>
+      <div>
+        <label for={`${id}-email`} class={label}>Email (optional)</label>
+        <input id={`${id}-email`} type="email" name="email" class={input} />
+      </div>
+      <fieldset>
+        <legend class={legend}>How likely are you to recommend us? (0 to 10)</legend>
+        <div class={radioRow}>
+          {Array.from({ length: 11 }, (_, n) => (
+            <label class="inline-flex items-center gap-1.5 text-sm text-neutral-700">
+              <input type="radio" name="satisfaction_score" value={String(n)} required /> {n}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div>
+        <label for={`${id}-well`} class={label}>What went well?</label>
+        <textarea id={`${id}-well`} name="survey_went_well" rows="3" class={`${input} resize-none`}></textarea>
+      </div>
+      <div>
+        <label for={`${id}-better`} class={label}>What could be better?</label>
+        <textarea id={`${id}-better`} name="survey_could_be_better" rows="3" class={`${input} resize-none`}></textarea>
+      </div>
+      <fieldset>
+        <legend class={legend}>Would you recommend us?</legend>
+        <div class={radioRow}>
+          {["Yes", "Maybe", "No"].map((v) => (
+            <label class="inline-flex items-center gap-1.5 text-sm text-neutral-700">
+              <input type="radio" name="would_recommend" value={v} /> {v}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label class="flex items-start gap-3 text-sm text-neutral-700">
+        <input type="checkbox" name="feedback_share_ok" value="Yes" class="mt-1" />
+        <span>You may share my feedback publicly.</span>
+      </label>
+    </>
+  )}
+
+  {variant === "quiz" && (
+    <>
+      <div>
+        <label for={`${id}-service`} class={label}>What do you need?</label>
+        <select id={`${id}-service`} name="service_requested" required class={input}>
+          <option value="">Select one</option>
+          {services.map((s) => <option value={s}>{s}</option>)}
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label for={`${id}-property`} class={label}>What type of property?</label>
+        <select id={`${id}-property`} name="property_type" class={input}>
+          {["Home", "Business", "Rental"].map((v) => <option value={v}>{v}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for={`${id}-timeline`} class={label}>When do you need it?</label>
+        <select id={`${id}-timeline`} name="project_timeline" class={input}>
+          {["ASAP", "Within 2 weeks", "Within a month", "1 to 3 months", "Just researching"].map((v) => <option value={v}>{v}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for={`${id}-budget`} class={label}>Budget range</label>
+        <select id={`${id}-budget`} name="budget_range" class={input}>
+          {["Under $1,000", "$1,000 to $5,000", "$5,000 to $15,000", "$15,000+", "Not sure yet"].map((v) => <option value={v}>{v}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for={`${id}-address`} class={label}>Address or zip code</label>
+        <input id={`${id}-address`} type="text" name="project_address" class={input} />
+      </div>
+    </>
+  )}
+
+  {(variant === "contact" || variant === "quiz" || variant === "links") && (
+    <>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for={`${id}-name`} class={label}>Full name *</label>
+          <input id={`${id}-name`} type="text" name="name" required placeholder="Jane Smith" class={input} />
+        </div>
+        <div>
+          <label for={`${id}-phone2`} class={label}>Phone number *</label>
+          <input id={`${id}-phone2`} type="tel" name="phone" required placeholder="(555) 555-5555" class={input} />
+        </div>
+      </div>
+      <div>
+        <label for={`${id}-email2`} class={label}>Email address</label>
+        <input id={`${id}-email2`} type="email" name="email" placeholder="jane@example.com" class={input} />
+      </div>
+    </>
+  )}
+
+  {variant === "quote" && (
+    <>
+      <div>
+        <label for={`${id}-name`} class={label}>Your name</label>
+        <input id={`${id}-name`} type="text" name="name" required placeholder="Jane Smith" class={input} />
+      </div>
+      <div>
+        <label for={`${id}-phone2`} class={label}>Phone number</label>
+        <input id={`${id}-phone2`} type="tel" name="phone" required placeholder="(555) 555-5555" class={input} />
+      </div>
+    </>
+  )}
+
+  {(variant === "contact" || variant === "quote") && (
+    <div>
+      <label for={`${id}-service`} class={label}>Service needed</label>
+      <select id={`${id}-service`} name="service" required={variant === "quote"} class={input}>
+        <option value="">Select a service</option>
+        {services.map((s) => <option value={s}>{s}</option>)}
+      </select>
+    </div>
+  )}
+
+  {(variant === "contact" || variant === "links") && (
+    <div>
+      <label for={`${id}-message`} class={label}>{variant === "contact" ? "Tell us more" : "Message"}</label>
+      <textarea id={`${id}-message`} name="message" rows="4" required={variant === "links"} class={`${input} resize-none`}></textarea>
+    </div>
+  )}
+
+  <label class="flex items-start gap-3 text-sm text-neutral-600">
+    <input type="checkbox" name="sms_consent" value="Consented" class="mt-1" />
+    <span>
+      I agree to receive text messages from {business.name} about {consentTopic}. Message and data rates may apply. This is optional.
+    </span>
+  </label>
+
+  <button
+    type="submit"
+    class="w-full bg-accent-500 hover:bg-accent-600 text-neutral-900 font-bold py-3.5 rounded-lg transition-colors duration-200 shadow-sm text-base disabled:opacity-60"
+  >
+    {buttonText}
+  </button>
+
+  {variant !== "quote" && (
+    <p class="text-xs text-neutral-500 text-center">
+      By submitting, you agree to our <a href="/privacy" class="underline hover:text-neutral-600">Privacy Policy</a>. We never share your info.
+    </p>
+  )}
+
+  <div data-w3f-result role="status" aria-live="polite" class="hidden text-center py-3 rounded-lg text-sm font-medium"></div>
+</form>
+
+<script>
+  // Sends the form to Web3Forms without leaving the page and shows a plain message.
+  function wireWeb3Forms() {
+    document.querySelectorAll<HTMLFormElement>("form[data-w3f]").forEach((form) => {
+      if (form.dataset.ready) return;
+      form.dataset.ready = "1";
+      const result = form.querySelector<HTMLElement>("[data-w3f-result]")!;
+      const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        btn.textContent = "Sending...";
+        btn.disabled = true;
+        result.classList.remove("hidden");
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          });
+          const data = await res.json();
+          if (res.ok && data.success !== false) {
+            result.className = "text-center py-3 rounded-lg text-sm font-medium bg-green-50 text-green-700";
+            result.textContent = form.dataset.success ?? "Thanks, we got it.";
+            form.reset();
+            const event = form.dataset.track;
+            if (event) (window as any).posthog?.capture(event, { form: form.id, page: location.pathname });
+          } else {
+            result.className = "text-center py-3 rounded-lg text-sm font-medium bg-red-50 text-red-700";
+            result.textContent = data.message || `Something went wrong. Please call us at ${form.dataset.phone}.`;
+          }
+        } catch {
+          result.className = "text-center py-3 rounded-lg text-sm font-medium bg-red-50 text-red-700";
+          result.textContent = `We could not send that. Please call us at ${form.dataset.phone}.`;
+        }
+        btn.textContent = form.dataset.button ?? "Send";
+        btn.disabled = false;
+      });
+    });
+  }
+  document.addEventListener("astro:page-load", wireWeb3Forms);
+  wireWeb3Forms();
+</script>

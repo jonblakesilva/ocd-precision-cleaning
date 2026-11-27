@@ -10,7 +10,7 @@ order: 4
 image:
   src: "/images/ocd-kitchen-deep-cleaning.webp"
   alt: "Clean kitchen counters and stove after a recurring cleaning visit by O.C.D. Precision Cleaning"
-priceFrom: "$85"
+priceRange: "$85 to $195"
 benefits:
   - "Weekly options"
   - "Bi-weekly plans"
@@ -68,4 +68,4 @@ Life gets busy, and cleaning often falls to the bottom of the list. O.C.D. Preci
 
 ## Pricing
 
-Recurring Cleaning starts at **$85**. Your exact price depends on the size of the space, its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.
+Recurring Cleaning usually runs **$85 to $195** per visit, depending on the size of the space. Your exact price also depends on its condition and how often we come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.

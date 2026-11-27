@@ -72,7 +72,7 @@ An empty one-bedroom apartment can take a few hours. A full house takes longer. 
 No one can promise that, because landlords also look at damage. A thorough clean covers the areas landlords check most.
 
 **How much does move-out cleaning cost?**
-Move-in and move-out cleaning with O.C.D. Precision Cleaning starts at $120. See our [cleaning prices](/cleaning-prices).
+Move-in and move-out cleaning with O.C.D. Precision Cleaning usually runs $120 to $275, depending on the size of the home. See our [cleaning prices](/cleaning-prices).
 
 ## Want it done for you?
 

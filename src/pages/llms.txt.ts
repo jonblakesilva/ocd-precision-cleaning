@@ -22,7 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     "## Service Area",
     `Based in ${business.city}, ${business.state}. Towns served:`,
-    ...locations.map((l: any) => `- ${l.data.city}, ${l.data.state} (${siteUrl}/service-areas/${l.data.urlSlug})`),
+    ...locations.map((l: any) => `- ${l.data.city}, ${l.data.state} (${siteUrl}/locations/${l.data.urlSlug})`),
     "",
     "## Contact",
     `- Phone: ${business.phone}`,

@@ -66,7 +66,7 @@ It depends on the size and condition of the home. Many deep cleans take most of 
 Yes. Weekly cleaning handles the surface. A deep clean reaches the spots that never get touched, like grout and behind appliances.
 
 **How much does a deep clean cost?**
-Deep cleaning with O.C.D. Precision Cleaning starts at $150. Your exact price depends on the size and condition of the home. See our [cleaning prices](/cleaning-prices).
+Deep cleaning with O.C.D. Precision Cleaning usually runs $150 to $345. Your exact price depends on the size and condition of the home. See our [cleaning prices](/cleaning-prices).
 
 ## Ready for a deep clean?
 

@@ -44,7 +44,7 @@ See all the details on our [recurring cleaning plans](/recurring-cleaning-plans)
 
 ## What it costs
 
-Recurring cleaning with O.C.D. Precision Cleaning **starts at $85 per visit**. Your price depends on the size of your home and how often we come. See [cleaning prices](/cleaning-prices) for more.
+Recurring cleaning with O.C.D. Precision Cleaning **usually runs $85 to $195 per visit**. Your price depends on the size of your home and how often we come. See [cleaning prices](/cleaning-prices) for more.
 
 ## Pro tip: write down your top 3
 

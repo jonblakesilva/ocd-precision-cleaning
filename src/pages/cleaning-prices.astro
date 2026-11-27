@@ -16,28 +16,28 @@ const factors = [
   { icon: "lucide:plus-circle", title: "Add-ons", desc: "Inside the fridge, inside the oven, interior windows and blinds can be added to any visit." },
 ];
 const faqs = [
-  { question: "How much does house cleaning cost in Fostoria and Findlay?", answer: "Standard house cleaning starts at $90. Your exact price depends on the size of your home, its condition, the type of cleaning and how often you want service. Call or text (567) 806-1698 for a free quote." },
+  { question: "How much does house cleaning cost in Fostoria and Findlay?", answer: "Standard house cleaning usually runs $90 to $205. Your exact price depends on the size of your home, its condition, the type of cleaning and how often you want service. Call or text (567) 806-1698 for a free quote." },
   { question: "Do recurring cleaning clients pay less?", answer: "Yes. Weekly, bi-weekly and monthly clients pay a lower per-visit rate than one-time cleanings." },
   { question: "Is the quote free?", answer: "Yes. Every quote is free and there is no obligation." },
   { question: "Why does a deep clean cost more than a standard clean?", answer: "A deep clean covers buildup and hard-to-reach areas like grout, baseboards and behind appliances, so it takes more time." },
 ];
 ---
-<Layout title="Cleaning Prices in Fostoria & Findlay, OH" description="What house cleaning costs in Fostoria, Findlay and Northwest Ohio. Starting prices for standard, deep, move-out, apartment and recurring cleaning. Free quotes.">
+<Layout title="Cleaning Prices in Fostoria & Findlay, OH" description="What house cleaning costs in Fostoria, Findlay and Northwest Ohio. Price ranges for standard, deep, move-out, apartment and recurring cleaning. Free quotes.">
   <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) })} /></Fragment>
-  <PageHeader eyebrow="Pricing" title="How Much Does House Cleaning Cost?" subtitle="Every home is different. Here are our starting prices and what changes the final number." crumbs={[{ label: "Cleaning Prices" }]} />
+  <PageHeader eyebrow="Pricing" title="How Much Does House Cleaning Cost?" subtitle="Every home is different. Here are our typical price ranges and what changes the final number." crumbs={[{ label: "Cleaning Prices" }]} />
 
   <section class="py-16 lg:py-20 bg-white">
     <div class="max-w-(--breakpoint-xl) mx-auto px-5">
-      <h2 class="font-heading text-3xl font-bold text-primary-900">Starting prices</h2>
-      <p class="text-neutral-600 mt-2">"From" prices are for a typical small home in good shape. Your free quote gives your exact price.</p>
+      <h2 class="font-heading text-3xl font-bold text-primary-900">Typical price ranges</h2>
+      <p class="text-neutral-600 mt-2">The low end is a small apartment or 1 to 2 bedroom home in good shape. The high end is a large 4+ bedroom home. Your free quote gives your exact price.</p>
       <div class="mt-8 overflow-hidden rounded-2xl ring-1 ring-neutral-200">
         <table class="w-full text-left">
-          <thead class="bg-primary-900 text-white text-sm"><tr><th class="px-5 py-3 font-semibold">Service</th><th class="px-5 py-3 font-semibold">Starting at</th></tr></thead>
+          <thead class="bg-primary-900 text-white text-sm"><tr><th class="px-5 py-3 font-semibold">Service</th><th class="px-5 py-3 font-semibold">Typical price</th></tr></thead>
           <tbody>
             {services.map((s, i) => (
               <tr class={i % 2 ? "bg-neutral-50" : "bg-white"}>
                 <td class="px-5 py-4"><a href={`/services/${s.data.urlSlug}`} class="font-medium text-primary-900 hover:text-accent-700">{s.data.title}</a></td>
-                <td class="px-5 py-4 font-semibold text-primary-900">{s.data.priceFrom ? `${s.data.priceFrom}+` : "Free custom quote"}</td>
+                <td class="px-5 py-4 font-semibold text-primary-900">{s.data.priceRange ?? "Free custom quote"}</td>
               </tr>
             ))}
           </tbody>

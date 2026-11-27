@@ -34,7 +34,7 @@ const servicesCollection = defineCollection({
     icon: z.string().optional(), // icon name from astro-icon (bx/uil sets)
     order: z.number().default(0), // controls listing order
     image: z.object({ src: z.string(), alt: z.string() }).optional(),
-    priceFrom: z.string().optional(), // e.g. "$90", shown as "From $90". Leave out for custom quotes.
+    priceRange: z.string().optional(), // e.g. "$90 to $205". Leave out for custom quotes.
     benefits: z.array(z.string()).optional(),
     checklist: z.array(z.string()).optional(), // "What's included" list
     process: z.array(z.object({ title: z.string(), desc: z.string() })).optional(),

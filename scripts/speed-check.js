@@ -94,7 +94,7 @@ function pickPages() {
   const seen = new Set();
   return urls.filter((u) => {
     const parts = u.split("/").filter(Boolean);
-    const kind = parts.length === 0 ? "home" : parts.length === 1 ? (["services", "service-areas", "blog", "tools"].includes(parts[0]) ? `${parts[0]}-hub` : `page:${parts[0]}`) : parts[0];
+    const kind = parts.length === 0 ? "home" : parts.length === 1 ? (["services", "locations", "service-areas", "blog", "tools"].includes(parts[0]) ? `${parts[0]}-hub` : `page:${parts[0]}`) : parts[0];
     // Keep home, every hub, one child of each section, and contact (it carries the form).
     const key = kind.startsWith("page:") && kind !== "page:contact" ? "simple-page" : kind;
     if (seen.has(key)) return false;

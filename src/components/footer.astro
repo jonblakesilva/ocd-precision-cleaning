@@ -68,7 +68,7 @@ const companyLinks = [
               <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
-            Based in {business.city}, {business.state}<br/>
+            {business.streetAddress}<br/>{business.city}, {business.state} {business.zip}<br/>
             <span class="text-white/60 text-xs">Serving Northwest Ohio</span>
           </div>
         </div>
@@ -137,13 +137,13 @@ const companyLinks = [
         <ul class="space-y-2.5">
           {locations.map((location) => (
             <li>
-              <a href={`/service-areas/${location.data.urlSlug}`} class="text-white/70 hover:text-white text-sm transition-colors">
+              <a href={`/locations/${location.data.urlSlug}`} class="text-white/70 hover:text-white text-sm transition-colors">
                 {location.data.city}, {location.data.state}
               </a>
             </li>
           ))}
           <li>
-            <a href="/service-areas" class="text-accent-400 hover:text-accent-300 text-sm transition-colors font-medium">
+            <a href="/locations" class="text-accent-400 hover:text-accent-300 text-sm transition-colors font-medium">
               All Areas →
             </a>
           </li>

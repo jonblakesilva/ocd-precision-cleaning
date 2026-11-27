@@ -86,8 +86,8 @@ const faqItems = service.data.faqs?.length ? service.data.faqs : genericFaqs;
             {service.data.title}
           </h1>
           <p class="text-white/70 text-lg mt-3 max-w-2xl">{service.data.shortDesc}</p>
-          {service.data.priceFrom && (
-            <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-accent-500 text-neutral-900 font-semibold text-sm px-4 py-1.5">From {service.data.priceFrom}</p>
+          {service.data.priceRange && (
+            <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-accent-500 text-neutral-900 font-semibold text-sm px-4 py-1.5">{service.data.priceRange}</p>
           )}
         </div>
       </div>
@@ -155,7 +155,7 @@ const faqItems = service.data.faqs?.length ? service.data.faqs : genericFaqs;
             </div>
             <p class="text-sm text-neutral-500 mt-3">
               We serve {business.city} and surrounding communities.{" "}
-              <a href="/service-areas" class="text-accent-700 underline underline-offset-2 hover:no-underline">View all service areas →</a>
+              <a href="/locations" class="text-accent-700 underline underline-offset-2 hover:no-underline">View all service areas →</a>
             </p>
           </div>
         )}

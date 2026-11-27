@@ -10,7 +10,7 @@ order: 5
 image:
   src: "/images/ocd-bedroom-before-after-apartment-cleaning.webp"
   alt: "Apartment bedroom before and after cleaning by O.C.D. Precision Cleaning in Northwest Ohio"
-priceFrom: "$80"
+priceRange: "$80 to $145"
 benefits:
   - "Tenant friendly"
   - "Rental focused"
@@ -70,4 +70,4 @@ Apartments and rentals deserve the same professional care as any home. O.C.D. Pr
 
 ## Pricing
 
-Apartment Cleaning starts at **$80**. Your exact price depends on the size of the space, its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.
+Apartment Cleaning usually runs **$80 to $145**, depending on the size of the space. Your exact price also depends on its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.

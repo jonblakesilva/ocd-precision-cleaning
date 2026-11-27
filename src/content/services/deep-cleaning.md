@@ -10,7 +10,7 @@ order: 2
 image:
   src: "/images/ocd-bathroom-deep-cleaning.webp"
   alt: "Bathroom vanity, toilet and tub after a deep cleaning by O.C.D. Precision Cleaning in Ohio"
-priceFrom: "$150"
+priceRange: "$150 to $345"
 benefits:
   - "Thorough detail work"
   - "Kitchens & bathrooms"
@@ -68,4 +68,4 @@ Sometimes a standard clean just isn't enough. O.C.D. Precision Cleaning's deep c
 
 ## Pricing
 
-Deep Cleaning starts at **$150**. Your exact price depends on the size of the space, its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.
+Deep Cleaning usually runs **$150 to $345**, depending on the size of the space. Your exact price also depends on its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.

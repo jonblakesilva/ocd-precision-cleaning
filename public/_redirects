@@ -1,7 +1,7 @@
-# Old site URLs that moved (301 = permanent, keeps search rankings)
-/locations /service-areas 301
-/locations/ /service-areas 301
-/locations/:town /service-areas/:town 301
+# Every old URL is kept exactly as it was, so nothing needs a redirect.
+# These only catch links to retired template paths.
+/service-areas /locations 301
+/service-areas/:town /locations/:town 301
 /proof /reviews 301
 /tools /cleaning-prices 301
 /tools/* /cleaning-prices 301

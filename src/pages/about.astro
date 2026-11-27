@@ -4,23 +4,22 @@ import Cta from "@/components/cta.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
 
-// > CONFIRM (client/intake.md): which title belongs to Chelsey and which to Olivia.
 const team = [
   {
     name: "Chelsey",
-    role: "Owner, Lead Cleaning Specialist",
+    role: "Co-Owner",
     bio: "Helps lead our residential and commercial cleaning, with a focus on quality, consistency and making sure every job meets O.C.D. standards.",
     img: "/images/ocd-precision-cleaning-chelsey-owner.webp",
   },
   {
     name: "Olivia",
-    role: "Owner, Operations & Client Care",
+    role: "Co-Owner",
     bio: "Works across residential and commercial jobs while helping run scheduling, customer relationships and day-to-day operations.",
     img: "/images/ocd-precision-cleaning-olivia-owner.webp",
   },
   {
     name: "Donovan",
-    role: "Owner, Business Operations & Client Relations",
+    role: "Co-Owner",
     bio: "Runs estimates, client relationships and property partnerships, and stays hands-on in the field to keep our quality high.",
     img: "/images/ocd-precision-cleaning-donovan-owner.webp",
   },
@@ -36,7 +35,7 @@ const values = [
 
 <Layout
   title="About Our Fostoria Cleaning Team"
-  description="Meet Chelsey, Olivia and Donovan, the owners of O.C.D. Precision Cleaning. A local, fully insured cleaning team serving Fostoria, Findlay and Northwest Ohio."
+  description="Meet Chelsey, Olivia and Donovan, the co-owners of O.C.D. Precision Cleaning. A local, fully insured cleaning team serving Fostoria, Findlay and Northwest Ohio."
 >
   <section class="bg-primary-900 text-white py-20 lg:py-24">
     <div class="max-w-(--breakpoint-xl) mx-auto px-5 grid lg:grid-cols-2 gap-12 items-center">
@@ -72,11 +71,11 @@ const values = [
 
   <section class="py-20 bg-neutral-50">
     <div class="max-w-(--breakpoint-xl) mx-auto px-5">
-      <h2 class="font-heading text-3xl lg:text-4xl font-bold text-primary-900 text-center">Meet the owners</h2>
+      <h2 class="font-heading text-3xl lg:text-4xl font-bold text-primary-900 text-center">Meet the co-owners</h2>
       <div class="grid md:grid-cols-3 gap-6 mt-12">
         {team.map((m) => (
           <article class="bg-white rounded-2xl ring-1 ring-neutral-200 overflow-hidden" data-aos="fade-up">
-            <img src={m.img} alt={`${m.name}, owner of O.C.D. Precision Cleaning in Fostoria, Ohio`} width="600" height="900" loading="lazy" class="w-full aspect-[4/5] object-cover object-top" />
+            <img src={m.img} alt={`${m.name}, co-owner of O.C.D. Precision Cleaning in Fostoria, Ohio`} width="600" height="900" loading="lazy" class="w-full aspect-[4/5] object-cover object-top" />
             <div class="p-6">
               <h3 class="font-heading text-xl font-bold text-primary-900">{m.name}</h3>
               <p class="text-accent-700 text-sm font-semibold mt-1">{m.role}</p>

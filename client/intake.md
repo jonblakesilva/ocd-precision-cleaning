@@ -23,7 +23,7 @@ Mode: **rebuild**. Old site: https://ocdprecisioncleaning.com (React/Vite build,
   > CONFIRM: Is (567) 806-1698 also the number on the Google Business Profile? If (567) 208-0454 is the real main line and 806-1698 is a tracking number, we put the main line in schemaPhone.
 - Email: ocdprecisioncleaning@gmail.com. Source: old site, CRM.
 - Address: CRM shows 104 S State Route 587, Fostoria, OH 44830. The old site never showed a street address (service-area style).
-  > CONFIRM: Keep the street address off the site (service-area business), showing only Fostoria, OH 44830?
+  Owner answer 2026-11-27: "We have a service location." Street address now shows in the footer, contact page and search data.
 - Home base: the old site's titles and copy say "based in Findlay, OH", but the Fostoria page says "We live right here in Fostoria" and the CRM address is Fostoria.
   > CONFIRM: The new site uses Fostoria, OH as home base and still targets Findlay with its own page. Is that right?
 - Hours: not found. [NEEDS INPUT: Business hours, or leave them out?]
@@ -47,7 +47,7 @@ Each service below is copied from the old site. Old site copy was agency or AI w
 - **Property Maintenance & Unit Turns** (/services/property-maintenance). Painting, drywall, minor repairs, fixtures, non-licensed maintenance. Custom quote. See above.
 - **Junk Removal & Trash-Outs** (/services/junk-removal). From $100. See above.
 
-> CONFIRM: The "from" prices above ($80 to $150) came from the old quote calculator, while the old /cleaning-prices page said "Free Custom Quote" for everything. Show the from prices on the new site or not?
+Owner answer 2026-11-27: prices are fine shown as a range. Ranges = old calculator base price (smallest home) to base x 2.3 (largest home), apartments x 1.8: residential $90 to $205, deep $150 to $345, move-out $120 to $275, recurring $85 to $195 per visit, apartment $80 to $145, junk removal $100 to $230.
 [NEEDS INPUT: Which 3 to 5 services make the most money, and which do you want less of?]
 
 ## Areas
@@ -69,7 +69,7 @@ Fostoria (Hancock, Wood and Seneca counties), Findlay, Tiffin, Bowling Green, To
 
 - Chelsey, owner, "Lead Cleaning Specialist" (old /about caption). The old gallery calls Chelsey "Operations & Client Care".
 - Olivia, owner, "Operations & Client Care" (old /about caption). The old gallery calls Olivia "Lead Cleaning Specialist".
-  > CONFIRM: Which title belongs to Chelsey and which to Olivia? The old site has them both ways. Also which photo is which (red hair = Chelsey?).
+  Owner answer 2026-11-27: all three are Co-Owners. The site shows "Co-Owner" for each.
 - Donovan (Crowe), owner, "Business Operations & Client Relations".
 
 ## Competitors
@@ -97,11 +97,11 @@ Yellow #F4C400, charcoal #2B2B2B, near-black #111111, light gray #F6F6F6. Fonts 
 ## Reviews
 
 The old town pages each had one quote with a full name (for example "Alyssa Kromer, Toledo"). One author is "Peanut Butter Bagel" (a Facebook name).
-> CONFIRM: Are the ten town-page quotes real, word-for-word reviews, and is it OK to show the names? Until confirmed they stay on the town pages exactly as written.
+Owner answer 2026-11-27: assumed real (they were on the old site). Kept word for word with names.
 
 ## Old URLs
 
-Every old URL keeps working. Pages that moved get a 301 in public/_redirects.
+Every old URL keeps working. Nothing moved, so no old URL needs a 301.
 
 | Old URL | New URL |
 |---|---|
@@ -109,8 +109,8 @@ Every old URL keeps working. Pages that moved get a 301 in public/_redirects.
 | /services/residential-cleaning, deep-cleaning, move-in-out-cleaning, apartment-cleaning, recurring-cleaning, commercial-cleaning, airbnb-vacation-rental-cleaning, property-maintenance, junk-removal | same |
 | /recurring-cleaning-plans, /cleaning-prices, /standard-vs-deep-cleaning, /us-vs-them, /warranty, /careers, /reviews, /resources | same |
 | /who-we-serve and its 8 sub-pages | same |
-| /locations | /service-areas (301) |
-| /locations/fostoria-oh and the other 9 towns | /service-areas/<town>-oh (301) |
+| /locations | same |
+| /locations/fostoria-oh and the other 9 towns | same |
 | /blog/how-often-schedule-deep-clean, /blog/move-out-cleaning-checklist, /blog/why-professional-cleaning-saves-time | same |
 
 ## Open questions
@@ -120,7 +120,7 @@ Listed above as CONFIRM and NEEDS INPUT lines. Run `npm run open-items`.
 ## Build notes (2026-11-27)
 
 - Rebuilt on Jonathan's local-service-template (Astro + Tailwind v4), hosted on Cloudflare Workers static assets (`wrangler.jsonc`, account Jonsilva21ohio).
-- Pages build as `about.html` so every old URL (no trailing slash) still works. Moved URLs are 301'd in `public/_redirects`.
+- Pages build as `about.html` so every old URL (no trailing slash) still works. Every old URL is unchanged (no 301s needed).
 - Forms, booking calendar, chat bubble and review widget all point at the same CRM sub-account the old site used.
 - Blog schedule: four weekly posts dated Dec 1, 8, 15 and 22, 2026. Future-dated posts stay hidden until their date. `.github/workflows/deploy.yml` rebuilds every Tuesday morning so each one goes live on time.
 - Terms and privacy pages are the template's standard wording with O.C.D. details filled in. Owner should read them once.

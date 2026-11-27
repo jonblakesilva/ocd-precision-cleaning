@@ -10,7 +10,7 @@ order: 1
 image:
   src: "/images/ocd-carpet-vacuuming-residential-cleaning.webp"
   alt: "O.C.D. Precision Cleaning team member vacuuming carpet during a residential cleaning in Northwest Ohio"
-priceFrom: "$90"
+priceRange: "$90 to $205"
 benefits:
   - "Fully insured"
   - "Free quotes"
@@ -67,4 +67,4 @@ Your home is where you relax, recharge, and spend time with the people you love.
 
 ## Pricing
 
-Residential Cleaning starts at **$90**. Your exact price depends on the size of the space, its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.
+Residential Cleaning usually runs **$90 to $205**, depending on the size of the space. Your exact price also depends on its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.

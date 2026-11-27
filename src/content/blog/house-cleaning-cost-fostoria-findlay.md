@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "How Much Does House Cleaning Cost in Fostoria and Findlay, Ohio?"
-snippet: "Real starting prices for house cleaning, deep cleaning, move-out and recurring cleaning in Fostoria, Findlay and Northwest Ohio, and what changes the price."
+snippet: "Real price ranges for house cleaning, deep cleaning, move-out and recurring cleaning in Fostoria, Findlay and Northwest Ohio, and what changes the price."
 image:
   src: "/images/ocd-carpet-vacuuming-residential-cleaning.webp"
   alt: "O.C.D. Precision Cleaning team member vacuuming carpet during a house cleaning in Ohio"
@@ -9,28 +9,28 @@ publishDate: "2026-12-08"
 category: "Pricing"
 tags: ["house cleaning cost", "cleaning prices", "Fostoria", "Findlay", "Northwest Ohio"]
 tldr:
-  - "Standard house cleaning with O.C.D. starts at $90."
-  - "Deep cleaning starts at $150, move-in or move-out at $120, apartments at $80."
-  - "Recurring cleaning starts at $85 per visit, the best per-visit rate."
+  - "Standard house cleaning with O.C.D. usually runs $90 to $205."
+  - "Deep cleaning runs $150 to $345, move-in or move-out $120 to $275, apartments $80 to $145."
+  - "Recurring cleaning runs $85 to $195 per visit, the best per-visit rate."
   - "Size, condition, type of clean and how often you book change the final price."
 ---
 
-"How much does it cost?" is the first thing most people ask. Here are **real starting prices** for O.C.D. Precision Cleaning in Fostoria, Findlay and across Northwest Ohio, plus what moves the number up or down.
+"How much does it cost?" is the first thing most people ask. Here are **real price ranges** for O.C.D. Precision Cleaning in Fostoria, Findlay and across Northwest Ohio, plus what moves the number up or down.
 
-## Starting prices
+## Price ranges
 
-| Service | Starting at |
+| Service | Typical price |
 |---|---|
-| [Standard house cleaning](/services/residential-cleaning) | $90 |
-| [Recurring cleaning](/services/recurring-cleaning) (per visit) | $85 |
-| [Apartment cleaning](/services/apartment-cleaning) | $80 |
-| [Move-in / move-out cleaning](/services/move-in-out-cleaning) | $120 |
-| [Deep cleaning](/services/deep-cleaning) | $150 |
-| [Junk removal](/services/junk-removal) | $100 |
+| [Standard house cleaning](/services/residential-cleaning) | $90 to $205 |
+| [Recurring cleaning](/services/recurring-cleaning) (per visit) | $85 to $195 |
+| [Apartment cleaning](/services/apartment-cleaning) | $80 to $145 |
+| [Move-in / move-out cleaning](/services/move-in-out-cleaning) | $120 to $275 |
+| [Deep cleaning](/services/deep-cleaning) | $150 to $345 |
+| [Junk removal](/services/junk-removal) | $100 to $230 |
 | [Commercial cleaning](/services/commercial-cleaning) | Custom quote |
 | [Unit turns and property maintenance](/services/property-maintenance) | Custom quote |
 
-"Starting at" means a typical smaller space in good shape. Your free quote gives you your exact price.
+The low end is a small apartment or 1 to 2 bedroom home in good shape. The high end is a large 4+ bedroom home. Your free quote gives you your exact price.
 
 ## What changes the price
 
@@ -65,7 +65,7 @@ We never charge a travel fee inside Fostoria. Call or text to ask about your tow
 Yes. Quotes are always free with no obligation.
 
 **Do you clean in Findlay?**
-Yes. We clean homes and businesses all over [Findlay](/service-areas/findlay-oh), plus [Fostoria](/service-areas/fostoria-oh), Tiffin, Bowling Green and Toledo.
+Yes. We clean homes and businesses all over [Findlay](/locations/findlay-oh), plus [Fostoria](/locations/fostoria-oh), Tiffin, Bowling Green and Toledo.
 
 ## Get your exact price
 

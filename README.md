@@ -1,3 +1,14 @@
+# O.C.D. Precision Cleaning website
+
+Live site: https://ocdprecisioncleaning.com. Built on [local-service-template](https://github.com/jonblakesilva/local-service-template) (Astro + Tailwind v4), hosted on Cloudflare Workers static assets.
+
+- Business details: `src/config/business.ts`. Open owner questions: `client/intake.md` (`npm run open-items`).
+- Every URL from the old site is kept exactly (`/about`, `/services/deep-cleaning`, `/locations/findlay-oh` and so on), so no rankings move.
+- Deploy: push to `main`. `.github/workflows/deploy.yml` builds, audits and runs `wrangler deploy`. It also runs every Tuesday 6am Eastern so future-dated blog posts go live on their date. Needs the `CLOUDFLARE_API_TOKEN` repo secret (Cloudflare > My Profile > API Tokens > "Edit Cloudflare Workers" template).
+- Manual deploy: `npx wrangler login`, then `npm run deploy`.
+
+---
+
 # Local Service & Contractor Website Template
 
 A modern, production-ready Astro website template built for local service businesses — contractors, HVAC, lawn care, roofing, plumbing, electricians, and any other trade or home service company.

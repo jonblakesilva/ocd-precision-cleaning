@@ -70,9 +70,9 @@ import { business } from "@/config/business";
                 </svg>
               </div>
               <div>
-                <div class="font-semibold text-primary-900 text-sm">Service Area</div>
-                <p class="text-neutral-700 font-medium">Based in {business.city}, {business.state}</p>
-                <p class="text-neutral-500 text-xs mt-1">Northwest Ohio · <a href="/service-areas" class="text-accent-700 underline underline-offset-2 hover:no-underline">View all areas</a></p>
+                <div class="font-semibold text-primary-900 text-sm">Location</div>
+                <p class="text-neutral-700 font-medium">{business.streetAddress}<br/>{business.city}, {business.state} {business.zip}</p>
+                <p class="text-neutral-500 text-xs mt-1">Northwest Ohio · <a href="/locations" class="text-accent-700 underline underline-offset-2 hover:no-underline">View all areas</a></p>
               </div>
             </div>
           </div>

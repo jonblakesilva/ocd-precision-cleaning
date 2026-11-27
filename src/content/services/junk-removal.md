@@ -10,7 +10,7 @@ order: 9
 image:
   src: "/images/ocd-junk-removal-cleanout.webp"
   alt: "Cluttered room being cleared during a junk removal and trash-out in Northwest Ohio"
-priceFrom: "$100"
+priceRange: "$100 to $230"
 benefits:
   - "Full removal"
   - "Furniture & appliances"
@@ -68,4 +68,4 @@ Need to clear out a space? O.C.D. Precision Cleaning offers junk removal and tra
 
 ## Pricing
 
-Junk Removal & Trash-Outs starts at **$100**. Your exact price depends on the size of the space, its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.
+Junk Removal & Trash-Outs usually runs **$100 to $230**, depending on the size of the space. Your exact price also depends on its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.

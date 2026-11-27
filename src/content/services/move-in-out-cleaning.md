@@ -10,7 +10,7 @@ order: 3
 image:
   src: "/images/ocd-move-out-living-area-cleaning.webp"
   alt: "Empty living room and kitchen after a move-out cleaning by O.C.D. Precision Cleaning in Ohio"
-priceFrom: "$120"
+priceRange: "$120 to $275"
 benefits:
   - "Fresh start"
   - "Deposit friendly"
@@ -72,4 +72,4 @@ Whether you're walking into a new home or leaving one behind, O.C.D. Precision C
 
 ## Pricing
 
-Move-In / Move-Out Cleaning starts at **$120**. Your exact price depends on the size of the space, its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.
+Move-In / Move-Out Cleaning usually runs **$120 to $275**, depending on the size of the space. Your exact price also depends on its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.

@@ -3,7 +3,7 @@
   // Deploy: npm run deploy   (builds the site, then uploads dist/ with wrangler)
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ocd-precision-cleaning",
-  "account_id": "f818b81ead097a722942b699b51784ce",
+  "account_id": "de68fb51e2414d59337dcf11a013af85",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",

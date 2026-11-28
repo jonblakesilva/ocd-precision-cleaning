@@ -23,7 +23,7 @@ const schema = {
   priceRange: business.priceRange,
   address: {
     "@type": "PostalAddress",
-    streetAddress: business.streetAddress,
+    ...(business.streetAddress && { streetAddress: business.streetAddress }),
     addressLocality: business.city,
     addressRegion: business.state,
     postalCode: business.zip,

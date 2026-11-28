@@ -27,8 +27,8 @@ export const business = {
   // ── Location ──
   // Service-area businesses often have no public street address.
   // Fill city/state/zip for local SEO without exposing a home address.
-  // Street address (they have a service location, so it shows on the site and in search data).
-  streetAddress: "104 S State Route 587",
+  // Service-area business: no street address on the site or in search data (owner, 2026-11-27).
+  streetAddress: "",
   city: "Fostoria",
   state: "OH",
   zip: "44830",

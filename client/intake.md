@@ -13,7 +13,7 @@ Mode: **rebuild**. Old site: https://ocdprecisioncleaning.com (React/Vite build,
 7. Trust claims on the old site: fully insured, free quotes, 100% recommended with 21 reviews, a 24-hour reclean promise.
 8. Brand: yellow #F4C400 and charcoal #2B2B2B, logo "O.C.D. Precision Cleaning" with a spray bottle in the D.
 9. Phone for the site: (567) 806-1698 (confirmed by Jonathan 2026-11-27).
-10. Hosting target: Cloudflare Workers (static assets), Jonsilva21ohio account.
+10. Hosting target: Cloudflare Workers (static assets), Tyenorden11@gmail.com account (where the other agency sites live).
 
 ## Contact and NAP
 
@@ -23,7 +23,7 @@ Mode: **rebuild**. Old site: https://ocdprecisioncleaning.com (React/Vite build,
   > CONFIRM: Is (567) 806-1698 also the number on the Google Business Profile? If (567) 208-0454 is the real main line and 806-1698 is a tracking number, we put the main line in schemaPhone.
 - Email: ocdprecisioncleaning@gmail.com. Source: old site, CRM.
 - Address: CRM shows 104 S State Route 587, Fostoria, OH 44830. The old site never showed a street address (service-area style).
-  Owner answer 2026-11-27: "We have a service location." Street address now shows in the footer, contact page and search data.
+  Owner answer 2026-11-27: service area only. No street address on the site or in search data; Fostoria, OH 44830 only.
 - Home base: the old site's titles and copy say "based in Findlay, OH", but the Fostoria page says "We live right here in Fostoria" and the CRM address is Fostoria.
   > CONFIRM: The new site uses Fostoria, OH as home base and still targets Findlay with its own page. Is that right?
 - Hours: not found. [NEEDS INPUT: Business hours, or leave them out?]
@@ -119,7 +119,7 @@ Listed above as CONFIRM and NEEDS INPUT lines. Run `npm run open-items`.
 
 ## Build notes (2026-11-27)
 
-- Rebuilt on Jonathan's local-service-template (Astro + Tailwind v4), hosted on Cloudflare Workers static assets (`wrangler.jsonc`, account Jonsilva21ohio).
+- Rebuilt on Jonathan's local-service-template (Astro + Tailwind v4), hosted on Cloudflare Workers static assets (`wrangler.jsonc`, Tye's account Tyenorden11@gmail.com).
 - Pages build as `about.html` so every old URL (no trailing slash) still works. Every old URL is unchanged (no 301s needed).
 - Forms, booking calendar, chat bubble and review widget all point at the same CRM sub-account the old site used.
 - Blog schedule: four weekly posts dated Dec 1, 8, 15 and 22, 2026. Future-dated posts stay hidden until their date. `.github/workflows/deploy.yml` rebuilds every Tuesday morning so each one goes live on time.

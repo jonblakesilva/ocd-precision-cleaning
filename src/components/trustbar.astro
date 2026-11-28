@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
 
 const items = [
-  { icon: "lucide:thumbs-up", label: "100% Recommended", sub: `${business.reviewCount} local reviews` },
+  { icon: "lucide:star", label: `Rated ${business.rating} Stars`, sub: `${business.reviewCount}+ Google & Facebook reviews` },
   { icon: "lucide:shield-check", label: "Fully Insured", sub: "Peace of mind on every job" },
   { icon: "lucide:badge-check", label: business.guaranteeText, sub: "Tell us within 24 hours" },
   { icon: "lucide:message-circle", label: "Call or Text", sub: business.phone },

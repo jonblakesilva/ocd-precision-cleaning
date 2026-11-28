@@ -60,7 +60,7 @@ Fostoria (Hancock, Wood and Seneca counties), Findlay, Tiffin, Bowling Green, To
 - "Fully insured" (old site, many pages). The old /us-vs-them page also says "100% insured & bonded".
   > CONFIRM: Fully insured, yes. Bonded too? The new site says only "fully insured" until you confirm bonded.
 - "100% recommended, 21 reviews" (old site home and about). Old schema claimed a 5.0 rating from 21 reviews.
-  > CONFIRM: Where are the 21 reviews (Google or Facebook)? Star ratings stay out of search data (showRatingInSchema false) until they match Google.
+  Live reviews widget (2026-11-27) shows 5.00 from 23 reviews across Google and Facebook. Site now says "Rated 5.0 by 23+ local customers". Schema rating stays off until the Google-only count is known.
 - Satisfaction promise: "If you are ever dissatisfied with any aspect of our recent cleaning, contact us within 24 hours. We will return and reclean the specific area at no additional cost." (old /warranty)
 - Year founded, jobs completed, licence: not found. Hidden on the new site. [NEEDS INPUT: Year the business started (optional)?]
 - Real photos: team photos, before/after (fridge, bathtub, bedroom), bathroom, kitchen and move-out photos. Some old images (living rooms, office, hallway, house exterior) look AI-made and are used only as illustrations, never as proof of work.

@@ -71,14 +71,14 @@ export const business = {
   },
 
   // ── Trust / SEO signals ──
-  reviewCount: 21,            // shown in hero and trust bar ("200+ reviews")
+  reviewCount: 23,            // shown in hero and trust bar ("200+ reviews")
   rating: "5.0",              // shown as "Rated 4.9/5"
   // Put the star rating and reviews into search-engine data (schema)? Leave false until
   // reviewCount and rating above are your REAL Google numbers. Fake ratings in schema can get a site penalized.
   showRatingInSchema: false,
   // How the reviews are described on the site, in the owner's words. Shown instead of a star rating.
   // CONFIRM with the owner where the 21 reviews live (Google or Facebook) before turning on the schema rating.
-  reviewSummary: "100% recommended by 21 local reviewers",
+  reviewSummary: "Rated 5.0 by 23+ local customers",
   // Extra links shown in the footer.
   clientPortalUrl: "https://clientportal.ocdprecisioncleaning.com/",
   // Live chat bubble (from the CRM). "" turns it off. Loaded after the page settles so it never slows the first paint.

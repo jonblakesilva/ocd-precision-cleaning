@@ -1,0 +1,93 @@
+# O.C.D. Precision Cleaning: Automated Weekly Blog Topic Roadmap
+
+This queue feeds the **Weekly SEO Blog Publisher** automation (runs every Monday at 9:00 AM America/Detroit).
+- The automation picks the **first unchecked `[ ]` topic** below, writes a 900 to 1,200 word SEO post in `src/content/blog/`, checks it with `npm run build`, `npm run audit`, and `npm run check-placeholders`, marks the item `[x]`, and commits and pushes to `main`.
+- Edit, reorder, or add your own topics anytime. When all topics are checked off, the automation generates fresh Northwest Ohio cleaning topics that do not duplicate existing files in `src/content/blog/`.
+
+## Image Policy
+1. First check `public/images/` for a matching verified WebP photo (real team/work photos or existing clean blog illustrations).
+2. If a fresh illustration is better suited, fetch a royalty-free image from **Unsplash**, **Pixabay**, or **Wikimedia Commons**, convert it to WebP (max 1200px wide, quality ~82) saved as `public/images/ocd-blog-<slug>.webp`, and never commit raw JPG or PNG files.
+
+---
+
+## Upcoming Topic Queue
+
+- [x] **How to Get Your Full Security Deposit Back in Bowling Green & Findlay** *(Published 2026-12-01 as `security-deposit-cleaning-bowling-green-findlay.md`)*
+  - Target keyword: `move out cleaning bowling green ohio`, `get security deposit back ohio`
+  - Links to: `/services/move-in-out-cleaning`, `/services/apartment-cleaning`, `/locations/bowling-green-oh`, `/locations/findlay-oh`
+  - Category: `Move-Out`
+
+- [ ] **Weekly vs. Bi-Weekly vs. Monthly Cleaning: Which Plan Saves the Most Money?**
+  - Target keyword: `bi-weekly vs weekly house cleaning cost`, `recurring cleaning fostoria ohio`
+  - Links to: `/services/recurring-cleaning`, `/recurring-cleaning-plans`, `/cleaning-prices`, `/locations/fostoria-oh`
+  - Category: `Pricing & Plans`
+
+- [ ] **Port Clinton Airbnb Turnover Checklist: 5-Star Cleanings Between Guests**
+  - Target keyword: `airbnb cleaning port clinton ohio`, `vacation rental turnover checklist`
+  - Links to: `/services/airbnb-vacation-rental-cleaning`, `/locations/port-clinton-oh`, `/contact`
+  - Category: `Vacation Rentals`
+
+- [ ] **What Should Be Included in Commercial Office Cleaning in Findlay & Toledo?**
+  - Target keyword: `commercial office cleaning findlay oh`, `office cleaning checklist toledo`
+  - Links to: `/services/commercial-cleaning`, `/who-we-serve/offices-small-businesses`, `/locations/findlay-oh`, `/locations/toledo-oh`
+  - Category: `Commercial`
+
+- [ ] **Northwest Ohio Spring Cleaning Checklist: Room-by-Room Reset After Winter**
+  - Target keyword: `spring cleaning checklist ohio`, `deep cleaning tiffin ohio`
+  - Links to: `/services/deep-cleaning`, `/standard-vs-deep-cleaning`, `/locations/tiffin-oh`, `/locations/fremont-oh`
+  - Category: `Seasonal`
+
+- [ ] **How Landlords in Tiffin & Fostoria Turn Rental Units Faster Between Tenants**
+  - Target keyword: `rental unit turnover cleaning fostoria`, `landlord cleaning service tiffin oh`
+  - Links to: `/services/property-maintenance`, `/services/move-in-out-cleaning`, `/who-we-serve/landlords`, `/locations/tiffin-oh`
+  - Category: `Property Management`
+
+- [ ] **Hard Water Stains in Northwest Ohio Bathrooms: How Pros Remove Buildup Safely**
+  - Target keyword: `remove hard water stains bathroom`, `deep bathroom cleaning perrysburg oh`
+  - Links to: `/services/deep-cleaning`, `/services/residential-cleaning`, `/locations/perrysburg-oh`, `/locations/maumee-oh`
+  - Category: `Cleaning Tips`
+
+- [ ] **Garage, Basement & Estate Cleanouts: When to Hire Junk Removal Plus Deep Cleaning**
+  - Target keyword: `junk removal fostoria ohio`, `trash out cleaning service findlay`
+  - Links to: `/services/junk-removal`, `/services/move-in-out-cleaning`, `/locations/fostoria-oh`, `/cleaning-prices`
+  - Category: `Cleanouts`
+
+- [ ] **How to Prepare Your Home Before Your Cleaning Team Arrives**
+  - Target keyword: `how to prepare for house cleaners`, `house cleaning tips sylvania oh`
+  - Links to: `/services/residential-cleaning`, `/services/recurring-cleaning`, `/locations/sylvania-oh`, `/warranty`
+  - Category: `Homeowner Guide`
+
+- [ ] **Move-In Cleaning Checklist for New Homeowners in Perrysburg & Maumee**
+  - Target keyword: `move in cleaning perrysburg oh`, `new home cleaning checklist`
+  - Links to: `/services/move-in-out-cleaning`, `/services/deep-cleaning`, `/locations/perrysburg-oh`, `/locations/maumee-oh`
+  - Category: `Move-In`
+
+- [ ] **Allergy-Season Cleaning Guide for Ohio Homes: Cutting Dust, Pollen & Pet Dander**
+  - Target keyword: `allergy cleaning tips ohio`, `deep cleaning for allergies findlay`
+  - Links to: `/services/deep-cleaning`, `/services/recurring-cleaning`, `/who-we-serve/busy-families`, `/locations/findlay-oh`
+  - Category: `Seasonal`
+
+- [ ] **Apartment Cleaning Cost & Checklist for Busy Renters in Toledo & Bowling Green**
+  - Target keyword: `apartment cleaning toledo ohio`, `apartment cleaning cost`
+  - Links to: `/services/apartment-cleaning`, `/who-we-serve/renters`, `/locations/toledo-oh`, `/cleaning-prices`
+  - Category: `Apartments`
+
+- [ ] **Kitchen Deep Clean Guide: Degreasing Cabinets, Stovetops, Ovens & Fridges**
+  - Target keyword: `kitchen deep cleaning checklist`, `degrease kitchen cabinets`
+  - Links to: `/services/deep-cleaning`, `/standard-vs-deep-cleaning`, `/locations/fremont-oh`
+  - Category: `Cleaning Tips`
+
+- [ ] **How to Choose a Trustworthy Local Cleaning Company (Without Franchise Markups)**
+  - Target keyword: `best local house cleaning company northwest ohio`, `local vs franchise cleaning`
+  - Links to: `/us-vs-them`, `/about`, `/reviews`, `/warranty`
+  - Category: `Hiring Guide`
+
+- [ ] **Back-to-School Home Reset: Easy Cleaning Routines for Busy Northwest Ohio Families**
+  - Target keyword: `cleaning routine for busy families`, `house cleaning service fremont oh`
+  - Links to: `/services/recurring-cleaning`, `/who-we-serve/busy-families`, `/locations/fremont-oh`, `/locations/fostoria-oh`
+  - Category: `Seasonal`
+
+- [ ] **Pre-Sale Home Cleaning Checklist: Making Your Listing Shine for Ohio Homebuyers**
+  - Target keyword: `cleaning house before selling ohio`, `pre-listing deep cleaning toledo`
+  - Links to: `/services/deep-cleaning`, `/services/move-in-out-cleaning`, `/locations/toledo-oh`, `/locations/sylvania-oh`
+  - Category: `Real Estate`

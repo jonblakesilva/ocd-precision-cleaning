@@ -192,6 +192,7 @@ const makeDescription =
         defer
       ></script>
     )}
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     {!minimal && business.chatWidgetId && (
       <script is:inline define:vars={{ chatId: business.chatWidgetId }}>
         // Live chat: loads once, after the page settles, and survives page-to-page navigation.

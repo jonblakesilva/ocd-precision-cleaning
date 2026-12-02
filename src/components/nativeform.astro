@@ -9,11 +9,12 @@ interface Props {
 
 const { variant = "contact", formId } = Astro.props;
 const services = (await getCollection("services", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
-const webhookUrl = import.meta.env.PUBLIC_GHL_WEBHOOK_URL ?? "";
+const turnstileSitekey = "0x4AAAAAAGdAMxtEMmDKG-Wc";
 
 const id = formId ?? `ocd-${variant}-form`;
 const isCompact = variant === "hero" || variant === "links";
 const isCareers = variant === "careers";
+const turnstileAction = isCareers ? "careers" : "quote";
 const submitLabel = isCareers ? "Submit Application →" : isCompact ? "Get My Free Quote →" : "Request My Free Quote →";
 const sourceLabel =
   variant === "hero"
@@ -33,11 +34,13 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neu
   id={id}
   name={id}
   method="POST"
-  action="/thank-you"
+  action="/api/lead"
   data-ocd-native-form
-  data-webhook-url={webhookUrl}
   data-form-source={sourceLabel}
+  data-turnstile-sitekey={turnstileSitekey}
+  data-turnstile-action={turnstileAction}
   class="space-y-4"
+  novalidate
 >
   <input type="hidden" name="source" value={sourceLabel} />
   <input type="hidden" name="page_url" value="" data-page-url />
@@ -61,11 +64,30 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neu
   <div class="grid sm:grid-cols-2 gap-3.5">
     <div>
       <label for={`${id}-phone`} class={labelClass}>Phone Number *</label>
-      <input id={`${id}-phone`} type="tel" name="phone" autocomplete="tel" placeholder="(567) 555-1234" required class={inputClass} />
+      <input
+        id={`${id}-phone`}
+        type="tel"
+        name="phone"
+        inputmode="tel"
+        autocomplete="tel"
+        placeholder="(567) 555-1234"
+        required
+        class={inputClass}
+      />
+      <p data-error-phone class="hidden text-xs text-red-600 mt-1"></p>
     </div>
     <div>
       <label for={`${id}-email`} class={labelClass}>Email Address *</label>
-      <input id={`${id}-email`} type="email" name="email" autocomplete="email" placeholder="jane@example.com" required class={inputClass} />
+      <input
+        id={`${id}-email`}
+        type="email"
+        name="email"
+        autocomplete="email"
+        placeholder="jane@gmail.com"
+        required
+        class={inputClass}
+      />
+      <p data-error-email class="hidden text-xs text-red-600 mt-1"></p>
     </div>
   </div>
 
@@ -144,6 +166,9 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neu
     </span>
   </label>
 
+  <!-- Cloudflare Turnstile Managed Security Widget -->
+  <div data-turnstile-slot class="min-h-[65px] flex items-center"></div>
+
   <button
     type="submit"
     class="w-full bg-accent-500 hover:bg-accent-600 text-neutral-900 font-bold py-3.5 px-6 rounded-xl transition-all duration-200 shadow-sm hover:-translate-y-0.5 active:translate-y-0 text-base cursor-pointer"
@@ -151,79 +176,303 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neu
     {submitLabel}
   </button>
 
-  <p class="text-xs text-neutral-500 text-center">
-    Free quote, no obligation. Or call/text <a href={`tel:${business.phoneRaw}`} class="font-semibold text-primary-900 hover:text-accent-700">{business.phone}</a>.
-  </p>
+  <div class="flex items-center justify-between text-xs text-neutral-500 gap-2">
+    <span>
+      Free quote, no obligation. Call/text <a href={`tel:${business.phoneRaw}`} class="font-semibold text-primary-900 hover:text-accent-700">{business.phone}</a>.
+    </span>
+    <span data-draft-indicator class="hidden text-[11px] font-medium text-neutral-500 shrink-0">Progress saved</span>
+  </div>
 
   <div data-form-status class="hidden rounded-xl p-4 text-sm font-medium text-center" role="status" aria-live="polite"></div>
 </form>
 
 <script>
+  const FAKE_DOMAINS = new Set([
+    "example.com", "example.org", "example.net", "test.com", "test.org",
+    "fake.com", "fakeemail.com", "none.com", "asdf.com", "mailinator.com",
+    "guerrillamail.com", "guerrillamail.org", "tempmail.com", "temp-mail.org",
+    "10minutemail.com", "yopmail.com", "trashmail.com", "sharklasers.com",
+    "dispostable.com", "throwawaymail.com", "getnada.com", "maildrop.cc",
+  ]);
+
+  function normalizeUSPhone(raw: string): string | null {
+    const digits = raw.replace(/\D/g, "");
+    const ten = digits.length === 11 && digits.startsWith("1") ? digits.slice(1) : digits;
+    if (ten.length !== 10) return null;
+    const area = ten.slice(0, 3);
+    const exchange = ten.slice(3, 6);
+    const line = ten.slice(6, 10);
+    if (!/^[2-9]\d{2}$/.test(area) || !/^[2-9]\d{2}$/.test(exchange)) return null;
+    if (area === "555" || area.endsWith("11") || exchange.endsWith("11")) return null;
+    if (exchange === "555" && Number(line) >= 100 && Number(line) <= 199) return null;
+    if (/^(\d)\1{9}$/.test(ten)) return null;
+    if (ten === "1234567890" || ten === "2345678901" || ten === "9876543210") return null;
+    return `(${area}) ${exchange}-${line}`;
+  }
+
+  function formatPhoneLive(raw: string): string {
+    const digits = raw.replace(/\D/g, "").replace(/^1(?=\d{10})/, "").slice(0, 10);
+    if (digits.length <= 3) return digits;
+    if (digits.length <= 6) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+    return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  }
+
+  function isRealEmail(raw: string): boolean {
+    const email = raw.trim().toLowerCase();
+    if (email.length < 6 || email.length > 254) return false;
+    if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}$/.test(email)) return false;
+    const [local, domain] = email.split("@");
+    if (!local || !domain || domain.includes("..") || domain.startsWith("-") || domain.endsWith("-")) return false;
+    if (FAKE_DOMAINS.has(domain)) return false;
+    return true;
+  }
+
   function initNativeForms() {
     document.querySelectorAll<HTMLFormElement>("form[data-ocd-native-form]").forEach((form) => {
       if (form.dataset.bound === "1") return;
       form.dataset.bound = "1";
 
+      const storageKey = `ocd_draft_${form.id}`;
       const urlField = form.querySelector<HTMLInputElement>("[data-page-url]");
       if (urlField) urlField.value = window.location.href;
 
-      form.addEventListener("submit", async (e) => {
-        // Let HTML5 validation run cleanly first
-        if (!form.checkValidity()) {
-          e.preventDefault();
-          form.reportValidity();
-          return;
-        }
+      const phoneInput = form.querySelector<HTMLInputElement>('input[name="phone"]');
+      const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+      const phoneErr = form.querySelector<HTMLElement>("[data-error-phone]");
+      const emailErr = form.querySelector<HTMLElement>("[data-error-email]");
+      const draftBadge = form.querySelector<HTMLElement>("[data-draft-indicator]");
+      const status = form.querySelector<HTMLElement>("[data-form-status]");
+      const turnstileSlot = form.querySelector<HTMLElement>("[data-turnstile-slot]");
 
-        // Prevent full page reload to /thank-you so we can finish async webhook/tracking cleanly
+      let turnstileWidgetId: string | null = null;
+      let turnstileToken = "";
+      let lastPartialSig = "";
+      let submitted = false;
+      let partialTimer: number | null = null;
+
+      // 1. Mount Cloudflare Turnstile explicitly (safe across Astro view transitions)
+      function mountTurnstile() {
+        const ts = (window as any).turnstile;
+        if (!ts || !turnstileSlot || turnstileWidgetId !== null) return;
+        turnstileSlot.innerHTML = "";
+        turnstileWidgetId = ts.render(turnstileSlot, {
+          sitekey: form.dataset.turnstileSitekey,
+          action: form.dataset.turnstileAction || "quote",
+          theme: "light",
+          callback: (token: string) => { turnstileToken = token; },
+          "expired-callback": () => { turnstileToken = ""; },
+          "error-callback": () => { turnstileToken = ""; },
+        });
+      }
+      if ((window as any).turnstile) {
+        mountTurnstile();
+      } else {
+        const waitTs = window.setInterval(() => {
+          if ((window as any).turnstile) {
+            window.clearInterval(waitTs);
+            mountTurnstile();
+          }
+        }, 250);
+        window.setTimeout(() => window.clearInterval(waitTs), 12000);
+      }
+
+      // 2. Restore saved local draft so visitors never lose progress on refresh
+      try {
+        const savedRaw = localStorage.getItem(storageKey);
+        if (savedRaw) {
+          const saved = JSON.parse(savedRaw) as Record<string, string>;
+          for (const [k, v] of Object.entries(saved)) {
+            if (!v || k === "botcheck" || k === "page_url" || k === "source") continue;
+            const field = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+            if (field && field.type !== "checkbox" && field.type !== "hidden") {
+              field.value = v;
+            }
+          }
+          if (draftBadge && Object.values(saved).some(Boolean)) {
+            draftBadge.textContent = "Draft restored";
+            draftBadge.classList.remove("hidden");
+          }
+        }
+      } catch {}
+
+      function collectPayload(isPartial: boolean) {
+        const fd = new FormData(form);
+        const obj: Record<string, unknown> = {};
+        fd.forEach((v, k) => { obj[k] = typeof v === "string" ? v.trim() : v; });
+        obj.sms_consent = Boolean((form.elements.namedItem("sms_consent") as HTMLInputElement | null)?.checked);
+        obj.is_partial = isPartial;
+        obj.action = form.dataset.turnstileAction || "quote";
+        if (!isPartial) obj.cf_turnstile_response = turnstileToken;
+        return obj;
+      }
+
+      function saveLocalDraft() {
+        try {
+          const payload = collectPayload(true);
+          localStorage.setItem(storageKey, JSON.stringify({
+            first_name: payload.first_name,
+            last_name: payload.last_name,
+            phone: payload.phone,
+            email: payload.email,
+            service: payload.service,
+            city: payload.city,
+            message: payload.message,
+          }));
+          if (draftBadge) {
+            draftBadge.textContent = "Progress saved";
+            draftBadge.classList.remove("hidden");
+          }
+        } catch {}
+      }
+
+      // 3. Send abandoned/partial entry to /api/lead once real phone or real email is entered
+      function sendPartial(useBeacon = false) {
+        if (submitted) return;
+        const phoneOk = phoneInput ? normalizeUSPhone(phoneInput.value) !== null : false;
+        const emailOk = emailInput ? isRealEmail(emailInput.value) : false;
+        if (!phoneOk && !emailOk) return;
+        const payload = collectPayload(true);
+        const sig = JSON.stringify([payload.first_name, payload.last_name, payload.phone, payload.email, payload.service, payload.city, payload.message]);
+        if (sig === lastPartialSig) return;
+        lastPartialSig = sig;
+        const body = JSON.stringify(payload);
+        if (useBeacon && navigator.sendBeacon) {
+          navigator.sendBeacon("/api/lead", new Blob([body], { type: "application/json" }));
+        } else {
+          fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+        }
+      }
+
+      function validatePhoneField(): boolean {
+        if (!phoneInput) return true;
+        const formatted = normalizeUSPhone(phoneInput.value);
+        if (!formatted) {
+          if (phoneErr) {
+            phoneErr.textContent = "Enter a valid 10-digit US phone number.";
+            phoneErr.classList.remove("hidden");
+          }
+          phoneInput.setAttribute("aria-invalid", "true");
+          return false;
+        }
+        phoneInput.value = formatted;
+        phoneErr?.classList.add("hidden");
+        phoneInput.removeAttribute("aria-invalid");
+        return true;
+      }
+
+      function validateEmailField(): boolean {
+        if (!emailInput) return true;
+        if (!isRealEmail(emailInput.value)) {
+          if (emailErr) {
+            emailErr.textContent = "Enter a real email address (no temporary/test domains).";
+            emailErr.classList.remove("hidden");
+          }
+          emailInput.setAttribute("aria-invalid", "true");
+          return false;
+        }
+        emailErr?.classList.add("hidden");
+        emailInput.removeAttribute("aria-invalid");
+        return true;
+      }
+
+      phoneInput?.addEventListener("input", () => {
+        phoneInput.value = formatPhoneLive(phoneInput.value);
+        if (phoneErr && !phoneErr.classList.contains("hidden")) validatePhoneField();
+      });
+      phoneInput?.addEventListener("blur", () => {
+        if (phoneInput.value.trim()) validatePhoneField();
+        sendPartial(false);
+      });
+      emailInput?.addEventListener("blur", () => {
+        if (emailInput.value.trim()) validateEmailField();
+        sendPartial(false);
+      });
+
+      form.addEventListener("input", () => {
+        saveLocalDraft();
+        if (partialTimer) window.clearTimeout(partialTimer);
+        partialTimer = window.setTimeout(() => sendPartial(false), 2000);
+      });
+      form.addEventListener("change", () => {
+        saveLocalDraft();
+        sendPartial(false);
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") sendPartial(true);
+      });
+
+      // 4. Full submit with Turnstile + strict real phone/email validation
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
         const honeypot = form.querySelector<HTMLInputElement>('input[name="botcheck"]');
         if (honeypot && honeypot.value.trim() !== "") return;
 
-        const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-        const status = form.querySelector<HTMLElement>("[data-form-status]");
-        const origText = btn?.textContent ?? "Submit";
-
-        if (btn) {
-          btn.disabled = true;
-          btn.textContent = "Sending...";
+        const phoneValid = validatePhoneField();
+        const emailValid = validateEmailField();
+        if (!form.checkValidity() || !phoneValid || !emailValid) {
+          form.reportValidity();
+          return;
         }
 
-        const data = Object.fromEntries(new FormData(form).entries());
-        const webhookUrl = form.dataset.webhookUrl?.trim() || "";
-
-        try {
-          if (webhookUrl) {
-            await fetch(webhookUrl, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(data),
-            });
-          } else {
-            // Brief pause so GoHighLevel external-tracking.js finishes sending its capture request
-            await new Promise((r) => setTimeout(r, 450));
-          }
-
-          (window as any).posthog?.capture("quote_submitted", {
-            form: form.id,
-            source: form.dataset.formSource,
-            page: window.location.pathname,
-          });
-
+        if (!turnstileToken) {
           if (status) {
-            status.className = "rounded-xl p-4 text-sm font-semibold text-center bg-green-50 text-green-800 border border-green-200";
-            status.textContent = "Thanks! We received your request and will reach out shortly.";
+            status.className = "rounded-xl p-4 text-sm font-semibold text-center bg-amber-50 text-amber-900 border border-amber-200";
+            status.textContent = "Please complete the quick security check above before submitting.";
             status.classList.remove("hidden");
           }
-          form.reset();
+          return;
+        }
+
+        const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        const origText = btn?.textContent ?? "Submit";
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Verifying & sending...";
+        }
+
+        try {
+          const res = await fetch("/api/lead", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(collectPayload(false)),
+          });
+          const result = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+
+          if (res.ok && result.ok) {
+            submitted = true;
+            try { localStorage.removeItem(storageKey); } catch {}
+            draftBadge?.classList.add("hidden");
+            (window as any).posthog?.capture("quote_submitted", {
+              form: form.id,
+              source: form.dataset.formSource,
+              page: window.location.pathname,
+            });
+            if (status) {
+              status.className = "rounded-xl p-4 text-sm font-semibold text-center bg-green-50 text-green-800 border border-green-200";
+              status.textContent = "Thanks! We received your request and will reach out shortly.";
+              status.classList.remove("hidden");
+            }
+            form.reset();
+          } else {
+            if (status) {
+              status.className = "rounded-xl p-4 text-sm font-semibold text-center bg-red-50 text-red-800 border border-red-200";
+              status.textContent = result.error || "Security check failed. Please try again or call (567) 806-1698.";
+              status.classList.remove("hidden");
+            }
+          }
         } catch {
           if (status) {
             status.className = "rounded-xl p-4 text-sm font-semibold text-center bg-red-50 text-red-800 border border-red-200";
-            status.textContent = "Something went wrong sending the form. Please call or text (567) 806-1698 directly.";
+            status.textContent = "Connection error. Please call or text (567) 806-1698 directly.";
             status.classList.remove("hidden");
           }
         } finally {
+          // Single-use Turnstile token: always reset widget so user can retry cleanly
+          turnstileToken = "";
+          if ((window as any).turnstile && turnstileWidgetId !== null) {
+            try { (window as any).turnstile.reset(turnstileWidgetId); } catch {}
+          }
           if (btn) {
             btn.disabled = false;
             btn.textContent = origText;

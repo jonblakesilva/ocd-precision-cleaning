@@ -4,9 +4,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ocd-precision-cleaning",
   "account_id": "7e4dc494d219822a742fdc4f38aa468b",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-11-01",
+  "vars": {
+    "TURNSTILE_HOSTNAMES": "ocdprecisioncleaning.com"
+  },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },

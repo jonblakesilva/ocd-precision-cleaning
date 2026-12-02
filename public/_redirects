@@ -1,5 +1,6 @@
 # Every old URL is kept exactly as it was, so nothing needs a redirect.
-# These only catch links to retired template paths.
+# These catch links to retired template paths and legacy sitemap.xml.
+/sitemap.xml /sitemap-index.xml 301
 /service-areas /locations 301
 /service-areas/:town /locations/:town 301
 /proof /reviews 301

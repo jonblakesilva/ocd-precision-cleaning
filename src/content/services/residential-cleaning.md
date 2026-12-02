@@ -3,7 +3,7 @@ draft: false
 title: "Residential Cleaning"
 urlSlug: "residential-cleaning"
 shortDesc: "Dependable house cleaning services to keep your home fresh, comfortable, and looking its best."
-seoTitle: "House Cleaning in Fostoria, OH"
+seoTitle: "Residential House Cleaning in Fostoria & Findlay, OH"
 metaDescription: "House cleaning in Fostoria, Findlay and Northwest Ohio. Kitchens, bathrooms, floors and every room, done by a fully insured local team. Free quotes."
 icon: "lucide:home"
 order: 1
@@ -32,7 +32,7 @@ faqs:
     answer: "Absolutely. We offer weekly, bi-weekly, and monthly recurring cleaning plans to keep your home consistently fresh."
 ---
 
-Your home is where you relax, recharge, and spend time with the people you love. O.C.D. Precision Cleaning offers comprehensive residential cleaning services throughout Findlay, OH and surrounding Northwest Ohio communities. Whether you need a one-time refresh, regular weekly cleaning, or help preparing for guests, our team delivers spotless results with a professional, detail-oriented approach. We dust, sanitize, vacuum, mop, and scrub every room, from kitchens and bathrooms to bedrooms and living areas, so you can walk in to a fresh, clean home without lifting a finger.
+Your home is where you relax, recharge, and spend time with the people you love. O.C.D. Precision Cleaning offers comprehensive residential cleaning services throughout Fostoria, Findlay, and surrounding Northwest Ohio communities. Whether you need a one-time refresh, regular weekly cleaning, or help preparing for guests, our team delivers spotless results with a professional, detail-oriented approach. We dust, sanitize, vacuum, mop, and scrub every room, from kitchens and bathrooms to bedrooms and living areas, so you can walk in to a fresh, clean home without lifting a finger.
 
 ## When people call us for residential cleaning
 

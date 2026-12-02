@@ -12,20 +12,31 @@ interface Props {
 const { title, description, publishDate, author, image } = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const cleanPathname = Astro.url.pathname.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "");
+const pageUrl = new URL(cleanPathname, Astro.site).toString();
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: title,
   description,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": pageUrl,
+  },
   datePublished: publishDate.toISOString(),
+  dateModified: publishDate.toISOString(),
   author: {
-    "@type": author ? "Person" : "Organization",
+    "@type": author && author !== business.name ? "Person" : "Organization",
     name: author ?? business.name,
   },
   publisher: {
     "@type": "Organization",
     name: business.name,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteUrl}/images/ocd-precision-cleaning-logo.webp`,
+    },
   },
   ...(image && { image: new URL(image, siteUrl).toString() }),
 };

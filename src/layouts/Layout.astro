@@ -14,15 +14,18 @@ import "../styles/global.css";
 export interface Props {
   title: string;
   description?: string;
+  /** Optional page-specific Open Graph / social share image path (defaults to /opengraph.jpg). */
+  ogImage?: string;
   /** Adds a noindex tag so search engines skip the page (survey, link-in-bio). */
   noindex?: boolean;
   /** Hides the site header, footer, call bar and exit popup (link-in-bio page). */
   minimal?: boolean;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
-const resolvedImageWithDomain = new URL("/opengraph.jpg", Astro.site).toString();
-const { title, description, noindex = false, minimal = false } = Astro.props;
+const cleanPathname = Astro.url.pathname.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "");
+const canonicalURL = new URL(cleanPathname, Astro.site).toString();
+const { title, description, ogImage, noindex = false, minimal = false } = Astro.props;
+const resolvedImageWithDomain = new URL(ogImage || "/opengraph.jpg", Astro.site).toString();
 
 // Brand is added when it fits in about 60 characters (Google shows the site name on its own anyway).
 const makeTitle = title
@@ -54,6 +57,13 @@ const makeDescription =
           image: resolvedImageWithDomain,
         },
         image: { alt: makeTitle },
+      }}
+      twitter={{
+        card: "summary_large_image",
+        title: makeTitle,
+        description: makeDescription,
+        image: resolvedImageWithDomain,
+        imageAlt: makeTitle,
       }}
     />
     <slot name="head" />

@@ -8,8 +8,9 @@ interface Props {
   faqs?: { question: string; answer: string }[];
 }
 
-const { serviceName, serviceDescription, faqs = [] } = Astro.props;
+const { serviceName, serviceDescription } = Astro.props;
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const cleanPathname = Astro.url.pathname.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "");
 
 const schema = {
   "@context": "https://schema.org",
@@ -17,18 +18,15 @@ const schema = {
   name: serviceName,
   serviceType: serviceName,
   description: serviceDescription,
-  url: new URL(Astro.url.pathname, Astro.site).toString(),
-  provider: { "@id": `${siteUrl}/#business`, "@type": "HouseCleaningService", name: business.name, telephone: business.schemaPhone || business.phone },
+  url: new URL(cleanPathname, Astro.site).toString(),
+  provider: {
+    "@id": `${siteUrl}/#business`,
+    "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+    name: business.name,
+    telephone: business.schemaPhone || business.phone,
+  },
   areaServed: business.areaTowns.map((t) => ({ "@type": "City", name: `${t}, ${business.state}` })),
 };
-const faqSchema = faqs.length
-  ? {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
-    }
-  : null;
 ---
 
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}

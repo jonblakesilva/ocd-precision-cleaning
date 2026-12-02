@@ -23,7 +23,6 @@ const faqs = [
 ];
 ---
 <Layout title="Cleaning Prices in Fostoria & Findlay, OH" description="What house cleaning costs in Fostoria, Findlay and Northwest Ohio. Price ranges for standard, deep, move-out, apartment and recurring cleaning. Free quotes.">
-  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) })} /></Fragment>
   <PageHeader eyebrow="Pricing" title="How Much Does House Cleaning Cost?" subtitle="Every home is different. Here are our typical price ranges and what changes the final number." crumbs={[{ label: "Cleaning Prices" }]} />
 
   <section class="py-16 lg:py-20 bg-white">

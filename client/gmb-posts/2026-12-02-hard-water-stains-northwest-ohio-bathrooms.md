@@ -10,15 +10,25 @@
 
 ## Copy-Paste Post Text
 
-Tired of wiping down your shower glass only to see cloudy white hard water film come right back as soon as it dries?
+Wipe down your shower glass... only for that cloudy white film to come right back the second it dries?
 
-Across Fostoria, Findlay, Perrysburg, Maumee, and Tiffin, high calcium and iron in local water bond with soap residue and leave chalky crust on faucets, foggy glass doors, and stubborn tub rings that ordinary sprays barely touch.
+That is classic Northwest Ohio hard water.
 
-In our newest guide, our team shares how pros safely remove hard water buildup without scratching acrylic tubs, dulling brushed nickel fixtures, or etching natural stone. You will learn why dwell time beats heavy scrubbing, how to unclog crusty showerheads in 30 minutes, and simple 15-second habits that keep mineral buildup from coming back.
+Across Fostoria, Findlay, Perrysburg, Maumee, and Tiffin, high calcium and iron in local water bond with soap residue. Over time, that leaves chalky crust on faucets, foggy glass doors, and stubborn tub rings that ordinary sprays barely touch.
 
-Want a full bathroom and home reset without giving up your weekend? O.C.D. Precision Cleaning is fully insured, locally owned, and backed by our 24-Hour Reclean Promise.
+In our newest guide, we share how our pros safely remove hard water buildup without scratching acrylic tubs, dulling brushed nickel fixtures, or etching natural stone.
 
-Read the full guide, estimate your cleaning price online, or call/text (567) 806-1698 for a free quote!
+Inside the guide:
+- Why dwell time beats heavy scrubbing every time
+- Which cleaners are safe for glass, chrome, acrylic, and stone
+- How to unclog a crusty showerhead in 30 minutes
+- Simple 15-second habits that stop mineral buildup from coming back
+
+Want your bathrooms reset without giving up your weekend?
+
+O.C.D. Precision Cleaning is locally owned, fully insured, and backed by our 24-Hour Reclean Promise.
+
+Tap "Learn more" to read the guide and request your free quote online today.
 
 ---
 

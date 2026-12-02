@@ -1,10 +1,10 @@
 name: Deploy to Cloudflare Workers
 
-# Deploys on every push to main, and every Tuesday morning so scheduled blog posts
-# (publishDate in the future) go live on their date without anyone touching the site.
+# Cloudflare Workers Builds already deploys on every push to main.
+# This workflow is kept for manual deploys and Tuesday morning scheduled rebuilds
+# (so future-dated blog posts go live on their date). Requires CLOUDFLARE_API_TOKEN
+# in GitHub: Settings > Secrets and variables > Actions.
 on:
-  push:
-    branches: ["main"]
   schedule:
     - cron: "0 11 * * 2" # Tuesdays 11:00 UTC (6am Eastern)
   workflow_dispatch:
@@ -26,8 +26,8 @@ jobs:
       - run: npx astro build
       - run: node scripts/seo-audit.js
       - name: Deploy
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
         run: npx wrangler deploy
         env:
-          # Add these in GitHub: Settings > Secrets and variables > Actions
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 7e4dc494d219822a742fdc4f38aa468b

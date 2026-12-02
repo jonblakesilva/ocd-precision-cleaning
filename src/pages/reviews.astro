@@ -4,6 +4,15 @@ import PageHeader from "@/components/pageheader.astro";
 import ReviewWidget from "@/components/reviewwidget.astro";
 import Cta from "@/components/cta.astro";
 import { business } from "@/config/business";
+
+const galleryPhotos = [
+  { src: "/images/ocd-refrigerator-before-after-move-out-cleaning.webp", alt: "Refrigerator before and after a move-out cleaning in Northwest Ohio", cap: "Refrigerator, before and after" },
+  { src: "/images/ocd-bathtub-before-after-deep-cleaning.webp", alt: "Stained bathtub before and after a deep cleaning in Northwest Ohio", cap: "Bathtub, before and after" },
+  { src: "/images/ocd-bedroom-before-after-apartment-cleaning.webp", alt: "Cluttered apartment bedroom before and after cleaning in Northwest Ohio", cap: "Bedroom, before and after" },
+  { src: "/images/ocd-kitchen-deep-cleaning.webp", alt: "Kitchen counters and stovetop after a deep cleaning in Northwest Ohio", cap: "Kitchen deep clean" },
+  { src: "/images/ocd-bathroom-deep-cleaning.webp", alt: "Bathroom vanity, toilet and tub after a deep cleaning in Ohio", cap: "Bathroom deep clean" },
+  { src: "/images/ocd-move-out-living-area-cleaning.webp", alt: "Open living area and kitchen after a move-out cleaning in Ohio", cap: "Move-out clean, open living area" },
+];
 ---
 <Layout title="Customer Reviews" description={`Read real reviews of O.C.D. Precision Cleaning from customers in Fostoria, Findlay and Northwest Ohio. ${business.reviewSummary}.`}>
   <PageHeader eyebrow="Reviews" title="What Our Customers Say" subtitle={`${business.reviewSummary}. Real feedback from homes and businesses we clean.`} crumbs={[{ label: "Reviews" }]} />
@@ -18,5 +27,49 @@ import { business } from "@/config/business";
       </div>
     </div>
   </section>
+
+  <!-- Real job photo gallery -->
+  <section class="py-16 lg:py-20 bg-neutral-50 border-t border-neutral-200">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <h2 class="font-heading text-3xl lg:text-4xl font-extrabold text-primary-900 leading-tight">
+            See the results behind the reviews
+          </h2>
+          <p class="text-neutral-600 text-base mt-2 max-w-xl">
+            Real before-and-after photos from our own residential, deep, and move-out cleaning jobs across Northwest Ohio.
+          </p>
+        </div>
+        <a href="/gallery" class="inline-flex items-center gap-1.5 text-sm font-bold text-primary-900 hover:text-accent-700 transition-colors shrink-0">
+          View full photo gallery →
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {galleryPhotos.map((p) => (
+          <figure class="group overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200 shadow-sm card-lift">
+            <div class="relative aspect-[4/3] overflow-hidden bg-primary-900">
+              <img
+                src={p.src}
+                alt={p.alt}
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute top-3 left-3 rounded-full bg-accent-500 text-neutral-900 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 shadow-sm">
+                Verified Job
+              </span>
+            </div>
+            <figcaption class="px-4 py-3.5 text-sm font-semibold text-primary-900">
+              {p.cap}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <Cta />
 </Layout>

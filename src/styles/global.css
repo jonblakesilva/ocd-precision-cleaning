@@ -179,3 +179,13 @@ img { content-visibility: auto; }
 .card-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
 .card-lift:active { transform: translateY(-1px) scale(0.99); }
 @media (prefers-reduced-motion: reduce) { .card-lift, .card-lift:hover { transform: none; } }
+
+/* Keep third-party LeadConnector chat widget fixed so it never creates layout space below the footer. */
+chat-widget,
+#lc_text-widget,
+.lc_text-widget {
+  position: fixed !important;
+  bottom: 0;
+  right: 0;
+  z-index: 60;
+}

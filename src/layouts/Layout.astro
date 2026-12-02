@@ -98,9 +98,9 @@ const makeDescription =
       <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={`{"token": "${import.meta.env.CF_ANALYTICS_TOKEN}"}`}></script>
     )}
   </head>
-  <body>
+  <body class="min-h-dvh flex flex-col overflow-x-clip">
     {!minimal && <Navbar />}
-    <main>
+    <main class="flex-1">
       <slot />
     </main>
     {!minimal && <Footer />}
@@ -208,7 +208,14 @@ const makeDescription =
           var start = function () { ("requestIdleCallback" in window) ? requestIdleCallback(loadChat, { timeout: 4000 }) : setTimeout(loadChat, 2500); };
           if (document.readyState === "complete") start(); else window.addEventListener("load", start);
           document.addEventListener("astro:before-swap", function (e) {
-            document.querySelectorAll("chat-widget, [data-widget-id], #lc_text-widget, .lc_text-widget").forEach(function (el) {
+            document.head.querySelectorAll('link[href*="leadconnector"], style').forEach(function (tag) {
+              var txt = tag.textContent || "";
+              var href = tag.getAttribute("href") || "";
+              if (href.indexOf("leadconnector") !== -1 || txt.indexOf("lc_text-widget") !== -1 || txt.indexOf("chat-widget") !== -1) {
+                e.newDocument.head.appendChild(tag.cloneNode(true));
+              }
+            });
+            document.querySelectorAll("chat-widget, #lc_text-widget, .lc_text-widget").forEach(function (el) {
               if (el.tagName !== "SCRIPT") e.newDocument.body.appendChild(el);
             });
           });

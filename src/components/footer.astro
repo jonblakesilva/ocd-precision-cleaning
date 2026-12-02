@@ -29,7 +29,7 @@ const companyLinks = [
 ];
 ---
 
-<footer class="bg-primary-900 text-white">
+<footer class="bg-primary-900 text-white border-t-4 border-accent-500">
   <!-- Main footer -->
   <div class="max-w-(--breakpoint-xl) mx-auto px-5 py-16 lg:py-20">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
@@ -113,11 +113,11 @@ const companyLinks = [
 
       <!-- Col 2: Company links -->
       <div>
-        <h3 class="font-heading font-bold text-sm uppercase tracking-widest text-white/60 mb-5">Company</h3>
+        <h3 class="font-heading font-bold text-xs uppercase tracking-widest text-accent-400 mb-5">Company</h3>
         <ul class="space-y-2.5">
           {companyLinks.map((link) => (
             <li>
-              <a href={link.path} class="text-white/70 hover:text-white text-sm transition-colors">
+              <a href={link.path} class="text-white/80 hover:text-accent-300 text-sm transition-colors">
                 {link.title}
               </a>
             </li>
@@ -127,17 +127,17 @@ const companyLinks = [
 
       <!-- Col 3: Services -->
       <div>
-        <h3 class="font-heading font-bold text-sm uppercase tracking-widest text-white/60 mb-5">Services</h3>
+        <h3 class="font-heading font-bold text-xs uppercase tracking-widest text-accent-400 mb-5">Services</h3>
         <ul class="space-y-2.5">
           {services.map((service) => (
             <li>
-              <a href={`/services/${service.data.urlSlug}`} class="text-white/70 hover:text-white text-sm transition-colors">
+              <a href={`/services/${service.data.urlSlug}`} class="text-white/80 hover:text-accent-300 text-sm transition-colors">
                 {service.data.title}
               </a>
             </li>
           ))}
           <li>
-            <a href="/services" class="text-accent-400 hover:text-accent-300 text-sm transition-colors font-medium">
+            <a href="/services" class="text-accent-400 hover:text-accent-300 text-sm transition-colors font-semibold">
               All Services →
             </a>
           </li>
@@ -146,17 +146,17 @@ const companyLinks = [
 
       <!-- Col 4: Service Areas -->
       <div>
-        <h3 class="font-heading font-bold text-sm uppercase tracking-widest text-white/60 mb-5">Service Areas</h3>
+        <h3 class="font-heading font-bold text-xs uppercase tracking-widest text-accent-400 mb-5">Service Areas</h3>
         <ul class="space-y-2.5">
           {locations.map((location) => (
             <li>
-              <a href={`/locations/${location.data.urlSlug}`} class="text-white/70 hover:text-white text-sm transition-colors">
+              <a href={`/locations/${location.data.urlSlug}`} class="text-white/80 hover:text-accent-300 text-sm transition-colors">
                 {location.data.city}, {location.data.state}
               </a>
             </li>
           ))}
           <li>
-            <a href="/locations" class="text-accent-400 hover:text-accent-300 text-sm transition-colors font-medium">
+            <a href="/locations" class="text-accent-400 hover:text-accent-300 text-sm transition-colors font-semibold">
               All Areas →
             </a>
           </li>

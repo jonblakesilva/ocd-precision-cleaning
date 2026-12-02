@@ -42,7 +42,7 @@ This queue feeds the **Weekly SEO Blog Publisher** automation (runs every Monday
   - Links to: `/services/property-maintenance`, `/services/move-in-out-cleaning`, `/who-we-serve/landlords`, `/locations/tiffin-oh`
   - Category: `Property Management`
 
-- [ ] **Hard Water Stains in Northwest Ohio Bathrooms: How Pros Remove Buildup Safely**
+- [x] **Hard Water Stains in Northwest Ohio Bathrooms: How Pros Remove Buildup Safely** *(Published 2026-12-02 as `hard-water-stains-northwest-ohio-bathrooms.md` + GBP post in `client/gmb-posts/2026-12-02-hard-water-stains-northwest-ohio-bathrooms.md`)*
   - Target keyword: `remove hard water stains bathroom`, `deep bathroom cleaning perrysburg oh`
   - Links to: `/services/deep-cleaning`, `/services/residential-cleaning`, `/locations/perrysburg-oh`, `/locations/maumee-oh`
   - Category: `Cleaning Tips`

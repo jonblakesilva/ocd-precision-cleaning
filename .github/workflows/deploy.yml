@@ -30,4 +30,4 @@ jobs:
         env:
           # Add these in GitHub: Settings > Secrets and variables > Actions
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: de68fb51e2414d59337dcf11a013af85
+          CLOUDFLARE_ACCOUNT_ID: 7e4dc494d219822a742fdc4f38aa468b

@@ -37,7 +37,7 @@ This queue feeds the **Weekly SEO Blog Publisher** automation (runs every Monday
   - Links to: `/services/deep-cleaning`, `/standard-vs-deep-cleaning`, `/locations/tiffin-oh`, `/locations/fremont-oh`
   - Category: `Seasonal`
 
-- [ ] **How Landlords in Tiffin & Fostoria Turn Rental Units Faster Between Tenants**
+- [x] **How Landlords in Tiffin & Fostoria Turn Rental Units Faster Between Tenants** *(Published 2026-12-02 as `tiffin-fostoria-rental-unit-turnover-guide.md` + GBP post in `client/gmb-posts/2026-12-02-tiffin-fostoria-rental-unit-turnover-guide.md`)*
   - Target keyword: `rental unit turnover cleaning fostoria`, `landlord cleaning service tiffin oh`
   - Links to: `/services/property-maintenance`, `/services/move-in-out-cleaning`, `/who-we-serve/landlords`, `/locations/tiffin-oh`
   - Category: `Property Management`

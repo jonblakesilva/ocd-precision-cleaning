@@ -4,7 +4,7 @@ city: "Tiffin"
 state: "OH"
 urlSlug: "tiffin-oh"
 seoTitle: "House Cleaning in Tiffin, OH"
-shortDesc: "House cleaning, deep cleaning and move-out cleaning in Tiffin, OH from a local, fully insured team. Call or text (567) 806-1698 for a free quote."
+shortDesc: "Local house cleaning, historic home deep cleaning, and student rental move-outs in Tiffin, OH (44883). Insured team near Heidelberg & TU. (567) 806-1698."
 order: 3
 county: "Seneca County"
 zip: "44883"
@@ -39,7 +39,18 @@ testimonial:
   author: "Daniella Bickelhaupt, Tiffin, OH"
 ---
 
-Tiffin is the county seat of Seneca County and home to Heidelberg University and Tiffin University. It has old historic homes, student housing, and growing businesses. O.C.D. Precision Cleaning helps homeowners, landlords, and businesses all over Tiffin. We deep clean old homes near downtown and do regular cleaning for busy families.
+Tiffin is the Seneca County seat and home to both Heidelberg University and Tiffin University. Minutes east of Fostoria, our locally owned team cleans historic Victorian and brick homes near Washington Street, busy family houses across West and South Tiffin, student rentals, and downtown storefronts.
+
+## What Tiffin homeowners and landlords call us for
+
+Older Seneca County homes have original trim, hardwood floors, and detailed woodwork that need careful products and patience, while campus rentals need fast, thorough turnarounds between semesters. We handle both:
+
+- **[Residential and recurring cleaning](/services/recurring-cleaning) ($85 to $195 per visit):** Consistent weekly, bi-weekly, or monthly upkeep so dust and clutter never pile up.
+- **[Deep cleaning for historic and family homes](/services/deep-cleaning) ($150 to $345):** Careful detailing of baseboards, built-ins, tile grout, kitchens, and hard-water bathroom buildup.
+- **[Student apartment and move-out cleaning](/services/move-in-out-cleaning) ($120 to $275):** Full inside-appliance, cabinet, and floor cleans near Heidelberg and Tiffin University, plus [property maintenance and unit turns](/services/property-maintenance) for landlords.
+- **[Commercial cleaning](/services/commercial-cleaning):** Offices, shops, and small businesses along Washington Street and SR-18.
+
+Every visit is fully insured and covered by our [24-hour reclean promise](/warranty). View typical pricing on our [cleaning prices](/cleaning-prices) page or call **(567) 806-1698** for a free quote.
 
 ## Areas we clean in and around Tiffin
 

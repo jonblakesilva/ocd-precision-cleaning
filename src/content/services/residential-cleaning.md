@@ -68,3 +68,14 @@ Your home is where you relax, recharge, and spend time with the people you love.
 ## Pricing
 
 Residential Cleaning usually runs **$90 to $205**, depending on the size of the space. Your exact price also depends on its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.
+
+
+## Why Northwest Ohio homeowners choose a local crew
+
+Big franchise cleaning services often rotate strangers through your home and rush through rooms on a strict timer. Because O.C.D. Precision Cleaning is locally owned and based right in [Fostoria](/locations/fostoria-oh), our co-owners stay hands-on across every neighborhood we serve in [Findlay](/locations/findlay-oh), [Tiffin](/locations/tiffin-oh), [Perrysburg](/locations/perrysburg-oh), and [Toledo](/locations/toledo-oh).
+
+- **Careful with every surface:** From original hardwood floors and vintage trim in older Ohio homes to quartz counters and stainless appliances in newer builds, we use the right products for each material.
+- **Customizable add-ons:** Need inside the refrigerator, inside the oven, interior windows, or ceiling fans added to your standard visit? Tell us when you book and we will include it in your upfront quote.
+- **Easy transition to recurring care:** Many one-time residential clients switch to our [recurring cleaning plans](/services/recurring-cleaning) to lock in a lower per-visit rate. Not sure whether to start with a standard clean or a [deep cleaning](/services/deep-cleaning)? Compare both on our [standard vs. deep cleaning](/standard-vs-deep-cleaning) guide or take our [60-second service quiz](/quiz).
+
+Every visit is backed by our [24-hour reclean promise](/warranty). If anything was missed, call or text **(567) 806-1698** within 24 hours and we will come back to make it right at no extra cost.

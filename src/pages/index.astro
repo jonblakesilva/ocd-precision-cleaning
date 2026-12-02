@@ -11,9 +11,10 @@ import BeforeAfter from "@/components/beforeafter.astro";
 import { business } from "@/config/business";
 
 const mapsKey = import.meta.env.PUBLIC_GOOGLE_MAPS_KEY;
+// Maps Embed API when a key is set, otherwise the free keyless Google Maps embed (no key needed).
 const serviceAreaMapSrc = mapsKey
-  ? `https://www.google.com/maps/embed/v1/view?key=${mapsKey}&center=${business.lat},${business.lng}&zoom=10`
-  : null;
+  ? `https://www.google.com/maps/embed/v1/view?key=${mapsKey}&center=${business.lat},${business.lng}&zoom=9`
+  : `https://maps.google.com/maps?q=${encodeURIComponent(`${business.city}, ${business.state}`)}&z=9&output=embed`;
 
 const defaultHomeFaqs = [
   {
@@ -89,12 +90,11 @@ const homeFaqs = business.faqs.length > 0 ? business.faqs : defaultHomeFaqs;
     <section class="py-20 lg:py-28 bg-white">
       <div class="max-w-(--breakpoint-xl) mx-auto px-5">
         <div class="text-center mb-10" data-aos="fade-up">
-          <p class="text-accent-700 font-semibold text-sm uppercase tracking-widest mb-3">Where We Work</p>
           <h2 class="font-heading text-4xl lg:text-5xl font-bold text-primary-900 leading-tight">
-            Serving {business.city} & the Surrounding Area
+            Serving {business.city} &amp; Northwest Ohio
           </h2>
           <p class="text-neutral-500 text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
-            We cover {business.city} and communities within a {business.serviceRadius}. Call us to confirm we serve your address.
+            Based in {business.city}, we clean homes and businesses across {business.areaTowns.slice(1).join(", ")}.
           </p>
         </div>
         <div class="rounded-2xl overflow-hidden border border-neutral-200 shadow-sm" data-aos="fade-up" data-aos-delay="100">

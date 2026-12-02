@@ -79,6 +79,15 @@
     border-color: var(--color-neutral-200, currentColor);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-400);
+    color: var(--color-primary-900);
+  }
+
   body {
     color: var(--color-neutral-900);
     background-color: #ffffff;

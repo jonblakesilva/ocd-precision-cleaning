@@ -4,7 +4,7 @@ city: "Findlay"
 state: "OH"
 urlSlug: "findlay-oh"
 seoTitle: "House Cleaning in Findlay, OH"
-shortDesc: "House cleaning, deep cleaning and move-out cleaning in Findlay, OH from a local, fully insured team. Call or text (567) 806-1698 for a free quote."
+shortDesc: "Reliable house cleaning, deep cleaning, apartment move-outs, and office cleaning in Findlay, OH (45840). Fully insured local crew. Call (567) 806-1698."
 order: 2
 county: "Hancock County"
 zip: "45840"
@@ -39,7 +39,18 @@ testimonial:
   author: "Angie Scherger, Findlay, OH"
 ---
 
-Findlay is called Flag City USA! It is the biggest city in Hancock County and a busy business hub right on I-75. Findlay has nice suburbs, apartments, and a cute downtown. O.C.D. Precision Cleaning helps families, business owners, landlords, and property managers keep their spaces clean and fresh all over the city.
+Findlay is Flag City USA, the largest city in Hancock County, and a fast-growing business hub right along I-75. Just a short drive west of our Fostoria home base, our insured crew cleans family homes, student apartments near the University of Findlay, rental turnovers, and offices all across 45840.
+
+## Popular cleaning services in Findlay, OH
+
+Whether you commute along I-75, run a business on Main Street or Tiffin Avenue, or manage rental units near campus, we build a cleaning plan around your schedule and budget:
+
+- **[Recurring house cleaning](/services/recurring-cleaning) ($85 to $195 per visit):** Weekly, bi-weekly, and monthly visits so working Findlay families get their weekends back.
+- **[Deep cleaning](/services/deep-cleaning) ($150 to $345):** Top-to-bottom scrubbing for spring resets, holiday hosting, or homes that need extra attention on kitchens, baths, and floors.
+- **[Apartment and move-out cleaning](/services/move-in-out-cleaning) ($120 to $275):** Thorough empty-home and student rental cleans designed to help renters pass inspection and landlords re-lease faster.
+- **[Commercial and office cleaning](/services/commercial-cleaning):** Reliable evening and weekend janitorial care for Findlay offices, clinics, and storefronts.
+
+Every Findlay clean is backed by our [24-hour reclean promise](/warranty). Check typical ranges on our [cleaning prices](/cleaning-prices) page, or call or text **(567) 806-1698** for a free estimate.
 
 ## Areas we clean in and around Findlay
 

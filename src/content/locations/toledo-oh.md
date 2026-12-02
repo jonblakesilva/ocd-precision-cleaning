@@ -4,7 +4,7 @@ city: "Toledo"
 state: "OH"
 urlSlug: "toledo-oh"
 seoTitle: "House Cleaning in Toledo, OH"
-shortDesc: "House cleaning, deep cleaning and move-out cleaning in Toledo, OH from a local, fully insured team. Call or text (567) 806-1698 for a free quote."
+shortDesc: "Detailed house cleaning, deep cleaning, Old West End home care, and commercial cleaning in Toledo, OH. Fully insured local crew. Call (567) 806-1698."
 order: 5
 county: "Lucas County"
 zip: "43604"
@@ -39,7 +39,18 @@ testimonial:
   author: "Alyssa Kromer, Toledo, OH"
 ---
 
-Toledo is the biggest city in Northwest Ohio and sits at the west end of Lake Erie. It is called the Glass City! Toledo has old homes in the Old West End, a busy downtown, and nice suburbs. O.C.D. Precision Cleaning helps homeowners, landlords, and businesses all over Toledo keep their spaces spotless and fresh.
+Toledo, the Glass City, is Northwest Ohio's largest metro area, stretching from historic mansions in the Old West End to West Toledo neighborhoods, South Toledo, the University of Toledo corridor, and downtown offices. O.C.D. Precision Cleaning brings local, hands-on service without franchise shortcuts or revolving-door crews.
+
+## Services Toledo homeowners, landlords, and offices rely on
+
+Whether you own a century home, manage multi-unit rentals, or run a commercial office downtown, our fully insured team delivers consistent, room-by-room results:
+
+- **[Residential house cleaning](/services/residential-cleaning) ($90 to $205) and [recurring plans](/services/recurring-cleaning) ($85 to $195 per visit):** Dependable weekly, bi-weekly, or monthly visits for busy Lucas County households.
+- **[Deep cleaning](/services/deep-cleaning) ($150 to $345):** Intensive scrubbing for older woodwork, tile grout, kitchen grease, baseboards, and lake-effect winter floor residue.
+- **[Move-in, move-out, and rental turn cleaning](/services/move-in-out-cleaning) ($120 to $275):** Inspection-ready apartment and house cleans near the University of Toledo and across West and South Toledo, paired with [property maintenance](/services/property-maintenance) or [junk removal](/services/junk-removal) when needed.
+- **[Commercial cleaning](/services/commercial-cleaning):** Customized office, retail, and common-area cleaning scheduled around your business hours.
+
+Every job comes with upfront pricing and our [24-hour reclean promise](/warranty). Explore ranges on our [cleaning prices](/cleaning-prices) page or call **(567) 806-1698** for a free quote.
 
 ## Areas we clean in and around Toledo
 

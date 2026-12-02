@@ -5,6 +5,7 @@ import ServiceSchema from "@/components/serviceschema.astro";
 import FaqAccordion from "@/components/faqaccordion.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
+import { localPhotos } from "@/config/localPhotos";
 
 export async function getStaticPaths() {
   const services = await getCollection("services", ({ data }) => !data.draft);
@@ -22,10 +23,18 @@ const allServices = (await getCollection("services", ({ data }) => !data.draft))
   .filter((s) => s.data.urlSlug !== service.data.urlSlug)
   .sort((a, b) => a.data.order - b.data.order);
 
+const locations = (await getCollection("locations", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+
 const mapsKey = import.meta.env.PUBLIC_GOOGLE_MAPS_KEY;
+const mapQuery = encodeURIComponent(`${business.city}, ${business.state}`);
 const mapSrc = mapsKey
-  ? `https://www.google.com/maps/embed/v1/view?key=${mapsKey}&center=${business.lat},${business.lng}&zoom=10`
-  : null;
+  ? `https://www.google.com/maps/embed/v1/view?key=${mapsKey}&center=${business.lat},${business.lng}&zoom=9`
+  : `https://maps.google.com/maps?q=${mapQuery}&z=9&output=embed`;
+
+// Three local town photos per service page, rotated by service order so pages don't all look the same.
+const startIdx = (service.data.order ?? 0) % localPhotos.length;
+const servicePhotos = [0, 1, 2].map((n) => localPhotos[(startIdx + n) % localPhotos.length]);
 
 const genericFaqs = [
   {
@@ -137,6 +146,42 @@ const breadcrumbSchema = {
         <div class="prose prose-neutral max-w-none prose-headings:font-heading prose-headings:text-primary-900 prose-a:text-accent-600">
           <Content />
         </div>
+
+        <!-- Cities served for this service -->
+        {locations.length > 0 && (
+          <div class="mt-14 bg-neutral-50 border border-neutral-200 rounded-2xl p-7">
+            <h2 class="font-heading text-2xl font-bold text-primary-900">
+              Where we offer {service.data.title.toLowerCase()}
+            </h2>
+            <p class="text-sm text-neutral-600 mt-2">
+              Based in {business.city}, {business.state}, our insured team serves homes and businesses across Northwest Ohio:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+              {servicePhotos.map((p) => (
+                <a href={`/locations/${p.slug}`} class="group block overflow-hidden rounded-xl bg-white ring-1 ring-neutral-200 hover:ring-accent-400 transition">
+                  <img src={p.src} alt={p.alt} width="400" height="250" loading="lazy" decoding="async" class="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="block px-3.5 py-2.5 text-sm font-semibold text-primary-900">{service.data.title} in {p.city}</span>
+                </a>
+              ))}
+            </div>
+            <p class="text-[11px] text-neutral-500 mt-2">
+              Photos via Wikimedia Commons:{" "}
+              {servicePhotos.map((p, i) => (
+                <>{i > 0 && ", "}<a href={p.creditUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">{p.city}</a></>
+              ))}
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 mt-5">
+              {locations.map((loc) => (
+                <a
+                  href={`/locations/${loc.data.urlSlug}`}
+                  class="text-sm font-medium text-primary-900 bg-white border border-neutral-200 hover:border-accent-400 hover:text-accent-700 rounded-xl px-3.5 py-2.5 text-center transition-colors"
+                >
+                  {loc.data.city}, {loc.data.state}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
 
         <!-- FAQ -->
         <div class="mt-16">

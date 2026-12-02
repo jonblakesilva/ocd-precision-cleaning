@@ -3,8 +3,8 @@ draft: false
 city: "Bowling Green"
 state: "OH"
 urlSlug: "bowling-green-oh"
-seoTitle: "House Cleaning in Bowling Green, OH"
-shortDesc: "House cleaning, deep cleaning and move-out cleaning in Bowling Green, OH from a local, fully insured team. Call or text (567) 806-1698 for a free quote."
+seoTitle: "House Cleaning in Bowling Green, OH | Insured Local Team"
+shortDesc: "House cleaning, BGSU apartment move-out cleans, and deep cleaning in Bowling Green, OH (43402). Fully insured local crew. Call or text (567) 806-1698."
 order: 4
 county: "Wood County"
 zip: "43402"
@@ -39,7 +39,18 @@ testimonial:
   author: "Nate Fox, Bowling Green, OH"
 ---
 
-Bowling Green is a fun college town with BGSU, a busy downtown, and lots of student rentals and family homes. O.C.D. Precision Cleaning helps students, landlords, and families keep their spaces clean. We do move-out cleans near campus and regular home cleaning for families. We know this town well.
+Bowling Green blends a lively college community around BGSU with established Wood County family neighborhoods and a busy downtown along Main and Wooster streets. O.C.D. Precision Cleaning serves homeowners, students, landlords, and business owners throughout 43402 with dependable, detail-focused cleaning.
+
+## Cleaning services built for Bowling Green homes and rentals
+
+From end-of-semester lease turnovers to regular family home maintenance, our insured crew knows what Bowling Green properties need in every season:
+
+- **[Move-out and security deposit cleaning](/services/move-in-out-cleaning) ($120 to $275):** Full kitchen appliance, cabinet, bathroom, and floor cleans near BGSU so renters pass inspection and landlords turn units fast. Read our [Bowling Green security deposit guide](/blog/security-deposit-cleaning-bowling-green-findlay).
+- **[Apartment cleaning](/services/apartment-cleaning) ($80 to $145):** One-time refreshes or scheduled upkeep for busy students and downtown residents.
+- **[Residential and recurring cleaning](/services/recurring-cleaning) ($85 to $195 per visit):** Weekly, bi-weekly, and monthly plans for Wood County families who want consistent results from the same crew.
+- **[Deep cleaning](/services/deep-cleaning) ($150 to $345) and [junk removal](/services/junk-removal):** Heavy reset cleans and leftover-furniture haul-outs during peak May and August move-out weeks.
+
+All work is insured and backed by our [24-hour reclean promise](/warranty). See typical ranges on our [cleaning prices](/cleaning-prices) page or text **(567) 806-1698** for a free estimate.
 
 ## Areas we clean in and around Bowling Green
 

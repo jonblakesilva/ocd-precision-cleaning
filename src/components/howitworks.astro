@@ -30,8 +30,8 @@ const steps = [
         <div class="absolute left-[1.65rem] top-6 bottom-6 w-px bg-neutral-300" aria-hidden="true"></div>
         {steps.map((step, i) => (
           <li class="relative flex gap-6 pb-10 last:pb-0" data-aos="fade-up" data-aos-delay={(i + 1) * 80}>
-            <div class="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary-900 text-white font-heading text-xl font-bold">{step.number}</div>
-            <div class="rounded-2xl bg-white p-6 ring-1 ring-neutral-200 flex-1">
+            <div class="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary-900 text-accent-400 font-heading text-xl font-bold ring-4 ring-accent-500/20 shadow-sm">{step.number}</div>
+            <div class="rounded-2xl bg-white p-6 ring-1 ring-neutral-200 hover:ring-accent-400/70 transition-all shadow-sm flex-1">
               <div class="flex items-center gap-2.5">
                 <Icon name={step.icon} class="w-5 h-5 text-accent-700" />
                 <h3 class="font-heading font-bold text-xl text-primary-900">{step.title}</h3>

@@ -17,17 +17,17 @@ This queue feeds the **Weekly SEO Blog Publisher** automation (runs every Monday
   - Links to: `/services/move-in-out-cleaning`, `/services/apartment-cleaning`, `/locations/bowling-green-oh`, `/locations/findlay-oh`
   - Category: `Move-Out`
 
-- [ ] **Weekly vs. Bi-Weekly vs. Monthly Cleaning: Which Plan Saves the Most Money?**
+- [x] **Weekly vs. Bi-Weekly vs. Monthly Cleaning: Which Plan Saves the Most Money?** *(Published 2026-12-01 as `weekly-biweekly-monthly-cleaning-cost-guide.md`)*
   - Target keyword: `bi-weekly vs weekly house cleaning cost`, `recurring cleaning fostoria ohio`
   - Links to: `/services/recurring-cleaning`, `/recurring-cleaning-plans`, `/cleaning-prices`, `/locations/fostoria-oh`
   - Category: `Pricing & Plans`
 
-- [ ] **Port Clinton Airbnb Turnover Checklist: 5-Star Cleanings Between Guests**
+- [x] **Port Clinton Airbnb Turnover Checklist: 5-Star Cleanings Between Guests** *(Published 2026-12-01 as `port-clinton-airbnb-turnover-checklist.md`)*
   - Target keyword: `airbnb cleaning port clinton ohio`, `vacation rental turnover checklist`
   - Links to: `/services/airbnb-vacation-rental-cleaning`, `/locations/port-clinton-oh`, `/contact`
   - Category: `Vacation Rentals`
 
-- [ ] **What Should Be Included in Commercial Office Cleaning in Findlay & Toledo?**
+- [x] **What Should Be Included in Commercial Office Cleaning in Findlay & Toledo?** *(Published 2026-12-01 as `commercial-office-cleaning-checklist-findlay-toledo.md`)*
   - Target keyword: `commercial office cleaning findlay oh`, `office cleaning checklist toledo`
   - Links to: `/services/commercial-cleaning`, `/who-we-serve/offices-small-businesses`, `/locations/findlay-oh`, `/locations/toledo-oh`
   - Category: `Commercial`
@@ -77,7 +77,7 @@ This queue feeds the **Weekly SEO Blog Publisher** automation (runs every Monday
   - Links to: `/services/deep-cleaning`, `/standard-vs-deep-cleaning`, `/locations/fremont-oh`
   - Category: `Cleaning Tips`
 
-- [ ] **How to Choose a Trustworthy Local Cleaning Company (Without Franchise Markups)**
+- [x] **How to Choose a Trustworthy Local Cleaning Company (Without Franchise Markups)** *(Published 2026-12-01 as `local-cleaners-vs-franchises-northwest-ohio.md`)*
   - Target keyword: `best local house cleaning company northwest ohio`, `local vs franchise cleaning`
   - Links to: `/us-vs-them`, `/about`, `/reviews`, `/warranty`
   - Category: `Hiring Guide`

@@ -69,3 +69,14 @@ Sometimes a standard clean just isn't enough. O.C.D. Precision Cleaning's deep c
 ## Pricing
 
 Deep Cleaning usually runs **$150 to $345**, depending on the size of the space. Your exact price also depends on its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.
+
+
+## Deep cleaning tailored for Ohio seasons and older homes
+
+Between winter road salt tracked into entryways, spring pollen on window sills, and everyday kitchen and bathroom buildup, standard surface wiping eventually stops being enough. Our deep cleaning service resets your entire home from ceiling fans to baseboards across [Fostoria](/locations/fostoria-oh), [Findlay](/locations/findlay-oh), [Tiffin](/locations/tiffin-oh), [Fremont](/locations/fremont-oh), and [Toledo](/locations/toledo-oh).
+
+- **Kitchen degreaser detail:** We scrub stovetop grates, range hoods, cabinet fronts, backsplashes, and around heavy appliances where cooking film settles over time.
+- **Bathroom hard-water and grout care:** Northwest Ohio water leaves mineral scale on shower doors, faucets, and tile. We spend extra time lifting soap scum and hard-water buildup safely.
+- **First-time reset before recurring service:** Most families book one thorough deep clean to bring the house up to a spotless baseline, then switch to affordable [weekly or bi-weekly recurring cleaning](/services/recurring-cleaning) to keep it that way year-round.
+
+Not sure if you need a standard clean or a full deep clean? Check our side-by-side [standard vs. deep cleaning](/standard-vs-deep-cleaning) comparison, see how we stack up on [Us vs. Them](/us-vs-them), and enjoy the peace of mind of our [24-hour reclean promise](/warranty).

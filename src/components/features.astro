@@ -28,32 +28,58 @@ const spans = SPANS[services.length] ?? services.map(() => 1);
       {services.map((service, i) => {
         const wide = spans[i] >= 2;
         const dark = i === 0 && services.length > 1;
-        const tint = wide && !dark;
+        const photoCard = (i === 0 || i === 5) && Boolean(service.data.image?.src);
+        const tint = wide && !dark && !photoCard;
         const icon = service.data.icon || "lucide:wrench";
         return (
           <a
             href={`/services/${service.data.urlSlug}`}
             class:list={[
-              "group card-lift relative flex flex-col overflow-hidden rounded-2xl p-7 lg:p-8 min-h-[15rem]",
+              "group card-lift relative flex flex-col overflow-hidden rounded-2xl p-7 lg:p-8 min-h-[16rem]",
               wide && "sm:col-span-2",
               spans[i] === 2 && "lg:col-span-2",
               spans[i] === 3 && "lg:col-span-3",
-              dark ? "bg-primary-900 text-white" : tint ? "bg-primary-50 ring-1 ring-primary-100" : "bg-white ring-1 ring-neutral-200 hover:ring-primary-200",
+              photoCard || dark
+                ? "bg-primary-900 text-white ring-1 ring-primary-800"
+                : tint
+                  ? "bg-primary-50 ring-1 ring-primary-200/80"
+                  : "bg-white ring-1 ring-neutral-200 hover:ring-accent-400",
             ]}
             data-aos="fade-up"
             data-aos-delay={Math.min(i + 1, 4) * 80}
           >
-            {dark && <div class="hero-glow pointer-events-none absolute inset-0 opacity-70"></div>}
-            <div class:list={["relative grid h-12 w-12 place-items-center rounded-xl", dark ? "bg-white/10 text-accent-400" : "bg-primary-900 text-white"]}>
-              <Icon name={icon} class="w-6 h-6" />
+            {photoCard && service.data.image?.src && (
+              <>
+                <img
+                  src={service.data.image.src}
+                  alt={service.data.image.alt}
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary-900/95 via-primary-900/85 to-primary-900/55"></div>
+              </>
+            )}
+            {dark && !photoCard && <div class="hero-glow pointer-events-none absolute inset-0 opacity-70"></div>}
+            <div class="relative flex items-center justify-between gap-3">
+              <div class:list={["grid h-12 w-12 place-items-center rounded-xl", photoCard || dark ? "bg-accent-500 text-neutral-900 shadow-sm" : "bg-primary-900 text-accent-400"]}>
+                <Icon name={icon} class="w-6 h-6" />
+              </div>
+              {service.data.priceRange && (
+                <span class:list={["rounded-full px-3 py-1 text-xs font-bold tracking-wide", photoCard || dark ? "bg-white/15 text-accent-300 ring-1 ring-white/20" : "bg-accent-50 text-primary-900 ring-1 ring-accent-200"]}>
+                  {service.data.priceRange}
+                </span>
+              )}
             </div>
-            <h3 class:list={["relative font-heading font-bold mt-6", wide ? "text-3xl" : "text-xl", dark ? "text-white" : "text-primary-900"]}>
+            <h3 class:list={["relative font-heading font-bold mt-6", wide ? "text-3xl" : "text-xl", photoCard || dark ? "text-white" : "text-primary-900"]}>
               {service.data.title}
             </h3>
-            <p class:list={["relative mt-2 leading-relaxed flex-1", wide ? "text-base max-w-md" : "text-sm", dark ? "text-white/75" : "text-neutral-600"]}>
+            <p class:list={["relative mt-2 leading-relaxed flex-1", wide ? "text-base max-w-md" : "text-sm", photoCard || dark ? "text-white/80" : "text-neutral-600"]}>
               {service.data.shortDesc}
             </p>
-            <span class:list={["relative inline-flex items-center gap-1.5 mt-6 text-sm font-semibold transition-all group-hover:gap-2.5", dark ? "text-accent-400" : "text-primary-700"]}>
+            <span class:list={["relative inline-flex items-center gap-1.5 mt-6 text-sm font-semibold transition-all group-hover:gap-2.5", photoCard || dark ? "text-accent-400" : "text-primary-900 group-hover:text-accent-700"]}>
               See details
               <Icon name="lucide:arrow-right" class="w-4 h-4" />
             </span>

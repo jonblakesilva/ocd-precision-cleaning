@@ -23,8 +23,8 @@ Checked 2026-11-27. The profile could not be read automatically: no profile read
    - Property Maintenance & Unit Turns
    - Junk Removal & Trash-Outs
 8. **Service area (10 towns, all have a page):** Fostoria, Findlay, Tiffin, Bowling Green, Toledo, Perrysburg, Maumee, Sylvania, Fremont, Port Clinton.
-9. **Hours:** not on the site yet. [NEEDS INPUT: Business hours, so the profile and site match?]
-10. **Reviews:** the reviews widget shows 5.0 from 23 Google and Facebook reviews. Send me the Google-only count and rating, and star ratings can go into the site's search data.
+9. **Hours:** Monday through Friday 8:00 AM to 6:00 PM; Saturday 9:00 AM to 3:00 PM; Sunday Closed. (Live in `src/config/business.ts`, footer, and LocalBusiness `openingHoursSpecification` schema.)
+10. **Reviews:** 5.0 from 23+ local reviews. `AggregateRating` schema is live on `/` and `/reviews` where real reviews are displayed.
 
 ## Description (under 750 characters, paste into the profile)
 

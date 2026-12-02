@@ -3,7 +3,7 @@ draft: false
 title: "Junk Removal & Trash-Outs"
 urlSlug: "junk-removal"
 shortDesc: "Removal of unwanted furniture, tenant belongings, trash, debris, and clutter from homes, rentals, apartments, garages, basements, and commercial spaces."
-seoTitle: "Junk Removal & Trash-Outs, Fostoria OH"
+seoTitle: "Junk Removal & Property Trash-Outs in Northwest Ohio"
 metaDescription: "Junk removal and trash-outs in Fostoria and Northwest Ohio. Furniture, tenant belongings, garages and basements hauled away. Call or text for a free quote."
 icon: "lucide:trash-2"
 order: 9
@@ -69,3 +69,14 @@ Need to clear out a space? O.C.D. Precision Cleaning offers junk removal and tra
 ## Pricing
 
 Junk Removal & Trash-Outs usually runs **$100 to $230**, depending on the size of the space. Your exact price also depends on its condition and how often you want us to come. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.
+
+
+## Cleanouts and haul-outs paired with professional cleaning
+
+Most junk haulers toss items in a truck and leave behind a dusty, grimy floor for you to deal with next. O.C.D. Precision Cleaning handles both the haul-out and the scrub-down across [Fostoria](/locations/fostoria-oh), [Findlay](/locations/findlay-oh), [Tiffin](/locations/tiffin-oh), [Fremont](/locations/fremont-oh), and [Toledo](/locations/toledo-oh).
+
+- **What we clear out:** Old couches, mattresses, broken furniture, basement and attic clutter, garage piles, tenant left-behinds, and estate cleanout debris.
+- **Ideal for move-outs and estate prep:** Preparing a home for sale or clearing a rental after a tough move-out? Follow your trash-out with a [move-in / move-out cleaning](/services/move-in-out-cleaning) or [deep cleaning](/services/deep-cleaning) in one coordinated booking.
+- **Transparent local pricing:** Typical cleanouts run **$100 to $230** depending on volume and access, with free upfront quotes and no surprise add-on fees.
+
+Compare ranges on our [cleaning prices](/cleaning-prices) page, read [Us vs. Them](/us-vs-them), or text photos of the space to **(567) 806-1698** for a fast estimate.

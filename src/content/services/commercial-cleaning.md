@@ -3,7 +3,7 @@ draft: false
 title: "Commercial Cleaning"
 urlSlug: "commercial-cleaning"
 shortDesc: "We clean offices, small businesses, workspaces, and commercial properties with reliable service and professional attention to detail."
-seoTitle: "Commercial Cleaning in Fostoria, OH"
+seoTitle: "Commercial & Office Cleaning in Fostoria & Findlay, OH"
 metaDescription: "Office and commercial cleaning in Fostoria, Findlay and Northwest Ohio. Restrooms, break rooms, floors and workstations on your schedule. Free custom quote."
 icon: "lucide:briefcase"
 order: 6
@@ -66,3 +66,14 @@ A clean workplace makes a strong impression on clients and creates a healthier e
 ## Pricing
 
 Commercial Cleaning is priced by the job, so every quote is custom. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.
+
+
+## Dependable commercial cleaning without franchise turnover
+
+Your office, lobby, and restrooms make a first impression before anyone shakes your hand. Unlike large national janitorial franchises that rotate unvetted night crews, O.C.D. Precision Cleaning sends a consistent, locally owned, fully insured team across [Findlay](/locations/findlay-oh), [Fostoria](/locations/fostoria-oh), [Toledo](/locations/toledo-oh), [Perrysburg](/locations/perrysburg-oh), [Maumee](/locations/maumee-oh), and [Fremont](/locations/fremont-oh).
+
+- **Spaces we clean:** Professional offices, medical and dental waiting rooms, retail storefronts, breakrooms, conference rooms, industrial park offices, and multi-unit common hallways.
+- **After-hours and weekend flexibility:** We clean on evenings, weekends, or quiet mid-day windows so your staff and customers are never disrupted.
+- **Direct communication with owners:** If you have a special request before a client visit or board meeting, you can call or text **(567) 806-1698** and speak directly with the people running your account.
+
+Every commercial visit is backed by our [24-hour reclean promise](/warranty). Learn why local businesses prefer working with us on [Us vs. Them](/us-vs-them) or request a custom walk-through on our [contact page](/contact).

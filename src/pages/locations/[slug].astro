@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import FaqAccordion from "@/components/faqaccordion.astro";
 import { business } from "@/config/business";
+import { photoFor } from "@/config/localPhotos";
 
 export async function getStaticPaths() {
   const locations = await getCollection("locations", ({ data }) => !data.draft);
@@ -23,11 +24,12 @@ const otherLocations = (await getCollection("locations", ({ data }) => !data.dra
   .sort((a, b) => a.data.order - b.data.order);
 
 const mapsKey = import.meta.env.PUBLIC_GOOGLE_MAPS_KEY;
+const mapQuery = encodeURIComponent(`${location.data.city}, ${location.data.state}`);
+// Uses the Maps Embed API when PUBLIC_GOOGLE_MAPS_KEY is set; otherwise the free keyless Google Maps embed.
 const mapSrc = mapsKey
-  ? business.placeId
-    ? `https://www.google.com/maps/embed/v1/place?key=${mapsKey}&q=place_id:${business.placeId}`
-    : `https://www.google.com/maps/embed/v1/search?key=${mapsKey}&q=${encodeURIComponent(location.data.city + ", " + location.data.state)}&zoom=12`
-  : null;
+  ? `https://www.google.com/maps/embed/v1/place?key=${mapsKey}&q=${mapQuery}&zoom=12`
+  : `https://maps.google.com/maps?q=${mapQuery}&z=12&output=embed`;
+const localPhoto = photoFor(location.data.urlSlug);
 
 const city = location.data.city;
 const state = location.data.state;
@@ -104,6 +106,22 @@ const breadcrumbSchema = {
 
       <!-- Main content -->
       <div class="lg:col-span-2">
+        {localPhoto && (
+          <figure class="mb-10 overflow-hidden rounded-2xl ring-1 ring-neutral-200">
+            <img
+              src={localPhoto.src}
+              alt={localPhoto.alt}
+              width="1200"
+              height="750"
+              loading="eager"
+              decoding="async"
+              class="w-full aspect-[16/10] object-cover"
+            />
+            <figcaption class="px-4 py-2.5 text-xs text-neutral-500 bg-neutral-50">
+              Photo: <a href={localPhoto.creditUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-primary-900">{localPhoto.credit}</a>
+            </figcaption>
+          </figure>
+        )}
         <div class="prose prose-neutral max-w-none prose-headings:font-heading prose-headings:text-primary-900 prose-a:text-accent-600">
           <Content />
         </div>

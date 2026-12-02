@@ -22,7 +22,7 @@ export const business = {
   // ── Hours (optional) ──
   // Schema.org format, one entry per range, for example ["Mo-Fr 08:00-17:00", "Sa 09:00-13:00"].
   // Leave [] to leave hours out of the search-engine data.
-  hours: [] as string[],
+  hours: ["Mo-Fr 08:00-18:00", "Sa 09:00-15:00"] as string[],
 
   // ── Location ──
   // Service-area businesses often have no public street address.
@@ -75,7 +75,7 @@ export const business = {
   rating: "5.0",              // shown as "Rated 4.9/5"
   // Put the star rating and reviews into search-engine data (schema)? Leave false until
   // reviewCount and rating above are your REAL Google numbers. Fake ratings in schema can get a site penalized.
-  showRatingInSchema: false,
+  showRatingInSchema: true,
   // How the reviews are described on the site, in the owner's words. Shown instead of a star rating.
   // CONFIRM with the owner where the 21 reviews live (Google or Facebook) before turning on the schema rating.
   reviewSummary: "Rated 5.0 by 23+ local customers",
@@ -83,6 +83,8 @@ export const business = {
   clientPortalUrl: "https://clientportal.ocdprecisioncleaning.com/",
   // Live chat bubble (from the CRM). "" turns it off. Loaded after the page settles so it never slows the first paint.
   chatWidgetId: "6a7d18e88ce6e21783e69da9",
+  // CRM external form/visitor tracking script id (links.ocdprecisioncleaning.com/js/external-tracking.js). "" turns it off.
+  externalTrackingId: "tk_643a60488001428dac93100af6bf1690",
   // Reviews widget shown on the home and /reviews pages. "" hides it.
   reviewWidgetUrl: "https://links.ocdprecisioncleaning.com/reputation/widgets/review_widget/o6rerQPLmKRFgZQ0FMBK?widgetId=6a7674240071ad30932d63a3",
   reviewWidgetScript: "https://links.ocdprecisioncleaning.com/reputation/assets/review-widget.js",

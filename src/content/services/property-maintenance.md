@@ -3,7 +3,7 @@ draft: false
 title: "Property Maintenance & Unit Turns"
 urlSlug: "property-maintenance"
 shortDesc: "Painting, drywall repairs, minor repairs, fixture replacement, general non-licensed maintenance, cleaning, and full turnover support for landlords and property managers."
-seoTitle: "Unit Turns & Property Maintenance, OH"
+seoTitle: "Unit Turns & Property Maintenance in Northwest Ohio"
 metaDescription: "Unit turns for landlords in Northwest Ohio: painting, drywall patching, minor repairs, fixtures and a full clean from one team. Call or text for a free quote."
 icon: "lucide:paint-roller"
 order: 8
@@ -68,3 +68,14 @@ We handle non-licensed work only. For plumbing, electrical or HVAC, we recommend
 ## Pricing
 
 Property Maintenance & Unit Turns is priced by the job, so every quote is custom. Call or text **(567) 806-1698** for a free quote, or see our [cleaning prices](/cleaning-prices) page.
+
+
+## Faster rental unit turns with one local call
+
+Every empty week between tenants costs landlords money. Coordinating separate painters, handymen, junk haulers, and cleaners slows down turnovers and creates scheduling headaches. O.C.D. Precision Cleaning streamlines unit turns across [Fostoria](/locations/fostoria-oh), [Findlay](/locations/findlay-oh), [Tiffin](/locations/tiffin-oh), [Bowling Green](/locations/bowling-green-oh), and [Toledo](/locations/toledo-oh).
+
+- **Non-licensed maintenance and refreshes:** Minor drywall patching, touch-up or full room painting, hardware and fixture swaps, caulking, and basic make-ready prep so units show clean and well-kept.
+- **Seamless trash-out to final clean:** Combine unit prep with [junk removal and trash-outs](/services/junk-removal) and a full [move-in / move-out cleaning](/services/move-in-out-cleaning) so your property goes straight from tenant move-out to listing photos.
+- **Built for local landlords and property managers:** Whether you own two duplexes or manage dozens of student rentals near BGSU, the University of Findlay, or Heidelberg, you get direct owner communication and clear quotes.
+
+See how we support rental owners on our [Landlords](/who-we-serve/landlords) and [Property Managers](/who-we-serve/property-managers) pages, or call **(567) 806-1698** to walk a unit with us.

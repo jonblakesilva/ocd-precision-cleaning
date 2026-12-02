@@ -1,48 +1,315 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
 import FormEmbed from "@/components/formembed.astro";
 import { business } from "@/config/business";
+import { forms } from "@/config/forms";
+
+const hasEmbed = Boolean(forms.quizEmbed && forms.quizEmbed.trim().length > 0);
 ---
 
 <Layout
-  title="Find the Right Service"
-  description={`Answer a few quick questions and ${business.name} will point you to the right service for your ${business.city}, ${business.state} property.`}
+  title="Find the Right Cleaning Service | 60-Second Quiz"
+  description={`Answer 3 quick questions to match your ${business.city}, Findlay, or Northwest Ohio home or office with the right cleaning service and price range.`}
 >
-  <section class="bg-primary-900 text-white py-14 lg:py-16">
-    <div class="max-w-2xl mx-auto px-5 text-center">
-      <p class="text-accent-400 font-semibold text-sm uppercase tracking-widest mb-3">60-second quiz</p>
-      <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight">Find the right service</h1>
-      <p class="text-white/70 text-lg mt-4">Not sure what you need? Answer a few quick questions and we will point you in the right direction.</p>
-    </div>
-  </section>
+  <PageHeader
+    eyebrow="60-Second Service Finder"
+    title="Find the right cleaning service"
+    subtitle="Not sure whether you need standard, deep, move-out, or recurring cleaning? Answer 3 quick questions to get an instant recommendation and typical price range."
+    crumbs={[{ label: "Service Finder Quiz" }]}
+  />
 
-  <section class="py-12 bg-neutral-50">
-    <div class="max-w-2xl mx-auto px-5 space-y-8">
+  <section class="py-14 lg:py-18 bg-neutral-50">
+    <div class="max-w-3xl mx-auto px-5 space-y-8">
+      {hasEmbed ? (
+        <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-9">
+          <FormEmbed slot="quizEmbed" fallbackText="Prefer to talk it through? Give us a call." />
+        </div>
+      ) : (
+        <div id="cleaning-quiz" class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-9 shadow-sm">
+          <!-- Step progress -->
+          <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-6">
+            <span id="quiz-step-label">Step 1 of 3</span>
+            <button id="quiz-reset-top" type="button" class="hidden text-accent-700 hover:underline">Start over</button>
+          </div>
+          <div class="w-full h-2 bg-neutral-100 rounded-full overflow-hidden mb-8">
+            <div id="quiz-progress" class="h-full bg-accent-500 transition-all duration-300" style="width: 33%"></div>
+          </div>
+
+          <!-- Step 1 -->
+          <div data-quiz-step="1">
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary-900">What type of space needs cleaning?</h2>
+            <p class="text-neutral-600 text-sm mt-2 mb-6">Pick the option that fits best.</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              {[
+                { val: "home", title: "House or Townhome", desc: "Single-family home, duplex, or condo" },
+                { val: "apartment", title: "Apartment or Rental", desc: "Studio, 1 to 3 bedroom rental unit" },
+                { val: "airbnb", title: "Airbnb or Lake House", desc: "Short-term rental or Port Clinton cottage" },
+                { val: "commercial", title: "Office or Business", desc: "Storefront, office, clinic, or commercial space" },
+                { val: "cleanout", title: "Garage, Basement, or Cleanout", desc: "Junk hauling, trash-out, or empty unit turn" },
+              ].map((opt) => (
+                <button
+                  type="button"
+                  data-pick-space={opt.val}
+                  class="text-left p-4 rounded-xl border-2 border-neutral-200 hover:border-accent-500 hover:bg-accent-50/40 transition-all"
+                >
+                  <span class="block font-heading font-bold text-primary-900">{opt.title}</span>
+                  <span class="block text-xs text-neutral-600 mt-1">{opt.desc}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div data-quiz-step="2" class="hidden">
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary-900">What is your main goal right now?</h2>
+            <p class="text-neutral-600 text-sm mt-2 mb-6">This tells us how much detail work your space needs.</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              {[
+                { val: "routine", title: "Keep up with everyday cleaning", desc: "Kitchens, baths, floors, and dusting" },
+                { val: "deep", title: "Heavy buildup or seasonal reset", desc: "Baseboards, grout, buildup, or hasn't been cleaned in months" },
+                { val: "move", title: "Moving in, moving out, or unit turn", desc: "Empty space, inside cabinets, fridge, and oven" },
+                { val: "turnover", title: "Fast guest or tenant turnover", desc: "Ready for incoming guests, renters, or inspections" },
+              ].map((opt) => (
+                <button
+                  type="button"
+                  data-pick-goal={opt.val}
+                  class="text-left p-4 rounded-xl border-2 border-neutral-200 hover:border-accent-500 hover:bg-accent-50/40 transition-all"
+                >
+                  <span class="block font-heading font-bold text-primary-900">{opt.title}</span>
+                  <span class="block text-xs text-neutral-600 mt-1">{opt.desc}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div data-quiz-step="3" class="hidden">
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary-900">How often do you want service?</h2>
+            <p class="text-neutral-600 text-sm mt-2 mb-6">Recurring visits come with a lower per-visit price.</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              {[
+                { val: "onetime", title: "Just a one-time visit", desc: "Get it spotless once, no ongoing schedule" },
+                { val: "recurring", title: "Weekly, bi-weekly, or monthly", desc: "Keep the same local crew on a regular schedule" },
+              ].map((opt) => (
+                <button
+                  type="button"
+                  data-pick-freq={opt.val}
+                  class="text-left p-4 rounded-xl border-2 border-neutral-200 hover:border-accent-500 hover:bg-accent-50/40 transition-all"
+                >
+                  <span class="block font-heading font-bold text-primary-900">{opt.title}</span>
+                  <span class="block text-xs text-neutral-600 mt-1">{opt.desc}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div id="quiz-result" class="hidden">
+            <p class="text-xs font-bold uppercase tracking-widest text-accent-700 mb-2">Your Recommended Service</p>
+            <h2 id="quiz-result-title" class="font-heading text-3xl font-bold text-primary-900"></h2>
+            <p id="quiz-result-price" class="inline-block mt-3 rounded-full bg-accent-100 text-primary-900 font-bold text-sm px-4 py-1.5"></p>
+            <p id="quiz-result-desc" class="text-neutral-700 leading-relaxed mt-4"></p>
+            <div class="flex flex-col sm:flex-row gap-3 mt-7">
+              <a
+                id="quiz-result-link"
+                href="/services/residential-cleaning"
+                class="inline-flex items-center justify-center gap-2 bg-primary-900 hover:bg-primary-800 text-white font-bold px-6 py-3.5 rounded-xl transition-colors"
+              >
+                See what is included →
+              </a>
+              <a
+                href={business.bookingUrl}
+                class="inline-flex items-center justify-center gap-2 bg-accent-500 hover:bg-accent-600 text-neutral-900 font-bold px-6 py-3.5 rounded-xl transition-colors"
+              >
+                Book a free estimate
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <!-- Helpful comparison guide for visitors and search engines -->
       <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-9">
-        <FormEmbed slot="quizEmbed" fallbackText="Prefer to talk it through? Give us a call." />
+        <h2 class="font-heading text-2xl font-bold text-primary-900">How we match your space to the right clean</h2>
+        <p class="text-neutral-600 text-sm sm:text-base mt-3 leading-relaxed">
+          Every home and business across Fostoria, Findlay, Tiffin, Bowling Green, Toledo, and Port Clinton is a little different. Here is a quick breakdown of our most popular options so you never pay for more than you need:
+        </p>
+        <ul class="mt-5 space-y-3 text-sm text-neutral-700 leading-relaxed">
+          <li><strong><a href="/services/residential-cleaning" class="text-primary-900 underline underline-offset-2 hover:text-accent-700">Residential Cleaning</a> ($90 to $205):</strong> Best for maintained homes needing a thorough one-time clean of kitchens, bathrooms, bedrooms, and floors.</li>
+          <li><strong><a href="/services/deep-cleaning" class="text-primary-900 underline underline-offset-2 hover:text-accent-700">Deep Cleaning</a> ($150 to $345):</strong> Best when it has been a few months since your last detailed scrub, or when baseboards, grout, vents, and buildup need extra care.</li>
+          <li><strong><a href="/services/recurring-cleaning" class="text-primary-900 underline underline-offset-2 hover:text-accent-700">Recurring Cleaning</a> ($85 to $195 per visit):</strong> Weekly, bi-weekly, or monthly plans with a lower per-visit rate and the same insured local crew.</li>
+          <li><strong><a href="/services/move-in-out-cleaning" class="text-primary-900 underline underline-offset-2 hover:text-accent-700">Move-In / Move-Out Cleaning</a> ($120 to $275):</strong> Empty-space cleaning covering inside cabinets, drawers, ovens, and fridges for renters, homeowners, and landlords.</li>
+          <li><strong><a href="/services/apartment-cleaning" class="text-primary-900 underline underline-offset-2 hover:text-accent-700">Apartment Cleaning</a> ($80 to $145):</strong> Sized and priced for studios and multi-bedroom apartments across Northwest Ohio.</li>
+          <li><strong><a href="/services/commercial-cleaning" class="text-primary-900 underline underline-offset-2 hover:text-accent-700">Commercial</a>, <a href="/services/airbnb-vacation-rental-cleaning" class="text-primary-900 underline underline-offset-2 hover:text-accent-700">Airbnb Turnovers</a> &amp; <a href="/services/junk-removal" class="text-primary-900 underline underline-offset-2 hover:text-accent-700">Junk Removal</a> ($100 to $230):</strong> Custom schedules for offices, Lake Erie vacation rentals, and full property cleanouts.</li>
+        </ul>
+        <p class="text-sm text-neutral-600 mt-6">
+          Want to compare line by line? Read <a href="/standard-vs-deep-cleaning" class="text-accent-700 font-semibold underline underline-offset-2">standard vs. deep vs. move-out cleaning</a> or view our <a href="/cleaning-prices" class="text-accent-700 font-semibold underline underline-offset-2">cleaning prices</a>.
+        </p>
       </div>
 
+      <!-- Direct CTA -->
       <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-9 text-center">
-        <h2 class="font-heading text-2xl font-bold text-primary-900 mb-2">Ready to pick a time?</h2>
-        <p class="text-neutral-600 mb-6">Book your free estimate now, or call us.</p>
+        <h2 class="font-heading text-2xl font-bold text-primary-900 mb-2">Prefer a quick quote by phone or text?</h2>
+        <p class="text-neutral-600 mb-6">Every quote is free with no obligation, and all work includes our {business.guaranteeText}.</p>
         <div class="grid sm:grid-cols-2 gap-3">
-          <a
-            href={business.bookingUrl}
-            class="bg-accent-500 hover:bg-accent-600 text-neutral-900 font-bold py-4 rounded-xl transition-colors"
-          >
-            Book a free estimate
-          </a>
           <a
             href={`tel:${business.phoneRaw}`}
             class="bg-primary-900 hover:bg-primary-800 text-white font-bold py-4 rounded-xl transition-colors"
           >
-            Call {business.phone}
+            Call or text {business.phone}
+          </a>
+          <a
+            href="/contact"
+            class="bg-accent-500 hover:bg-accent-600 text-neutral-900 font-bold py-4 rounded-xl transition-colors"
+          >
+            Request a free quote online
           </a>
         </div>
         {business.ctaProof.length > 0 && (
-          <p class="text-neutral-500 text-sm mt-4">{business.ctaProof.join(" · ")} · Rated {business.rating}/5 by {business.reviewCount}+ customers</p>
+          <p class="text-neutral-500 text-sm mt-4">{business.ctaProof.join(" · ")} · {business.reviewSummary}</p>
         )}
       </div>
     </div>
   </section>
 </Layout>
+
+{!hasEmbed && (
+  <script>
+    function initCleaningQuiz() {
+      const root = document.getElementById("cleaning-quiz");
+      if (!root || root.dataset.bound === "1") return;
+      root.dataset.bound = "1";
+
+      const state = { space: "", goal: "", freq: "" };
+      const stepLabel = document.getElementById("quiz-step-label");
+      const progress = document.getElementById("quiz-progress");
+      const resetBtn = document.getElementById("quiz-reset-top");
+      const resultEl = document.getElementById("quiz-result");
+      const resTitle = document.getElementById("quiz-result-title");
+      const resPrice = document.getElementById("quiz-result-price");
+      const resDesc = document.getElementById("quiz-result-desc");
+      const resLink = document.getElementById("quiz-result-link");
+      const steps = Array.from(root.querySelectorAll("[data-quiz-step]"));
+
+      const recommendations: Record<string, { title: string; price: string; desc: string; href: string }> = {
+        commercial: {
+          title: "Commercial & Office Cleaning",
+          price: "Free custom quote",
+          desc: "We clean offices, clinics, shops, and commercial buildings on evenings, weekends, or recurring schedules across Fostoria, Findlay, and Toledo.",
+          href: "/services/commercial-cleaning",
+        },
+        airbnb: {
+          title: "Airbnb & Vacation Rental Cleaning",
+          price: "Free custom quote",
+          desc: "Fast between-guest turnovers with fresh linens, sanitized kitchens and bathrooms, and guest-ready presentation across Port Clinton and Northwest Ohio.",
+          href: "/services/airbnb-vacation-rental-cleaning",
+        },
+        cleanout: {
+          title: "Junk Removal & Trash-Outs",
+          price: "Typical range: $100 to $230",
+          desc: "We haul away unwanted furniture, clutter, and debris from garages, basements, and rentals, and can pair it with a full unit turn clean.",
+          href: "/services/junk-removal",
+        },
+        move: {
+          title: "Move-In / Move-Out Cleaning",
+          price: "Typical range: $120 to $275",
+          desc: "A complete empty-home or rental clean covering inside cabinets, drawers, oven, fridge, bathrooms, baseboards, and floors so you pass inspection.",
+          href: "/services/move-in-out-cleaning",
+        },
+        deep: {
+          title: "Deep Cleaning",
+          price: "Typical range: $150 to $345",
+          desc: "Our top-to-bottom reset targets soap scum, grout, kitchen grease, baseboards, ceiling fans, and hard-to-reach areas standard cleaning skips.",
+          href: "/services/deep-cleaning",
+        },
+        recurring: {
+          title: "Recurring Cleaning Plan",
+          price: "Typical range: $85 to $195 per visit",
+          desc: "Weekly, bi-weekly, or monthly visits with the same trusted local team and a lower per-visit price than one-time bookings.",
+          href: "/services/recurring-cleaning",
+        },
+        apartment: {
+          title: "Apartment Cleaning",
+          price: "Typical range: $80 to $145",
+          desc: "Detailed room-by-room cleaning tailored for studios and multi-bedroom apartments, available as a one-time refresh or regular visit.",
+          href: "/services/apartment-cleaning",
+        },
+        residential: {
+          title: "Residential House Cleaning",
+          price: "Typical range: $90 to $205",
+          desc: "Dependable whole-home cleaning covering kitchens, bathrooms, bedrooms, dusting, vacuuming, and mopping with our 24-hour reclean promise.",
+          href: "/services/residential-cleaning",
+        },
+      };
+
+      function showStep(n: number) {
+        steps.forEach((el) => el.classList.toggle("hidden", el.getAttribute("data-quiz-step") !== String(n)));
+        resultEl?.classList.add("hidden");
+        if (stepLabel) stepLabel.textContent = `Step ${n} of 3`;
+        if (progress) progress.style.width = `${n * 33}%`;
+        resetBtn?.classList.toggle("hidden", n === 1);
+      }
+
+      function showResult(key: string) {
+        const rec = recommendations[key] ?? recommendations.residential;
+        steps.forEach((el) => el.classList.add("hidden"));
+        resultEl?.classList.remove("hidden");
+        if (stepLabel) stepLabel.textContent = "Your Match";
+        if (progress) progress.style.width = "100%";
+        resetBtn?.classList.remove("hidden");
+        if (resTitle) resTitle.textContent = rec.title;
+        if (resPrice) resPrice.textContent = rec.price;
+        if (resDesc) resDesc.textContent = rec.desc;
+        if (resLink) resLink.setAttribute("href", rec.href);
+      }
+
+      root.querySelectorAll("[data-pick-space]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.space = btn.getAttribute("data-pick-space") || "";
+          if (state.space === "commercial" || state.space === "airbnb" || state.space === "cleanout") {
+            showResult(state.space);
+          } else {
+            showStep(2);
+          }
+        });
+      });
+
+      root.querySelectorAll("[data-pick-goal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.goal = btn.getAttribute("data-pick-goal") || "";
+          if (state.goal === "move" || state.goal === "turnover") {
+            showResult("move");
+          } else {
+            showStep(3);
+          }
+        });
+      });
+
+      root.querySelectorAll("[data-pick-freq]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.freq = btn.getAttribute("data-pick-freq") || "";
+          if (state.goal === "deep" && state.freq === "onetime") {
+            showResult("deep");
+          } else if (state.freq === "recurring") {
+            showResult("recurring");
+          } else if (state.space === "apartment") {
+            showResult("apartment");
+          } else {
+            showResult("residential");
+          }
+        });
+      });
+
+      resetBtn?.addEventListener("click", () => {
+        state.space = "";
+        state.goal = "";
+        state.freq = "";
+        showStep(1);
+      });
+    }
+
+    document.addEventListener("astro:page-load", initCleaningQuiz);
+    initCleaningQuiz();
+  </script>
+)}

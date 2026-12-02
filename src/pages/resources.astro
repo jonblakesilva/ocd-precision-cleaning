@@ -5,6 +5,9 @@ import PageHeader from "@/components/pageheader.astro";
 import { Icon } from "astro-icon/components";
 const posts = (await getCollection("blog", ({ data }) => !data.draft && data.publishDate <= new Date())).sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
 const guides = [
+  { title: "Cleaning Cost Calculator", desc: "Estimate your Northwest Ohio house, deep, or move-out cleaning price in 30 seconds.", href: "/cleaning-cost-calculator", icon: "lucide:calculator" },
+  { title: "Move-Out Checklist Builder", desc: "Interactive, printable room-by-room checklist to protect your security deposit.", href: "/move-out-checklist-generator", icon: "lucide:clipboard-check" },
+  { title: "60-Second Service Finder Quiz", desc: "Answer 3 quick questions to match your space with the right cleaning plan.", href: "/quiz", icon: "lucide:sparkles" },
   { title: "Cleaning prices", desc: "Starting prices and what changes the cost.", href: "/cleaning-prices", icon: "lucide:receipt" },
   { title: "Standard vs. deep vs. move-out", desc: "Room-by-room comparison of each clean.", href: "/standard-vs-deep-cleaning", icon: "lucide:list-checks" },
   { title: "Recurring cleaning plans", desc: "Weekly, bi-weekly and monthly options.", href: "/recurring-cleaning-plans", icon: "lucide:calendar-check" },

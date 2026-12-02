@@ -1,0 +1,363 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import NativeForm from "@/components/nativeform.astro";
+import FaqAccordion from "@/components/faqaccordion.astro";
+import { business } from "@/config/business";
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "";
+
+const toolSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Interactive Move-Out & Security Deposit Checklist Builder",
+  url: `${siteUrl}/move-out-checklist-generator`,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  provider: { "@id": `${siteUrl}/#business`, name: business.name },
+};
+
+const faqs = [
+  {
+    question: "How long does an Ohio landlord have to return my security deposit?",
+    answer: "Under Ohio law, landlords must return your security deposit or send an itemized list of deductions within 30 days after your lease ends and you provide a forwarding address.",
+  },
+  {
+    question: "What causes most move-out cleaning deductions?",
+    answer: "Unwiped oven interiors, sticky fridge shelves, bathroom soap scum and toilet bases, dusty baseboards, window tracks, and trash left behind in closets or garages.",
+  },
+  {
+    question: "How much does professional move-out cleaning cost?",
+    answer: "O.C.D. Precision Cleaning's move-in and move-out cleaning typically runs $120 to $275 (apartments $80 to $145) across Bowling Green, Findlay, Fostoria, Tiffin, and Toledo.",
+  },
+];
+---
+
+<Layout
+  title="Free Move-Out Cleaning Checklist Builder | Ohio Renters"
+  description="Build, check off, copy, or print a custom room-by-room move-out cleaning checklist to pass landlord inspections and protect your Ohio security deposit."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(toolSchema)} />
+  </Fragment>
+
+  <PageHeader
+    eyebrow="Free Interactive Tool"
+    title="Move-Out & Deposit Checklist Builder"
+    subtitle="Customize your room-by-room inspection checklist, track progress as you clean, or print a copy for move-out day."
+    crumbs={[{ label: "Resources", href: "/resources" }, { label: "Move-Out Checklist Builder" }]}
+  />
+
+  <section class="py-14 lg:py-20 bg-neutral-50">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+      <div class="grid lg:grid-cols-12 gap-8 items-start" id="ocd-checklist-app">
+
+        <!-- Left: Customizer + Interactive Checklist -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl ring-1 ring-neutral-200 p-6 sm:p-8 shadow-sm print:hidden">
+            <h2 class="font-heading text-2xl font-bold text-primary-900">1. Customize your rooms</h2>
+            <p class="text-sm text-neutral-600 mt-1 mb-5">Toggle the areas included in your apartment, house, or rental unit.</p>
+            <div class="flex flex-wrap gap-2.5">
+              {[
+                { key: "kitchen", label: "Kitchen & Appliances", on: true },
+                { key: "bath", label: "Bathrooms", on: true },
+                { key: "living", label: "Bedrooms & Living Areas", on: true },
+                { key: "pets", label: "Pet Hair & Odor Reset", on: false },
+                { key: "garage", label: "Garage / Basement / Porch", on: false },
+                { key: "walkthrough", label: "Final Walkthrough & Photos", on: true },
+              ].map((sec) => (
+                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-neutral-200 bg-neutral-50 hover:border-accent-400 text-sm font-medium text-primary-900 cursor-pointer">
+                  <input type="checkbox" data-cl-section={sec.key} checked={sec.on} class="h-4 w-4 rounded border-neutral-300 text-primary-900 focus:ring-accent-500" />
+                  {sec.label}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <!-- Progress & Action bar -->
+          <div class="bg-white rounded-2xl ring-1 ring-neutral-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-neutral-200">
+              <div>
+                <h2 class="font-heading text-2xl font-bold text-primary-900">Your Move-Out Checklist</h2>
+                <p id="cl-progress-text" class="text-sm text-neutral-600 mt-1">0 of 0 tasks completed (0%)</p>
+              </div>
+              <div class="flex flex-wrap gap-2 print:hidden">
+                <button id="cl-copy-btn" type="button" class="px-4 py-2 rounded-xl border border-neutral-300 hover:border-primary-900 text-xs font-bold text-primary-900 transition cursor-pointer">
+                  Copy Text
+                </button>
+                <button id="cl-print-btn" type="button" class="px-4 py-2 rounded-xl bg-primary-900 hover:bg-primary-800 text-xs font-bold text-white transition cursor-pointer">
+                  Print / Save PDF
+                </button>
+                <button id="cl-reset-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-neutral-500 hover:text-red-600 transition cursor-pointer">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <div class="w-full h-2.5 bg-neutral-100 rounded-full overflow-hidden my-5 print:hidden">
+              <div id="cl-progress-bar" class="h-full bg-accent-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div id="cl-groups" class="space-y-6 mt-4"></div>
+          </div>
+        </div>
+
+        <!-- Right: DIY vs Pro Comparison + Pre-filled Quote Form -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6 print:hidden">
+          <div class="bg-primary-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl border-t-4 border-accent-500">
+            <p class="text-xs font-bold uppercase tracking-widest text-accent-400">Skip the Midnight Scrubbing</p>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white mt-2">
+              Want us to handle this whole checklist?
+            </h2>
+            <p class="text-sm text-white/75 mt-3 leading-relaxed">
+              DIY move-out cleaning takes an estimated <strong id="cl-diy-hours" class="text-accent-300">5 to 7 hours</strong> after moving day. Our insured local crew handles apartments ($80 to $145) and full homes ($120 to $275) with our 24-hour reclean promise.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3 text-xs text-white/80">
+              <span class="rounded-full bg-white/10 px-3 py-1">Fully Insured</span>
+              <span class="rounded-full bg-white/10 px-3 py-1">Supplies Included</span>
+              <span class="rounded-full bg-white/10 px-3 py-1">24-Hr Reclean Promise</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl ring-1 ring-neutral-200 p-6 sm:p-7 shadow-sm">
+            <h2 class="font-heading text-xl font-bold text-primary-900">Get a fast move-out quote</h2>
+            <p class="text-xs text-neutral-600 mt-1 mb-5">Your selected rooms are automatically added below.</p>
+            <NativeForm variant="contact" formId="ocd-checklist-form" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SEO guidance & FAQs -->
+      <div class="max-w-3xl mt-16 space-y-10 print:hidden">
+        <div>
+          <h2 class="font-heading text-3xl font-bold text-primary-900">Protecting your security deposit in Northwest Ohio</h2>
+          <p class="text-neutral-600 mt-3 leading-relaxed">
+            Whether you are moving out near BGSU in <a href="/locations/bowling-green-oh" class="text-accent-700 font-semibold underline">Bowling Green</a>, wrapping up a lease in <a href="/locations/findlay-oh" class="text-accent-700 font-semibold underline">Findlay</a>, <a href="/locations/tiffin-oh" class="text-accent-700 font-semibold underline">Tiffin</a>, <a href="/locations/fostoria-oh" class="text-accent-700 font-semibold underline">Fostoria</a>, or <a href="/locations/toledo-oh" class="text-accent-700 font-semibold underline">Toledo</a>, taking dated walkthrough photos after completing every room is your best protection. Read our full <a href="/blog/security-deposit-cleaning-bowling-green-findlay" class="text-accent-700 font-semibold underline">Bowling Green &amp; Findlay security deposit guide</a> or estimate your cost with our <a href="/cleaning-cost-calculator" class="text-accent-700 font-semibold underline">Cleaning Cost Calculator</a>.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-heading text-2xl font-bold text-primary-900 mb-6">Move-out checklist questions</h2>
+          <FaqAccordion items={faqs} />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const CHECKLIST_DATA: Record<string, { title: string; hours: number; tasks: string[] }> = {
+    kitchen: {
+      title: "Kitchen & Appliances",
+      hours: 2.0,
+      tasks: [
+        "Empty and scrub inside refrigerator, freezer, shelves, and crisper drawers",
+        "Degrease inside oven, stovetop burners, drip pans, and range hood filter",
+        "Wipe inside and outside of microwave and dishwasher rim",
+        "Wipe inside every cabinet, drawer, and pantry shelf",
+        "Sanitize countertops, backsplash, sink, and polish faucet",
+        "Sweep and mop floor including corners and behind appliances",
+      ],
+    },
+    bath: {
+      title: "Bathrooms",
+      hours: 1.5,
+      tasks: [
+        "Scrub tub, shower walls, glass doors, and grout lines for soap scum",
+        "Disinfect toilet completely, including base, hinges, and behind the bowl",
+        "Clean vanity top, sink, faucet, mirror, and medicine cabinet",
+        "Wipe inside bathroom drawers and under-sink cabinet",
+        "Dust exhaust fan cover, wipe baseboards, and mop floor",
+      ],
+    },
+    living: {
+      title: "Bedrooms, Living Areas & Hallways",
+      hours: 1.5,
+      tasks: [
+        "Dust ceiling fans, light fixtures, blinds, and window sills",
+        "Wipe interior window tracks and spot-clean wall scuffs",
+        "Wipe light switches, outlet plates, doors, and door frames",
+        "Clean closet shelves, rods, and floor corners",
+        "Vacuum all carpets thoroughly and mop all hard floors",
+      ],
+    },
+    pets: {
+      title: "Pet Hair & Odor Reset",
+      hours: 1.0,
+      tasks: [
+        "Vacuum carpet edges and baseboards specifically for pet hair buildup",
+        "Wipe lower walls, sliding doors, and nose-print smudges on glass",
+        "Deodorize carpets and sanitize pet feeding/litter areas",
+      ],
+    },
+    garage: {
+      title: "Garage, Basement & Porch",
+      hours: 1.0,
+      tasks: [
+        "Remove all leftover boxes, old furniture, and trash bags",
+        "Sweep garage floor, basement stairs, and front/back porches",
+        "Wipe entry doors and remove cobwebs from corners",
+      ],
+    },
+    walkthrough: {
+      title: "Final Landlord Walkthrough & Proof",
+      hours: 0.5,
+      tasks: [
+        "Open every closet, drawer, oven, and fridge one last time for forgotten items",
+        "Take clear, dated photos and a short video of every room in daylight",
+        "Leave keys and provide your forwarding address in writing for your 30-day deposit return",
+      ],
+    },
+  };
+
+  function initChecklistBuilder() {
+    const root = document.getElementById("ocd-checklist-app");
+    if (!root || root.dataset.bound === "1") return;
+    root.dataset.bound = "1";
+
+    const storageKey = "ocd_moveout_checked_v1";
+    let checkedSet = new Set<string>();
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      if (Array.isArray(saved)) checkedSet = new Set(saved);
+    } catch {}
+
+    const groupsEl = document.getElementById("cl-groups");
+    const progressText = document.getElementById("cl-progress-text");
+    const progressBar = document.getElementById("cl-progress-bar");
+    const diyHoursEl = document.getElementById("cl-diy-hours");
+    const copyBtn = document.getElementById("cl-copy-btn");
+    const printBtn = document.getElementById("cl-print-btn");
+    const resetBtn = document.getElementById("cl-reset-btn");
+
+    function getActiveKeys(): string[] {
+      if (!root) return [];
+      return Array.from(root.querySelectorAll<HTMLInputElement>("[data-cl-section]:checked")).map(
+        (el) => el.dataset.clSection || "",
+      );
+    }
+
+    function saveChecked() {
+      try { localStorage.setItem(storageKey, JSON.stringify(Array.from(checkedSet))); } catch {}
+    }
+
+    function updateStats() {
+      const keys = getActiveKeys();
+      let total = 0;
+      let done = 0;
+      let hours = 0;
+      keys.forEach((k) => {
+        const g = CHECKLIST_DATA[k];
+        if (!g) return;
+        hours += g.hours;
+        g.tasks.forEach((_, idx) => {
+          total++;
+          if (checkedSet.has(`${k}:${idx}`)) done++;
+        });
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      if (progressText) progressText.textContent = `${done} of ${total} tasks completed (${pct}%)`;
+      if (progressBar) progressBar.style.width = `${pct}%`;
+      if (diyHoursEl) diyHoursEl.textContent = `${Math.max(2, Math.floor(hours))} to ${Math.ceil(hours + 1.5)} hours`;
+
+      // Auto-populate the embedded NativeForm
+      const form = document.getElementById("ocd-checklist-form") as HTMLFormElement | null;
+      if (form) {
+        const svcSelect = form.elements.namedItem("service") as HTMLSelectElement | null;
+        const msgField = form.elements.namedItem("message") as HTMLTextAreaElement | null;
+        if (svcSelect) svcSelect.value = "Move-In / Move-Out Cleaning";
+        const areas = keys.map((k) => CHECKLIST_DATA[k]?.title).filter(Boolean).join(", ");
+        if (msgField && (!msgField.value || msgField.value.startsWith("Move-out checklist:"))) {
+          msgField.value = `Move-out checklist: ${areas} (${total - done} tasks remaining).`;
+        }
+      }
+    }
+
+    function render() {
+      if (!groupsEl) return;
+      const keys = getActiveKeys();
+      groupsEl.innerHTML = "";
+      keys.forEach((k) => {
+        const g = CHECKLIST_DATA[k];
+        if (!g) return;
+        const wrapper = document.createElement("div");
+        const heading = document.createElement("h3");
+        heading.className = "font-heading font-bold text-lg text-primary-900 mb-3";
+        heading.textContent = g.title;
+        wrapper.appendChild(heading);
+
+        const list = document.createElement("ul");
+        list.className = "space-y-2";
+        g.tasks.forEach((task, idx) => {
+          const id = `${k}:${idx}`;
+          const li = document.createElement("li");
+          const label = document.createElement("label");
+          label.className = "flex items-start gap-3 p-2.5 rounded-xl hover:bg-neutral-50 cursor-pointer text-sm text-neutral-700";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = checkedSet.has(id);
+          cb.className = "mt-0.5 h-4 w-4 rounded border-neutral-300 text-primary-900 focus:ring-accent-500 shrink-0";
+          const span = document.createElement("span");
+          span.textContent = task;
+          if (cb.checked) span.className = "line-through text-neutral-400";
+          cb.addEventListener("change", () => {
+            if (cb.checked) {
+              checkedSet.add(id);
+              span.className = "line-through text-neutral-400";
+            } else {
+              checkedSet.delete(id);
+              span.className = "";
+            }
+            saveChecked();
+            updateStats();
+          });
+          label.appendChild(cb);
+          label.appendChild(span);
+          li.appendChild(label);
+          list.appendChild(li);
+        });
+        wrapper.appendChild(list);
+        groupsEl.appendChild(wrapper);
+      });
+      updateStats();
+    }
+
+    root.querySelectorAll<HTMLInputElement>("[data-cl-section]").forEach((cb) => {
+      cb.addEventListener("change", render);
+    });
+
+    printBtn?.addEventListener("click", () => window.print());
+
+    copyBtn?.addEventListener("click", async () => {
+      const keys = getActiveKeys();
+      const lines = ["O.C.D. Precision Cleaning - Move-Out Checklist", ""];
+      keys.forEach((k) => {
+        const g = CHECKLIST_DATA[k];
+        if (!g) return;
+        lines.push(`## ${g.title}`);
+        g.tasks.forEach((t, idx) => {
+          lines.push(`${checkedSet.has(`${k}:${idx}`) ? "[x]" : "[ ]"} ${t}`);
+        });
+        lines.push("");
+      });
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        if (copyBtn) {
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = "Copy Text"; }, 2000);
+        }
+      } catch {}
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      checkedSet.clear();
+      saveChecked();
+      render();
+    });
+
+    render();
+  }
+
+  document.addEventListener("astro:page-load", initChecklistBuilder);
+  initChecklistBuilder();
+</script>

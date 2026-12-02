@@ -1,0 +1,339 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import NativeForm from "@/components/nativeform.astro";
+import FaqAccordion from "@/components/faqaccordion.astro";
+import { business } from "@/config/business";
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "";
+
+const toolSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "House Cleaning Cost Calculator (Northwest Ohio)",
+  url: `${siteUrl}/cleaning-cost-calculator`,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  provider: { "@id": `${siteUrl}/#business`, name: business.name },
+};
+
+const faqs = [
+  {
+    question: "How accurate is this house cleaning cost calculator?",
+    answer: "Our calculator uses O.C.D. Precision Cleaning's real Northwest Ohio pricing ranges ($80 to $345 depending on size and service type). Your final quote confirms exact condition, pets, and any special add-ons before we start.",
+  },
+  {
+    question: "How much can I save with recurring cleaning?",
+    answer: "Weekly, bi-weekly, and monthly clients pay less per visit than one-time bookings because dust and buildup never pile up. Bi-weekly is the most popular balance of savings and freshness.",
+  },
+  {
+    question: "What areas does this pricing cover?",
+    answer: "These ranges apply across Fostoria, Findlay, Tiffin, Bowling Green, Toledo, Perrysburg, Maumee, Sylvania, Fremont, and Port Clinton, Ohio.",
+  },
+  {
+    question: "Are cleaning supplies and equipment included?",
+    answer: "Yes. Our insured team brings professional supplies and equipment on every visit, backed by our 24-hour reclean promise.",
+  },
+];
+---
+
+<Layout
+  title="House Cleaning Cost Calculator | Fostoria & Findlay, OH"
+  description="Estimate your house cleaning, deep cleaning, apartment, or move-out cleaning cost in Fostoria, Findlay, and Northwest Ohio in 30 seconds. Free, instant range."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(toolSchema)} />
+  </Fragment>
+
+  <PageHeader
+    eyebrow="Free Instant Estimator"
+    title="House Cleaning Cost Calculator"
+    subtitle="Select your home size, cleaning type, and add-ons to see a realistic Northwest Ohio price range in seconds."
+    crumbs={[{ label: "Resources", href: "/resources" }, { label: "Cleaning Cost Calculator" }]}
+  />
+
+  <section class="py-14 lg:py-20 bg-neutral-50">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+      <div class="grid lg:grid-cols-12 gap-8 items-start" id="ocd-cost-calculator">
+
+        <!-- Left: Controls -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl ring-1 ring-neutral-200 p-6 sm:p-8 shadow-sm">
+            <h2 class="font-heading text-2xl font-bold text-primary-900">1. Choose your cleaning type</h2>
+            <p class="text-sm text-neutral-600 mt-1 mb-5">Pick the service that matches what your space needs right now.</p>
+            <div class="grid sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Cleaning type">
+              {[
+                { val: "residential", label: "Residential Cleaning", sub: "Standard whole-home clean ($90 to $205)", service: "Residential Cleaning" },
+                { val: "deep", label: "Deep Cleaning", sub: "Baseboards, grout & buildup ($150 to $345)", service: "Deep Cleaning" },
+                { val: "move", label: "Move-In / Move-Out", sub: "Empty unit & appliances ($120 to $275)", service: "Move-In / Move-Out Cleaning" },
+                { val: "recurring", label: "Recurring Cleaning", sub: "Weekly, bi-weekly or monthly ($85 to $195)", service: "Recurring Cleaning" },
+                { val: "apartment", label: "Apartment Cleaning", sub: "Studios & apartments ($80 to $145)", service: "Apartment Cleaning" },
+              ].map((item, idx) => (
+                <button
+                  type="button"
+                  data-calc-type={item.val}
+                  data-calc-service={item.service}
+                  aria-pressed={idx === 0 ? "true" : "false"}
+                  class:list={[
+                    "text-left p-4 rounded-xl border-2 transition-all cursor-pointer",
+                    idx === 0
+                      ? "border-accent-500 bg-accent-50/70 ring-1 ring-accent-300"
+                      : "border-neutral-200 bg-white hover:border-accent-400",
+                  ]}
+                >
+                  <span class="block font-heading font-bold text-primary-900">{item.label}</span>
+                  <span class="block text-xs text-neutral-600 mt-1">{item.sub}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl ring-1 ring-neutral-200 p-6 sm:p-8 shadow-sm">
+            <h2 class="font-heading text-2xl font-bold text-primary-900">2. Size and condition</h2>
+            <div class="grid sm:grid-cols-2 gap-6 mt-5">
+              <div>
+                <label for="calc-beds" class="block text-xs font-semibold uppercase tracking-wide text-neutral-700 mb-2">
+                  Bedrooms: <span id="calc-beds-label" class="text-primary-900 font-bold">3 Bedrooms</span>
+                </label>
+                <input id="calc-beds" type="range" min="1" max="5" value="3" class="w-full accent-accent-500 cursor-pointer" />
+                <div class="flex justify-between text-[11px] text-neutral-500 mt-1">
+                  <span>1 / Studio</span><span>2</span><span>3</span><span>4</span><span>5+</span>
+                </div>
+              </div>
+              <div>
+                <label for="calc-baths" class="block text-xs font-semibold uppercase tracking-wide text-neutral-700 mb-2">
+                  Bathrooms: <span id="calc-baths-label" class="text-primary-900 font-bold">2 Bathrooms</span>
+                </label>
+                <input id="calc-baths" type="range" min="1" max="4" value="2" class="w-full accent-accent-500 cursor-pointer" />
+                <div class="flex justify-between text-[11px] text-neutral-500 mt-1">
+                  <span>1</span><span>2</span><span>3</span><span>4+</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <p class="block text-xs font-semibold uppercase tracking-wide text-neutral-700 mb-2">Current condition</p>
+              <div class="grid grid-cols-3 gap-2.5">
+                {[
+                  { val: "light", label: "Maintained", sub: "Cleaned recently" },
+                  { val: "average", label: "Average", sub: "Normal buildup" },
+                  { val: "heavy", label: "Heavy Reset", sub: "Needs extra elbow grease" },
+                ].map((c, idx) => (
+                  <button
+                    type="button"
+                    data-calc-cond={c.val}
+                    aria-pressed={idx === 1 ? "true" : "false"}
+                    class:list={[
+                      "p-3 rounded-xl border-2 text-left transition-all cursor-pointer",
+                      idx === 1
+                        ? "border-accent-500 bg-accent-50/70"
+                        : "border-neutral-200 bg-white hover:border-accent-400",
+                    ]}
+                  >
+                    <span class="block text-sm font-bold text-primary-900">{c.label}</span>
+                    <span class="block text-[11px] text-neutral-600 mt-0.5">{c.sub}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl ring-1 ring-neutral-200 p-6 sm:p-8 shadow-sm">
+            <h2 class="font-heading text-2xl font-bold text-primary-900">3. Optional add-ons</h2>
+            <p class="text-sm text-neutral-600 mt-1 mb-4">Check any detail tasks you would like included.</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              {[
+                { id: "fridge", label: "Inside Refrigerator", add: 25 },
+                { id: "oven", label: "Inside Oven", add: 25 },
+                { id: "windows", label: "Interior Windows & Blinds", add: 30 },
+                { id: "pets", label: "Heavy Pet Hair Removal", add: 20 },
+              ].map((addon) => (
+                <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-neutral-200 hover:border-accent-400 cursor-pointer bg-neutral-50/60">
+                  <span class="flex items-center gap-2.5 text-sm font-medium text-primary-900">
+                    <input type="checkbox" data-calc-addon={addon.label} data-calc-price={addon.add} class="h-4 w-4 rounded border-neutral-300 text-primary-900 focus:ring-accent-500" />
+                    {addon.label}
+                  </span>
+                  <span class="text-xs font-semibold text-neutral-600">+${addon.add}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Result + Pre-filled Lead Form -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+          <div class="bg-primary-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl border-t-4 border-accent-500">
+            <p class="text-xs font-bold uppercase tracking-widest text-accent-400">Your Estimated Range</p>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="calc-price-range" class="font-heading text-4xl sm:text-5xl font-extrabold text-white">$130 to $165</span>
+            </div>
+            <p id="calc-summary-line" class="text-sm text-white/75 mt-2">
+              Residential Cleaning · 3 Bedrooms, 2 Bathrooms · Average condition
+            </p>
+            <div class="grid grid-cols-2 gap-3 mt-5 pt-5 border-t border-white/15 text-xs">
+              <div class="rounded-xl bg-white/10 p-3">
+                <span class="block text-white/65">Estimated crew time</span>
+                <span id="calc-hours" class="block font-heading font-bold text-base text-accent-300 mt-0.5">2.5 to 3.5 hrs</span>
+              </div>
+              <div class="rounded-xl bg-white/10 p-3">
+                <span class="block text-white/65">Quality promise</span>
+                <span class="block font-heading font-bold text-base text-white mt-0.5">24-Hr Reclean</span>
+              </div>
+            </div>
+            <p id="calc-recurring-tip" class="text-xs text-accent-300 mt-4">
+              Tip: Switching to bi-weekly recurring cleaning can save you 10% to 15% per visit.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl ring-1 ring-neutral-200 p-6 sm:p-7 shadow-sm">
+            <h2 class="font-heading text-xl font-bold text-primary-900">Lock in your exact free quote</h2>
+            <p class="text-xs text-neutral-600 mt-1 mb-5">Your calculator details are automatically filled in below.</p>
+            <NativeForm variant="contact" formId="ocd-calculator-form" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Supporting SEO content & FAQs -->
+      <div class="max-w-3xl mt-16 space-y-10">
+        <div>
+          <h2 class="font-heading text-3xl font-bold text-primary-900">How house cleaning prices work in Northwest Ohio</h2>
+          <p class="text-neutral-600 mt-3 leading-relaxed">
+            Most national cleaning franchises hide their prices until a salesperson visits. At O.C.D. Precision Cleaning, we publish real local ranges across <a href="/locations/fostoria-oh" class="text-accent-700 font-semibold underline">Fostoria</a>, <a href="/locations/findlay-oh" class="text-accent-700 font-semibold underline">Findlay</a>, <a href="/locations/tiffin-oh" class="text-accent-700 font-semibold underline">Tiffin</a>, <a href="/locations/bowling-green-oh" class="text-accent-700 font-semibold underline">Bowling Green</a>, and <a href="/locations/toledo-oh" class="text-accent-700 font-semibold underline">Toledo</a> so you can budget clearly. See our full table on <a href="/cleaning-prices" class="text-accent-700 font-semibold underline">cleaning prices</a> or compare rooms on <a href="/standard-vs-deep-cleaning" class="text-accent-700 font-semibold underline">standard vs. deep cleaning</a>.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-heading text-2xl font-bold text-primary-900 mb-6">Calculator questions</h2>
+          <FaqAccordion items={faqs} />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  function initCostCalculator() {
+    const root = document.getElementById("ocd-cost-calculator");
+    if (!root || root.dataset.bound === "1") return;
+    root.dataset.bound = "1";
+
+    const state = {
+      type: "residential",
+      serviceName: "Residential Cleaning",
+      beds: 3,
+      baths: 2,
+      cond: "average",
+      addons: [] as { label: string; price: number }[],
+    };
+
+    const baseRanges: Record<string, [number, number]> = {
+      apartment: [80, 145],
+      recurring: [85, 195],
+      residential: [90, 205],
+      move: [120, 275],
+      deep: [150, 345],
+    };
+
+    const bedsInput = document.getElementById("calc-beds") as HTMLInputElement | null;
+    const bathsInput = document.getElementById("calc-baths") as HTMLInputElement | null;
+    const bedsLabel = document.getElementById("calc-beds-label");
+    const bathsLabel = document.getElementById("calc-baths-label");
+    const priceEl = document.getElementById("calc-price-range");
+    const summaryEl = document.getElementById("calc-summary-line");
+    const hoursEl = document.getElementById("calc-hours");
+    const tipEl = document.getElementById("calc-recurring-tip");
+
+    function update() {
+      const [minBase, maxBase] = baseRanges[state.type] ?? [90, 205];
+      // Size factor 0..1 across 1..5 beds and 1..4 baths
+      const sizeRatio = Math.min(1, Math.max(0, ((state.beds - 1) / 4) * 0.65 + ((state.baths - 1) / 3) * 0.35));
+      const condMult = state.cond === "light" ? 0.92 : state.cond === "heavy" ? 1.15 : 1.0;
+      const addonTotal = state.addons.reduce((sum, a) => sum + a.price, 0);
+
+      const mid = (minBase + (maxBase - minBase) * sizeRatio) * condMult + addonTotal;
+      const low = Math.max(minBase, Math.round((mid * 0.9) / 5) * 5);
+      const high = Math.max(low + 25, Math.round((mid * 1.1) / 5) * 5);
+
+      const estHrsLow = Math.max(1.5, Math.round((low / 55) * 2) / 2);
+      const estHrsHigh = Math.max(estHrsLow + 1, Math.round((high / 48) * 2) / 2);
+
+      if (bedsLabel) bedsLabel.textContent = state.beds === 1 ? "1 Bed / Studio" : state.beds === 5 ? "5+ Bedrooms" : `${state.beds} Bedrooms`;
+      if (bathsLabel) bathsLabel.textContent = state.baths === 1 ? "1 Bathroom" : state.baths === 4 ? "4+ Bathrooms" : `${state.baths} Bathrooms`;
+      if (priceEl) priceEl.textContent = `$${low} to $${high}`;
+      if (hoursEl) hoursEl.textContent = `${estHrsLow} to ${estHrsHigh} hrs`;
+
+      const addonText = state.addons.length ? ` · Add-ons: ${state.addons.map((a) => a.label).join(", ")}` : "";
+      const summary = `${state.serviceName} · ${state.beds} bed / ${state.baths} bath · ${state.cond} condition${addonText}`;
+      if (summaryEl) summaryEl.textContent = summary;
+      if (tipEl) {
+        tipEl.textContent =
+          state.type === "recurring"
+            ? "Includes recurring client savings with the same trusted local team."
+            : "Tip: Switching to weekly or bi-weekly recurring cleaning lowers your per-visit cost.";
+      }
+
+      // Auto-populate the embedded NativeForm
+      const form = document.getElementById("ocd-calculator-form") as HTMLFormElement | null;
+      if (form) {
+        const svcSelect = form.elements.namedItem("service") as HTMLSelectElement | null;
+        const msgField = form.elements.namedItem("message") as HTMLTextAreaElement | null;
+        if (svcSelect) {
+          for (const opt of Array.from(svcSelect.options)) {
+            if (opt.value === state.serviceName) { svcSelect.value = opt.value; break; }
+          }
+        }
+        if (msgField && (!msgField.value || msgField.value.startsWith("Calculator estimate:"))) {
+          msgField.value = `Calculator estimate: $${low} to $${high} | ${summary}`;
+        }
+      }
+    }
+
+    root.querySelectorAll<HTMLButtonElement>("[data-calc-type]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.type = btn.dataset.calcType || "residential";
+        state.serviceName = btn.dataset.calcService || "Residential Cleaning";
+        root.querySelectorAll<HTMLButtonElement>("[data-calc-type]").forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", String(active));
+          b.className = active
+            ? "text-left p-4 rounded-xl border-2 transition-all cursor-pointer border-accent-500 bg-accent-50/70 ring-1 ring-accent-300"
+            : "text-left p-4 rounded-xl border-2 transition-all cursor-pointer border-neutral-200 bg-white hover:border-accent-400";
+        });
+        update();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>("[data-calc-cond]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cond = btn.dataset.calcCond || "average";
+        root.querySelectorAll<HTMLButtonElement>("[data-calc-cond]").forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", String(active));
+          b.className = active
+            ? "p-3 rounded-xl border-2 text-left transition-all cursor-pointer border-accent-500 bg-accent-50/70"
+            : "p-3 rounded-xl border-2 text-left transition-all cursor-pointer border-neutral-200 bg-white hover:border-accent-400";
+        });
+        update();
+      });
+    });
+
+    bedsInput?.addEventListener("input", () => { state.beds = Number(bedsInput.value); update(); });
+    bathsInput?.addEventListener("input", () => { state.baths = Number(bathsInput.value); update(); });
+
+    root.querySelectorAll<HTMLInputElement>("[data-calc-addon]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        state.addons = Array.from(root.querySelectorAll<HTMLInputElement>("[data-calc-addon]:checked")).map((el) => ({
+          label: el.dataset.calcAddon || "",
+          price: Number(el.dataset.calcPrice || 0),
+        }));
+        update();
+      });
+    });
+
+    update();
+  }
+
+  document.addEventListener("astro:page-load", initCostCalculator);
+  initCostCalculator();
+</script>

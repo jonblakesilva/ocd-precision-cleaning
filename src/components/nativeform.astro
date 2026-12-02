@@ -1,0 +1,238 @@
+---
+import { getCollection } from "astro:content";
+import { business } from "@/config/business";
+
+interface Props {
+  variant?: "hero" | "contact" | "careers" | "links";
+  formId?: string;
+}
+
+const { variant = "contact", formId } = Astro.props;
+const services = (await getCollection("services", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const webhookUrl = import.meta.env.PUBLIC_GHL_WEBHOOK_URL ?? "";
+
+const id = formId ?? `ocd-${variant}-form`;
+const isCompact = variant === "hero" || variant === "links";
+const isCareers = variant === "careers";
+const submitLabel = isCareers ? "Submit Application →" : isCompact ? "Get My Free Quote →" : "Request My Free Quote →";
+const sourceLabel =
+  variant === "hero"
+    ? "Website - Hero Quote Form"
+    : variant === "careers"
+      ? "Website - Careers Application"
+      : variant === "links"
+        ? "Website - Links Quote Form"
+        : "Website - Contact Quote Form";
+
+const inputClass =
+  "w-full px-3.5 py-2.5 bg-white border border-neutral-300 rounded-xl text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-accent-500 transition";
+const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neutral-700 mb-1.5";
+---
+
+<form
+  id={id}
+  name={id}
+  method="POST"
+  action="/thank-you"
+  data-ocd-native-form
+  data-webhook-url={webhookUrl}
+  data-form-source={sourceLabel}
+  class="space-y-4"
+>
+  <input type="hidden" name="source" value={sourceLabel} />
+  <input type="hidden" name="page_url" value="" data-page-url />
+  <!-- Honeypot spam field -->
+  <div class="hidden" aria-hidden="true">
+    <label for={`${id}-bot`}>Leave this blank</label>
+    <input id={`${id}-bot`} type="text" name="botcheck" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-3.5">
+    <div>
+      <label for={`${id}-first`} class={labelClass}>First Name *</label>
+      <input id={`${id}-first`} type="text" name="first_name" autocomplete="given-name" placeholder="Jane" required class={inputClass} />
+    </div>
+    <div>
+      <label for={`${id}-last`} class={labelClass}>Last Name *</label>
+      <input id={`${id}-last`} type="text" name="last_name" autocomplete="family-name" placeholder="Smith" required class={inputClass} />
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-3.5">
+    <div>
+      <label for={`${id}-phone`} class={labelClass}>Phone Number *</label>
+      <input id={`${id}-phone`} type="tel" name="phone" autocomplete="tel" placeholder="(567) 555-1234" required class={inputClass} />
+    </div>
+    <div>
+      <label for={`${id}-email`} class={labelClass}>Email Address *</label>
+      <input id={`${id}-email`} type="email" name="email" autocomplete="email" placeholder="jane@example.com" required class={inputClass} />
+    </div>
+  </div>
+
+  {isCareers ? (
+    <div class="grid sm:grid-cols-2 gap-3.5">
+      <div>
+        <label for={`${id}-role`} class={labelClass}>Role Applying For *</label>
+        <select id={`${id}-role`} name="service" required class={inputClass}>
+          <option value="" disabled selected>Select a role</option>
+          <option value="Cleaning Specialist">Cleaning Specialist</option>
+          <option value="Move-Out Specialist">Move-Out Specialist</option>
+          <option value="Either Open Role">Either Open Role</option>
+        </select>
+      </div>
+      <div>
+        <label for={`${id}-city`} class={labelClass}>Your Town *</label>
+        <input id={`${id}-city`} type="text" name="city" placeholder="Fostoria, Findlay, Tiffin..." required class={inputClass} />
+      </div>
+    </div>
+  ) : (
+    <div class="grid sm:grid-cols-2 gap-3.5">
+      <div>
+        <label for={`${id}-service`} class={labelClass}>Service Needed *</label>
+        <select id={`${id}-service`} name="service" required class={inputClass}>
+          <option value="" disabled selected>Select a service</option>
+          {services.map((s) => (
+            <option value={s.data.title}>{s.data.title}</option>
+          ))}
+          <option value="Not sure yet">Not sure, help me choose</option>
+        </select>
+      </div>
+      <div>
+        <label for={`${id}-city`} class={labelClass}>City / Town *</label>
+        <select id={`${id}-city`} name="city" required class={inputClass}>
+          <option value="" disabled selected>Select your town</option>
+          {business.areaTowns.map((town) => (
+            <option value={`${town}, ${business.state}`}>{town}, {business.state}</option>
+          ))}
+          <option value="Other Northwest Ohio town">Other Northwest Ohio town</option>
+        </select>
+      </div>
+    </div>
+  )}
+
+  {!isCompact && (
+    <div>
+      <label for={`${id}-message`} class={labelClass}>
+        {isCareers ? "Experience & Availability *" : "Tell Us About Your Space (Optional)"}
+      </label>
+      <textarea
+        id={`${id}-message`}
+        name="message"
+        rows={isCareers ? 4 : 3}
+        required={isCareers}
+        placeholder={
+          isCareers
+            ? "Share your past cleaning or work experience, reliable transportation, and preferred hours..."
+            : "Approx. bedrooms/bathrooms, preferred day, or any special focus areas..."
+        }
+        class={`${inputClass} resize-none`}
+      ></textarea>
+    </div>
+  )}
+
+  <!-- Unticked A2P-compliant SMS consent checkbox -->
+  <label for={`${id}-sms`} class="flex items-start gap-2.5 text-xs text-neutral-600 leading-relaxed cursor-pointer">
+    <input
+      id={`${id}-sms`}
+      type="checkbox"
+      name="sms_consent"
+      value="yes"
+      class="mt-0.5 h-4 w-4 rounded border-neutral-300 text-primary-900 focus:ring-accent-500 shrink-0"
+    />
+    <span>
+      I agree to receive text messages from {business.name} about my quote, scheduling, and appointment reminders. Message and data rates may apply. See our <a href="/privacy" class="underline text-primary-900">Privacy Policy</a> and <a href="/terms" class="underline text-primary-900">Terms</a>.
+    </span>
+  </label>
+
+  <button
+    type="submit"
+    class="w-full bg-accent-500 hover:bg-accent-600 text-neutral-900 font-bold py-3.5 px-6 rounded-xl transition-all duration-200 shadow-sm hover:-translate-y-0.5 active:translate-y-0 text-base cursor-pointer"
+  >
+    {submitLabel}
+  </button>
+
+  <p class="text-xs text-neutral-500 text-center">
+    Free quote, no obligation. Or call/text <a href={`tel:${business.phoneRaw}`} class="font-semibold text-primary-900 hover:text-accent-700">{business.phone}</a>.
+  </p>
+
+  <div data-form-status class="hidden rounded-xl p-4 text-sm font-medium text-center" role="status" aria-live="polite"></div>
+</form>
+
+<script>
+  function initNativeForms() {
+    document.querySelectorAll<HTMLFormElement>("form[data-ocd-native-form]").forEach((form) => {
+      if (form.dataset.bound === "1") return;
+      form.dataset.bound = "1";
+
+      const urlField = form.querySelector<HTMLInputElement>("[data-page-url]");
+      if (urlField) urlField.value = window.location.href;
+
+      form.addEventListener("submit", async (e) => {
+        // Let HTML5 validation run cleanly first
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          form.reportValidity();
+          return;
+        }
+
+        // Prevent full page reload to /thank-you so we can finish async webhook/tracking cleanly
+        e.preventDefault();
+
+        const honeypot = form.querySelector<HTMLInputElement>('input[name="botcheck"]');
+        if (honeypot && honeypot.value.trim() !== "") return;
+
+        const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        const status = form.querySelector<HTMLElement>("[data-form-status]");
+        const origText = btn?.textContent ?? "Submit";
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Sending...";
+        }
+
+        const data = Object.fromEntries(new FormData(form).entries());
+        const webhookUrl = form.dataset.webhookUrl?.trim() || "";
+
+        try {
+          if (webhookUrl) {
+            await fetch(webhookUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+          } else {
+            // Brief pause so GoHighLevel external-tracking.js finishes sending its capture request
+            await new Promise((r) => setTimeout(r, 450));
+          }
+
+          (window as any).posthog?.capture("quote_submitted", {
+            form: form.id,
+            source: form.dataset.formSource,
+            page: window.location.pathname,
+          });
+
+          if (status) {
+            status.className = "rounded-xl p-4 text-sm font-semibold text-center bg-green-50 text-green-800 border border-green-200";
+            status.textContent = "Thanks! We received your request and will reach out shortly.";
+            status.classList.remove("hidden");
+          }
+          form.reset();
+        } catch {
+          if (status) {
+            status.className = "rounded-xl p-4 text-sm font-semibold text-center bg-red-50 text-red-800 border border-red-200";
+            status.textContent = "Something went wrong sending the form. Please call or text (567) 806-1698 directly.";
+            status.classList.remove("hidden");
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        }
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initNativeForms);
+  initNativeForms();
+</script>

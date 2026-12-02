@@ -4,10 +4,12 @@ import { web3formsReady, formProvider } from "@/config/forms";
 import { Icon } from "astro-icon/components";
 import Web3Form from "@/components/web3form.astro";
 import FormEmbed from "@/components/formembed.astro";
+import NativeForm from "@/components/nativeform.astro";
 
 // GHL webhook URL, set PUBLIC_GHL_WEBHOOK_URL in your .env or Cloudflare env vars.
-// If not set, the form renders a "call us" fallback instead of submitting.
-// With formProvider "web3forms" (src/config/forms.ts) this form emails you instead.
+// With formProvider "native", NativeForm renders directly and is captured by GoHighLevel external-tracking.js
+// (and also forwards to PUBLIC_GHL_WEBHOOK_URL if set).
+const useNative = formProvider === "native";
 const useWeb3 = formProvider === "web3forms" && web3formsReady;
 const webhookUrl = formProvider === "embed" ? (import.meta.env.PUBLIC_GHL_WEBHOOK_URL ?? "") : "";
 ---
@@ -74,7 +76,9 @@ const webhookUrl = formProvider === "embed" ? (import.meta.env.PUBLIC_GHL_WEBHOO
           <h2 class="font-heading text-2xl font-bold text-primary-900">Get your free quote</h2>
           <p class="text-sm text-neutral-600 mt-1 mb-6">Fast and easy. No obligation.</p>
 
-          {useWeb3 ? (
+          {useNative ? (
+            <NativeForm variant="hero" />
+          ) : useWeb3 ? (
             <Web3Form variant="quote" />
           ) : webhookUrl ? (
             <form id="hero-form" class="space-y-4" novalidate>

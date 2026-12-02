@@ -9,7 +9,7 @@
 //
 // Until the chosen option is set up, visitors see a friendly "Call us" box instead of a broken form.
 
-export const formProvider = "embed" as "web3forms" | "embed";
+export const formProvider = "native" as "web3forms" | "embed" | "native";
 
 // Option A: your Web3Forms access key. It is safe to leave in the site code. Web3Forms designed
 // access keys to be public, and they only let people send email to YOU. Leave "" until you have it.

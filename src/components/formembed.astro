@@ -8,21 +8,28 @@
 import { business } from "@/config/business";
 import { forms, formProvider, web3formsReady } from "@/config/forms";
 import Web3Form from "@/components/web3form.astro";
+import NativeForm from "@/components/nativeform.astro";
 
 interface Props {
   slot: keyof typeof forms;
   /** Shown above the call fallback on the live site. */
   fallbackText?: string;
+  /** Optional override when formProvider is "native" (e.g. "careers"). */
+  nativeVariant?: "hero" | "contact" | "careers" | "links";
 }
 
-const { slot, fallbackText = "The best way to reach us is by phone." } = Astro.props;
+const { slot, fallbackText = "The best way to reach us is by phone.", nativeVariant } = Astro.props;
 const variants = { contactEmbed: "contact", surveyEmbed: "survey", quizEmbed: "quiz", linksContactEmbed: "links" } as const;
+const useNative = formProvider === "native" && (slot === "contactEmbed" || slot === "linksContactEmbed");
+const resolvedNativeVariant = nativeVariant ?? (slot === "linksContactEmbed" ? "links" : "contact");
 const useWeb3 = formProvider === "web3forms" && web3formsReady;
 const code = formProvider === "embed" ? (forms[slot] ?? "").trim() : "";
 const isDev = import.meta.env.DEV;
 ---
 
-{useWeb3 ? (
+{useNative ? (
+  <NativeForm variant={resolvedNativeVariant} />
+) : useWeb3 ? (
   <Web3Form variant={variants[slot]} />
 ) : code ? (
   <div data-form-embed class="w-full" set:html={code} />

@@ -75,6 +75,22 @@ import { business } from "@/config/business";
                 <p class="text-neutral-500 text-xs mt-1">Northwest Ohio · <a href="/locations" class="text-accent-700 underline underline-offset-2 hover:no-underline">View all areas</a></p>
               </div>
             </div>
+
+            {business.hours.length > 0 && (
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 bg-accent-100 text-accent-700 rounded-xl flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-primary-900 text-sm">Hours</div>
+                  <p class="text-neutral-700 font-medium text-sm">Mon-Fri: 8:00 AM to 6:00 PM</p>
+                  <p class="text-neutral-700 font-medium text-sm">Sat: 9:00 AM to 3:00 PM</p>
+                  <p class="text-neutral-500 text-xs mt-1">Sunday: Closed</p>
+                </div>
+              </div>
+            )}
           </div>
 
           <a href={business.bookingUrl} target="_blank" rel="noopener" class="mt-8 flex items-center justify-center gap-2 w-full bg-primary-900 hover:bg-primary-800 text-white font-semibold py-3.5 rounded-xl transition-colors">Book a time online →</a>

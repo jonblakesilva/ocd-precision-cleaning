@@ -14,15 +14,18 @@ Wipe down your shower glass... only for that cloudy white film to come right bac
 
 That is classic Northwest Ohio hard water.
 
-Across Fostoria, Findlay, Perrysburg, Maumee, and Tiffin, high calcium and iron in local water bond with soap residue. Over time, that leaves chalky crust on faucets, foggy glass doors, and stubborn tub rings that ordinary sprays barely touch.
+Across Fostoria, Findlay, Perrysburg, Maumee, and Tiffin, high calcium and iron in local water bond with soap residue.
 
-In our newest guide, we share how our pros safely remove hard water buildup without scratching acrylic tubs, dulling brushed nickel fixtures, or etching natural stone.
+Over time, that leaves chalky crust on faucets, foggy glass doors, and stubborn tub rings that ordinary sprays barely touch.
+
+In our newest guide, we share how our pros safely remove hard water buildup without scratching acrylic tubs, dulling fixtures, or etching stone.
 
 Inside the guide:
-- Why dwell time beats heavy scrubbing every time
-- Which cleaners are safe for glass, chrome, acrylic, and stone
+
+- Why dwell time beats heavy scrubbing
+- Safe cleaners for glass, chrome, acrylic, and stone
 - How to unclog a crusty showerhead in 30 minutes
-- Simple 15-second habits that stop mineral buildup from coming back
+- Simple 15-second habits to stop buildup from returning
 
 Want your bathrooms reset without giving up your weekend?
 

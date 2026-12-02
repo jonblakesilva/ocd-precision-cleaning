@@ -67,8 +67,9 @@ const faqs = [
                 { val: "residential", label: "Residential Cleaning", sub: "Standard whole-home clean ($90 to $205)", service: "Residential Cleaning" },
                 { val: "deep", label: "Deep Cleaning", sub: "Baseboards, grout & buildup ($150 to $345)", service: "Deep Cleaning" },
                 { val: "move", label: "Move-In / Move-Out", sub: "Empty unit & appliances ($120 to $275)", service: "Move-In / Move-Out Cleaning" },
-                { val: "recurring", label: "Recurring Cleaning", sub: "Weekly, bi-weekly or monthly ($85 to $195)", service: "Recurring Cleaning" },
-                { val: "apartment", label: "Apartment Cleaning", sub: "Studios & apartments ($80 to $145)", service: "Apartment Cleaning" },
+                { val: "recurring", label: "Recurring Cleaning", sub: "Weekly, bi-weekly or monthly ($85 to $240+)", service: "Recurring Cleaning" },
+                { val: "apartment", label: "Apartment Cleaning", sub: "Studios & apartments ($80 to $175+)", service: "Apartment Cleaning" },
+                { val: "commercial", label: "Commercial & Office", sub: "Offices, shops & clinics (Custom Quote)", service: "Commercial Cleaning" },
               ].map((item, idx) => (
                 <button
                   type="button"
@@ -90,26 +91,39 @@ const faqs = [
           </div>
 
           <div class="bg-white rounded-2xl ring-1 ring-neutral-200 p-6 sm:p-8 shadow-sm">
-            <h2 class="font-heading text-2xl font-bold text-primary-900">2. Size and condition</h2>
+            <h2 class="font-heading text-2xl font-bold text-primary-900">2. Home size and condition</h2>
             <div class="grid sm:grid-cols-2 gap-6 mt-5">
               <div>
                 <label for="calc-beds" class="block text-xs font-semibold uppercase tracking-wide text-neutral-700 mb-2">
                   Bedrooms: <span id="calc-beds-label" class="text-primary-900 font-bold">3 Bedrooms</span>
                 </label>
-                <input id="calc-beds" type="range" min="1" max="5" value="3" class="w-full accent-accent-500 cursor-pointer" />
+                <input id="calc-beds" type="range" min="1" max="7" value="3" class="w-full accent-accent-500 cursor-pointer" />
                 <div class="flex justify-between text-[11px] text-neutral-500 mt-1">
-                  <span>1 / Studio</span><span>2</span><span>3</span><span>4</span><span>5+</span>
+                  <span>1 / Studio</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7+</span>
                 </div>
               </div>
               <div>
                 <label for="calc-baths" class="block text-xs font-semibold uppercase tracking-wide text-neutral-700 mb-2">
                   Bathrooms: <span id="calc-baths-label" class="text-primary-900 font-bold">2 Bathrooms</span>
                 </label>
-                <input id="calc-baths" type="range" min="1" max="4" value="2" class="w-full accent-accent-500 cursor-pointer" />
+                <input id="calc-baths" type="range" min="1" max="6" value="2" class="w-full accent-accent-500 cursor-pointer" />
                 <div class="flex justify-between text-[11px] text-neutral-500 mt-1">
-                  <span>1</span><span>2</span><span>3</span><span>4+</span>
+                  <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6+</span>
                 </div>
               </div>
+            </div>
+
+            <div class="mt-6">
+              <label for="calc-sqft" class="block text-xs font-semibold uppercase tracking-wide text-neutral-700 mb-2">
+                Approximate square footage
+              </label>
+              <select id="calc-sqft" class="w-full px-3.5 py-2.5 bg-white border border-neutral-300 rounded-xl text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-accent-500">
+                <option value="0.9">Under 1,200 sq ft (Apartment / Small Home)</option>
+                <option value="1.0" selected>1,200 to 2,200 sq ft (Average Home)</option>
+                <option value="1.25">2,200 to 3,200 sq ft (Large Family Home)</option>
+                <option value="1.55">3,200 to 4,500 sq ft (Executive Home)</option>
+                <option value="1.9">4,500+ sq ft (Estate / Commercial-Size Home)</option>
+              </select>
             </div>
 
             <div class="mt-6">
@@ -184,6 +198,9 @@ const faqs = [
             <p id="calc-recurring-tip" class="text-xs text-accent-300 mt-4">
               Tip: Switching to bi-weekly recurring cleaning can save you 10% to 15% per visit.
             </p>
+            <p class="text-[11px] text-white/60 mt-4 pt-4 border-t border-white/10 leading-relaxed">
+              <strong>Estimate Disclaimer:</strong> Prices shown are general ballpark ranges for planning purposes only and are not a binding quote. Final pricing is confirmed after reviewing your property's exact square footage, layout, buildup level, pets, clutter, and requested add-ons.
+            </p>
           </div>
 
           <div class="bg-white rounded-2xl ring-1 ring-neutral-200 p-6 sm:p-7 shadow-sm">
@@ -223,20 +240,23 @@ const faqs = [
       serviceName: "Residential Cleaning",
       beds: 3,
       baths: 2,
+      sqftMult: 1.0,
+      sqftLabel: "1,200 to 2,200 sq ft",
       cond: "average",
       addons: [] as { label: string; price: number }[],
     };
 
     const baseRanges: Record<string, [number, number]> = {
-      apartment: [80, 145],
-      recurring: [85, 195],
-      residential: [90, 205],
-      move: [120, 275],
-      deep: [150, 345],
+      apartment: [80, 175],
+      recurring: [85, 240],
+      residential: [90, 260],
+      move: [120, 360],
+      deep: [150, 440],
     };
 
     const bedsInput = document.getElementById("calc-beds") as HTMLInputElement | null;
     const bathsInput = document.getElementById("calc-baths") as HTMLInputElement | null;
+    const sqftSelect = document.getElementById("calc-sqft") as HTMLSelectElement | null;
     const bedsLabel = document.getElementById("calc-beds-label");
     const bathsLabel = document.getElementById("calc-baths-label");
     const priceEl = document.getElementById("calc-price-range");
@@ -245,26 +265,47 @@ const faqs = [
     const tipEl = document.getElementById("calc-recurring-tip");
 
     function update() {
-      const [minBase, maxBase] = baseRanges[state.type] ?? [90, 205];
-      // Size factor 0..1 across 1..5 beds and 1..4 baths
-      const sizeRatio = Math.min(1, Math.max(0, ((state.beds - 1) / 4) * 0.65 + ((state.baths - 1) / 3) * 0.35));
-      const condMult = state.cond === "light" ? 0.92 : state.cond === "heavy" ? 1.15 : 1.0;
+      if (state.type === "commercial") {
+        if (bedsLabel) bedsLabel.textContent = state.beds === 1 ? "1 Bed / Studio" : state.beds === 7 ? "7+ Bedrooms" : `${state.beds} Bedrooms`;
+        if (bathsLabel) bathsLabel.textContent = state.baths === 1 ? "1 Bathroom" : state.baths === 6 ? "6+ Bathrooms" : `${state.baths} Bathrooms`;
+        if (priceEl) priceEl.textContent = "Custom Quote";
+        if (hoursEl) hoursEl.textContent = "Custom schedule";
+        const addonText = state.addons.length ? ` · Add-ons: ${state.addons.map((a) => a.label).join(", ")}` : "";
+        const summary = `Commercial & Office Cleaning · ${state.sqftLabel} · ${state.cond} condition${addonText}`;
+        if (summaryEl) summaryEl.textContent = summary;
+        if (tipEl) tipEl.textContent = "Commercial spaces are quoted by walkthrough or call, with evening and weekend scheduling available.";
+        const form = document.getElementById("ocd-calculator-form") as HTMLFormElement | null;
+        if (form) {
+          const svcSelect = form.elements.namedItem("service") as HTMLSelectElement | null;
+          const msgField = form.elements.namedItem("message") as HTMLTextAreaElement | null;
+          if (svcSelect) svcSelect.value = "Commercial Cleaning";
+          if (msgField && (!msgField.value || msgField.value.startsWith("Calculator estimate:") || msgField.value.startsWith("Commercial custom quote:"))) {
+            msgField.value = `Commercial custom quote: ${summary}`;
+          }
+        }
+        return;
+      }
+
+      const [minBase, maxBase] = baseRanges[state.type] ?? [90, 260];
+      // Size factor scales smoothly across 1..7+ beds and 1..6+ baths plus square footage
+      const sizeRatio = Math.max(0, ((state.beds - 1) / 4) * 0.65 + ((state.baths - 1) / 3) * 0.35);
+      const condMult = state.cond === "light" ? 0.92 : state.cond === "heavy" ? 1.25 : 1.0;
       const addonTotal = state.addons.reduce((sum, a) => sum + a.price, 0);
 
-      const mid = (minBase + (maxBase - minBase) * sizeRatio) * condMult + addonTotal;
-      const low = Math.max(minBase, Math.round((mid * 0.9) / 5) * 5);
-      const high = Math.max(low + 25, Math.round((mid * 1.1) / 5) * 5);
+      const mid = (minBase + (maxBase - minBase) * sizeRatio) * state.sqftMult * condMult + addonTotal;
+      const low = Math.max(minBase, Math.round((mid * 0.85) / 5) * 5);
+      const high = Math.max(low + 35, Math.round((mid * 1.18) / 5) * 5);
 
       const estHrsLow = Math.max(1.5, Math.round((low / 55) * 2) / 2);
-      const estHrsHigh = Math.max(estHrsLow + 1, Math.round((high / 48) * 2) / 2);
+      const estHrsHigh = Math.max(estHrsLow + 1, Math.round((high / 45) * 2) / 2);
 
-      if (bedsLabel) bedsLabel.textContent = state.beds === 1 ? "1 Bed / Studio" : state.beds === 5 ? "5+ Bedrooms" : `${state.beds} Bedrooms`;
-      if (bathsLabel) bathsLabel.textContent = state.baths === 1 ? "1 Bathroom" : state.baths === 4 ? "4+ Bathrooms" : `${state.baths} Bathrooms`;
+      if (bedsLabel) bedsLabel.textContent = state.beds === 1 ? "1 Bed / Studio" : state.beds === 7 ? "7+ Bedrooms" : `${state.beds} Bedrooms`;
+      if (bathsLabel) bathsLabel.textContent = state.baths === 1 ? "1 Bathroom" : state.baths === 6 ? "6+ Bathrooms" : `${state.baths} Bathrooms`;
       if (priceEl) priceEl.textContent = `$${low} to $${high}`;
       if (hoursEl) hoursEl.textContent = `${estHrsLow} to ${estHrsHigh} hrs`;
 
       const addonText = state.addons.length ? ` · Add-ons: ${state.addons.map((a) => a.label).join(", ")}` : "";
-      const summary = `${state.serviceName} · ${state.beds} bed / ${state.baths} bath · ${state.cond} condition${addonText}`;
+      const summary = `${state.serviceName} · ${state.beds === 7 ? "7+" : state.beds} bed / ${state.baths === 6 ? "6+" : state.baths} bath · ${state.sqftLabel} · ${state.cond} condition${addonText}`;
       if (summaryEl) summaryEl.textContent = summary;
       if (tipEl) {
         tipEl.textContent =
@@ -283,7 +324,7 @@ const faqs = [
             if (opt.value === state.serviceName) { svcSelect.value = opt.value; break; }
           }
         }
-        if (msgField && (!msgField.value || msgField.value.startsWith("Calculator estimate:"))) {
+        if (msgField && (!msgField.value || msgField.value.startsWith("Calculator estimate:") || msgField.value.startsWith("Commercial custom quote:"))) {
           msgField.value = `Calculator estimate: $${low} to $${high} | ${summary}`;
         }
       }
@@ -320,6 +361,11 @@ const faqs = [
 
     bedsInput?.addEventListener("input", () => { state.beds = Number(bedsInput.value); update(); });
     bathsInput?.addEventListener("input", () => { state.baths = Number(bathsInput.value); update(); });
+    sqftSelect?.addEventListener("change", () => {
+      state.sqftMult = Number(sqftSelect.value || "1");
+      state.sqftLabel = sqftSelect.options[sqftSelect.selectedIndex]?.text.split(" (")[0] || "Average Home";
+      update();
+    });
 
     root.querySelectorAll<HTMLInputElement>("[data-calc-addon]").forEach((cb) => {
       cb.addEventListener("change", () => {

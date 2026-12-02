@@ -1,0 +1,24 @@
+# Client Context: O.C.D. Precision Cleaning
+
+- **Business Name:** O.C.D. Precision Cleaning (O.C.D. Precision Cleaning LLC)
+- **Website:** https://ocdprecisioncleaning.com
+- **Primary Market / Home Base:** Fostoria, OH 44830 (service-area business, no public street address)
+- **Service Area (10 Cities):** Fostoria, Findlay, Tiffin, Bowling Green, Toledo, Perrysburg, Maumee, Sylvania, Fremont, Port Clinton (Northwest Ohio, ~50-mile radius)
+- **Phone:** (567) 806-1698 (call or text)
+- **Email:** ocdprecisioncleaning@gmail.com
+- **Hours:** Mon-Fri 8:00 AM to 6:00 PM; Sat 9:00 AM to 3:00 PM; Sun Closed
+- **Co-Owners:** Chelsey, Olivia, Donovan Crowe
+- **Google Place ID:** ChIJ9YmQTPfAZ2YRmp6o9a61uNM
+- **Reviews:** Rated 5.0 by 23+ local customers across Google and Facebook
+- **Core Services & Ranges:**
+  - Residential Cleaning ($90 to $260+)
+  - Deep Cleaning ($150 to $440+)
+  - Move-In / Move-Out Cleaning ($120 to $360+)
+  - Recurring Cleaning ($85 to $240+ per visit)
+  - Apartment Cleaning ($80 to $175+)
+  - Commercial Cleaning (custom quote)
+  - Airbnb & Vacation Rental Cleaning (Port Clinton / Lake Erie & NW Ohio, custom quote)
+  - Property Maintenance & Unit Turns (custom quote)
+  - Junk Removal & Trash-Outs ($100 to $230+)
+- **Key Differentiators:** Locally owned by three hands-on co-owners, fully insured, transparent published price ranges, 24-Hour Reclean Promise, free quotes, no franchise markups or rotating night crews.
+- **Tech Stack:** Astro static site + Cloudflare Workers (`src/worker.ts` with Turnstile bot verification, real US phone/email validation, and partial lead saving) + GoHighLevel CRM (`external-tracking.js`).

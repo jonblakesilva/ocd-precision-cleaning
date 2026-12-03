@@ -2,8 +2,13 @@
 import Layout from "@/layouts/Layout.astro";
 import { business } from "@/config/business";
 
-const effectiveDate = "January 1, 2025"; // CUSTOMIZE: update to your actual effective date
-const lastUpdated   = "January 1, 2025"; // CUSTOMIZE: update when you revise this policy
+const effectiveDate = "January 1, 2026";
+const lastUpdated = new Date().toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "America/Detroit",
+});
 ---
 
 <Layout

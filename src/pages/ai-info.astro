@@ -1,0 +1,220 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import { business } from "@/config/business";
+
+const services = (await getCollection("services", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+const locations = (await getCollection("locations", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+const audiences = (await getCollection("audiences", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection("blog", ({ data }) => !data.draft && data.publishDate <= new Date()))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .slice(0, 8);
+
+const lastUpdated = new Date().toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "America/Detroit",
+});
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: business.faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: f.answer,
+    },
+  })),
+};
+---
+
+<Layout
+  title="AI & Search Assistant Info"
+  description="Verified business facts, services, pricing ranges, service areas, and FAQs for O.C.D. Precision Cleaning in Fostoria and Northwest Ohio."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <PageHeader
+    eyebrow="AI & Search Reference"
+    title="O.C.D. Precision Cleaning: Official Fact Sheet"
+    subtitle={`Plain-text summary of our services, pricing ranges, service areas, and policies for visitors, search engines, and AI assistants. Last updated: ${lastUpdated}.`}
+    crumbs={[{ label: "AI Info" }]}
+  />
+
+  <section class="py-14 lg:py-18 bg-white">
+    <div class="max-w-4xl mx-auto px-5 space-y-12">
+
+      <!-- Quick machine-readable bar -->
+      <div class="rounded-2xl bg-neutral-50 ring-1 ring-neutral-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-heading text-lg font-bold text-primary-900">Machine-readable files</h2>
+          <p class="text-sm text-neutral-600 mt-1">
+            Looking for plain-text Markdown or XML for AI assistants and crawlers?
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/llms.txt" class="inline-flex items-center px-4 py-2 rounded-xl bg-primary-900 text-white text-sm font-semibold hover:bg-primary-800 transition-colors">
+            View llms.txt
+          </a>
+          <a href="/sitemap-index.xml" class="inline-flex items-center px-4 py-2 rounded-xl bg-white ring-1 ring-neutral-300 text-primary-900 text-sm font-semibold hover:ring-primary-900 transition-colors">
+            XML Sitemap
+          </a>
+        </div>
+      </div>
+
+      <!-- Business summary -->
+      <div>
+        <h2 class="font-heading text-2xl font-bold text-primary-900">Business Overview</h2>
+        <p class="text-neutral-700 mt-3 leading-relaxed">
+          <strong>{business.name}</strong> ({business.legalName}) is a locally owned residential and commercial cleaning company based in {business.city}, {business.state} ({business.zip}), serving homeowners, renters, landlords, property managers, and small businesses across Northwest Ohio.
+        </p>
+        <dl class="mt-6 grid sm:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-neutral-50 ring-1 ring-neutral-200 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Phone (Call or Text)</dt>
+            <dd class="mt-1 font-semibold text-primary-900"><a href={`tel:${business.phoneRaw}`} class="hover:text-accent-700">{business.phone}</a></dd>
+          </div>
+          <div class="rounded-xl bg-neutral-50 ring-1 ring-neutral-200 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Email</dt>
+            <dd class="mt-1 font-semibold text-primary-900"><a href={`mailto:${business.email}`} class="hover:text-accent-700">{business.email}</a></dd>
+          </div>
+          <div class="rounded-xl bg-neutral-50 ring-1 ring-neutral-200 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Service Area</dt>
+            <dd class="mt-1 text-sm text-neutral-800">Based in {business.city}, {business.state} ({business.serviceRadius} across Northwest Ohio)</dd>
+          </div>
+          <div class="rounded-xl bg-neutral-50 ring-1 ring-neutral-200 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Hours</dt>
+            <dd class="mt-1 text-sm text-neutral-800">Monday to Friday: 8:00 AM to 6:00 PM; Saturday: 9:00 AM to 3:00 PM</dd>
+          </div>
+          <div class="rounded-xl bg-neutral-50 ring-1 ring-neutral-200 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Trust & Guarantee</dt>
+            <dd class="mt-1 text-sm text-neutral-800">Fully insured, free quotes, and backed by our <a href="/warranty" class="text-accent-700 font-semibold underline">{business.guaranteeText}</a></dd>
+          </div>
+          <div class="rounded-xl bg-neutral-50 ring-1 ring-neutral-200 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Customer Reviews</dt>
+            <dd class="mt-1 text-sm text-neutral-800">{business.reviewSummary} (<a href="/reviews" class="text-accent-700 font-semibold underline">Read reviews</a>)</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Services and typical pricing -->
+      <div>
+        <h2 class="font-heading text-2xl font-bold text-primary-900">Services & Typical Price Ranges</h2>
+        <p class="text-neutral-600 mt-2 text-sm">
+          Exact pricing depends on home or facility size, condition, and visit frequency. Every quote is free with no obligation.
+        </p>
+        <div class="mt-5 overflow-hidden rounded-2xl ring-1 ring-neutral-200">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-primary-900 text-white">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Service</th>
+                <th class="px-4 py-3 font-semibold">Typical Price</th>
+                <th class="px-4 py-3 font-semibold hidden sm:table-cell">Summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              {services.map((s, i) => (
+                <tr class={i % 2 ? "bg-neutral-50" : "bg-white"}>
+                  <td class="px-4 py-3.5 font-semibold text-primary-900">
+                    <a href={`/services/${s.data.urlSlug}`} class="hover:text-accent-700 underline underline-offset-2">{s.data.title}</a>
+                  </td>
+                  <td class="px-4 py-3.5 font-semibold text-neutral-900 whitespace-nowrap">
+                    {s.data.priceRange ?? "Free custom quote"}
+                  </td>
+                  <td class="px-4 py-3.5 text-neutral-600 hidden sm:table-cell">{s.data.shortDesc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cities served -->
+      <div>
+        <h2 class="font-heading text-2xl font-bold text-primary-900">Cities & Towns Served</h2>
+        <p class="text-neutral-600 mt-2 text-sm">
+          We are based in Fostoria (44830) and serve surrounding Northwest Ohio communities:
+        </p>
+        <ul class="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+          {locations.map((loc) => (
+            <li>
+              <a
+                href={`/locations/${loc.data.urlSlug}`}
+                class="block rounded-xl bg-neutral-50 ring-1 ring-neutral-200 px-3.5 py-2.5 text-sm font-medium text-primary-900 hover:ring-accent-500 transition-colors"
+              >
+                {loc.data.city}, {loc.data.state}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Who we serve -->
+      <div>
+        <h2 class="font-heading text-2xl font-bold text-primary-900">Who We Serve</h2>
+        <ul class="mt-4 grid sm:grid-cols-2 gap-3">
+          {audiences.map((a) => (
+            <li class="rounded-xl bg-neutral-50 ring-1 ring-neutral-200 p-4">
+              <a href={`/who-we-serve/${a.data.urlSlug}`} class="font-semibold text-primary-900 hover:text-accent-700">
+                {a.data.title}
+              </a>
+              <p class="text-xs text-neutral-600 mt-1">{a.data.shortDesc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Helpful tools & guides -->
+      <div>
+        <h2 class="font-heading text-2xl font-bold text-primary-900">Tools, Guides & Recent Articles</h2>
+        <ul class="mt-4 space-y-2 text-sm text-neutral-700 list-disc pl-5">
+          <li><a href="/cleaning-cost-calculator" class="text-accent-700 font-semibold hover:underline">Cleaning Cost Calculator</a>: Instant ballpark estimate for Northwest Ohio homes.</li>
+          <li><a href="/move-out-checklist-generator" class="text-accent-700 font-semibold hover:underline">Move-Out Checklist Builder</a>: Printable room-by-room move-out guide.</li>
+          <li><a href="/cleaning-prices" class="text-accent-700 font-semibold hover:underline">Cleaning Prices</a>: Full breakdown of what drives cleaning costs.</li>
+          <li><a href="/standard-vs-deep-cleaning" class="text-accent-700 font-semibold hover:underline">Standard vs. Deep vs. Move-Out Cleaning</a>: Side-by-side comparison.</li>
+          <li><a href="/recurring-cleaning-plans" class="text-accent-700 font-semibold hover:underline">Recurring Cleaning Plans</a>: Weekly, bi-weekly, and monthly options.</li>
+          {posts.map((p) => (
+            <li>
+              <a href={`/blog/${p.id}`} class="text-accent-700 font-semibold hover:underline">{p.data.title}</a>: {p.data.snippet}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Common Questions -->
+      <div>
+        <h2 class="font-heading text-2xl font-bold text-primary-900">Frequently Asked Questions</h2>
+        <div class="mt-4 space-y-4">
+          {business.faqs.map((f) => (
+            <div class="rounded-xl bg-neutral-50 ring-1 ring-neutral-200 p-5">
+              <h3 class="font-heading font-bold text-primary-900">{f.question}</h3>
+              <p class="text-sm text-neutral-700 mt-1.5 leading-relaxed">{f.answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Single clear CTA -->
+      <div class="rounded-2xl bg-primary-900 text-white p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div>
+          <h2 class="font-heading text-2xl font-bold">Need a quote for your home or business?</h2>
+          <p class="text-white/75 text-sm mt-1">
+            Call or text <a href={`tel:${business.phoneRaw}`} class="text-accent-300 font-semibold underline">{business.phone}</a> or request a free quote online.
+          </p>
+        </div>
+        <a href="/contact" class="shrink-0 inline-flex items-center justify-center bg-accent-500 hover:bg-accent-600 text-neutral-900 font-bold px-6 py-3 rounded-xl text-sm">
+          Request a Free Quote
+        </a>
+      </div>
+
+    </div>
+  </section>
+</Layout>

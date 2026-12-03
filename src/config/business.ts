@@ -7,7 +7,7 @@ export const business = {
   name: "O.C.D. Precision Cleaning",
   tagline: "Obsessively Clean. Professionally Done.",
   niche: "Cleaning Services",          // e.g. "HVAC", "Roofing", "Plumbing", "Lawn Care"
-  yearFounded: 0,                  // used in "X years in business" stats
+  yearFounded: 2026,               // used in schema foundingDate and stats
   licenseNumber: "",               // show on About / footer (set "" to hide)
 
   // ── Contact ──
@@ -16,7 +16,7 @@ export const business = {
   // Optional. If `phone` above is a call-tracking number (for example a rented-site or ad number),
   // put the business's REAL main line here. Search engines (the LocalBusiness data) will use it, so it
   // matches the Google Business Profile. Leave "" to use `phone`. Format it the same way as `phone`.
-  schemaPhone: "",
+  schemaPhone: "(567) 208-0454",
   email: "ocdprecisioncleaning@gmail.com",
 
   // ── Hours (optional) ──
@@ -44,7 +44,7 @@ export const business = {
   placeId: "ChIJ9YmQTPfAZ2YRmp6o9a61uNM",      // e.g. "ChIJN1t_tDeuEmsRUsoyG83frY4"
   // Optional: your Google Maps listing link (Google Maps > your business > Share > copy link).
   // Added to the search-engine data so Google can connect this site to your listing. "" to skip.
-  googleMapsUrl: "",
+  googleMapsUrl: "https://share.google/oTirmZFj79YiOjIFA",
 
   // ── Hero photo (optional) ──
   // A wide photo of your work for the top of the home page, saved in public/images/ (WebP, about 1600px wide).
@@ -63,10 +63,10 @@ export const business = {
   // ── Social ──
   socials: {
     facebook:  "https://www.facebook.com/profile.php?id=61588155522814",   // full URL: https://facebook.com/yourbusiness
-    instagram: "",   // full URL: https://instagram.com/yourbusiness
-    google:    "",   // Google Business Profile URL (for review link CTA)
-    nextdoor:  "",   // Nextdoor business page URL
-    tiktok:    "",   // full URL: https://tiktok.com/@yourbusiness
+    instagram: "https://www.instagram.com/o.c.d.precisioncleaningg/",   // full URL: https://instagram.com/yourbusiness
+    google:    "https://share.google/oTirmZFj79YiOjIFA",   // Google Business Profile URL
+    nextdoor:  "https://nextdoor.com/page/ocd-precision-cleaning/",   // Nextdoor business page URL
+    tiktok:    "https://www.tiktok.com/@o.c.d.precision.c",   // full URL: https://tiktok.com/@yourbusiness
     youtube:   "",   // full URL: https://youtube.com/@yourbusiness
   },
 

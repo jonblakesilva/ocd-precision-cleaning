@@ -1,0 +1,69 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHeader from "@/components/pageheader.astro";
+import { business } from "@/config/business";
+
+const lastUpdated = new Date().toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "America/Detroit",
+});
+---
+
+<Layout
+  title="Accessibility Statement"
+  description={`Accessibility Statement for ${business.name}. Learn about our commitment to making our website easy to use for all visitors across Northwest Ohio.`}
+>
+  <PageHeader
+    eyebrow="Accessibility"
+    title="Accessibility Statement"
+    subtitle={`Our commitment to a clear, usable website for every visitor. Last updated: ${lastUpdated}.`}
+    crumbs={[{ label: "Accessibility" }]}
+  />
+
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="prose prose-neutral max-w-none">
+
+        <p>
+          {business.name} ({business.legalName}) is committed to ensuring digital accessibility for people with disabilities.
+          We continually work to improve the user experience for everyone and apply relevant accessibility standards across our website.
+        </p>
+
+        <h2>Accessibility Standards</h2>
+        <p>
+          We aim to conform to the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. These guidelines explain how to make web content more accessible for people with a wide range of abilities, including visual, auditory, motor, and cognitive needs.
+        </p>
+
+        <h2>Measures We Take</h2>
+        <p>To keep our website accessible and easy to navigate, we focus on:</p>
+        <ul>
+          <li>Clear, logical heading structure on every page for screen readers</li>
+          <li>Descriptive alternative text on meaningful images</li>
+          <li>High color contrast between text and backgrounds for readability</li>
+          <li>Keyboard-accessible navigation links, menus, and interactive controls</li>
+          <li>Readable fonts and responsive layouts that scale cleanly on phones, tablets, and desktops</li>
+          <li>Plain-English labels on forms and buttons</li>
+        </ul>
+
+        <h2>Third-Party Content</h2>
+        <p>
+          Some features on our site, such as embedded quote forms, booking calendars, review widgets, or chat tools, are provided by third-party platforms. While we cannot directly control the code of third-party services, we choose partners that prioritize usability and we are always glad to help you directly by phone, text, or email if any widget gives you trouble.
+        </p>
+
+        <h2>Need Help or Found an Issue?</h2>
+        <p>
+          If you have difficulty viewing any page, using a form, or booking a cleaning quote, please reach out to us directly. We will gladly provide any information or quote over the phone, by text, or by email, and we welcome feedback so we can fix accessibility issues quickly.
+        </p>
+        <ul>
+          <li><strong>Call or text:</strong> <a href={`tel:${business.phoneRaw}`}>{business.phone}</a></li>
+          <li><strong>Email:</strong> <a href={`mailto:${business.email}`}>{business.email}</a></li>
+          <li><strong>Hours:</strong> Monday to Friday, 8:00 AM to 6:00 PM; Saturday, 9:00 AM to 3:00 PM</li>
+          <li><strong>Online contact form:</strong> <a href="/contact">Request a free quote</a></li>
+        </ul>
+
+      </div>
+    </div>
+  </section>
+</Layout>

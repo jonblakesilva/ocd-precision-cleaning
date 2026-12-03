@@ -1,6 +1,7 @@
 ---
 import { business } from "@/config/business";
 import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
 
 const services = (await getCollection("services", ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order);
@@ -8,7 +9,14 @@ const services = (await getCollection("services", ({ data }) => !data.draft))
 const locations = (await getCollection("locations", ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order);
 
-const year = new Date().getFullYear();
+const now = new Date();
+const year = now.getFullYear();
+const lastUpdated = now.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "America/Detroit",
+});
 
 const companyLinks = [
   { title: "About Us",      path: "/about" },
@@ -89,24 +97,41 @@ const companyLinks = [
         </div>
 
         <!-- Social links -->
-        {(business.socials.facebook || business.socials.instagram) && (
-          <div class="flex gap-3 mt-6">
+        {(business.socials.facebook || business.socials.instagram || business.socials.tiktok || business.socials.nextdoor || business.socials.google) && (
+          <div class="flex flex-wrap gap-3 mt-6">
             {business.socials.facebook && (
               <a href={business.socials.facebook} target="_blank" rel="noopener noreferrer"
                 class="w-8 h-8 bg-white/10 hover:bg-accent-500 rounded-lg flex items-center justify-center transition-colors"
                 aria-label="Facebook">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
-                </svg>
+                <Icon name="simple-icons:facebook" class="w-4 h-4" />
               </a>
             )}
             {business.socials.instagram && (
               <a href={business.socials.instagram} target="_blank" rel="noopener noreferrer"
                 class="w-8 h-8 bg-white/10 hover:bg-accent-500 rounded-lg flex items-center justify-center transition-colors"
                 aria-label="Instagram">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-                </svg>
+                <Icon name="simple-icons:instagram" class="w-4 h-4" />
+              </a>
+            )}
+            {business.socials.tiktok && (
+              <a href={business.socials.tiktok} target="_blank" rel="noopener noreferrer"
+                class="w-8 h-8 bg-white/10 hover:bg-accent-500 rounded-lg flex items-center justify-center transition-colors"
+                aria-label="TikTok">
+                <Icon name="simple-icons:tiktok" class="w-4 h-4" />
+              </a>
+            )}
+            {business.socials.nextdoor && (
+              <a href={business.socials.nextdoor} target="_blank" rel="noopener noreferrer"
+                class="w-8 h-8 bg-white/10 hover:bg-accent-500 rounded-lg flex items-center justify-center transition-colors"
+                aria-label="Nextdoor">
+                <Icon name="simple-icons:nextdoor" class="w-4 h-4" />
+              </a>
+            )}
+            {business.socials.google && (
+              <a href={business.socials.google} target="_blank" rel="noopener noreferrer"
+                class="w-8 h-8 bg-white/10 hover:bg-accent-500 rounded-lg flex items-center justify-center transition-colors"
+                aria-label="Google Business Profile">
+                <Icon name="simple-icons:google" class="w-4 h-4" />
               </a>
             )}
           </div>
@@ -177,17 +202,20 @@ const companyLinks = [
 
   <!-- Bottom bar -->
   <div class="border-t border-white/10">
-    <div class="max-w-(--breakpoint-xl) mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="max-w-(--breakpoint-xl) mx-auto px-5 py-5 flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left">
       <p class="text-white/60 text-xs">
-        © {year} {business.legalName}. All rights reserved.
+        © {year} {business.legalName}. All rights reserved. · Site last updated: {lastUpdated}
       </p>
-      <div class="flex gap-5">
-        <a href="/privacy" class="text-white/60 hover:text-white/70 text-xs transition-colors">Privacy Policy</a>
-        <a href="/terms" class="text-white/60 hover:text-white/70 text-xs transition-colors">Terms of Service</a>
-        <a href={business.clientPortalUrl} class="text-white/60 hover:text-white/70 text-xs transition-colors" rel="noopener">Client Portal</a>
-        <a href="/sitemap-index.xml" class="text-white/60 hover:text-white/70 text-xs transition-colors">Sitemap</a>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/privacy" class="text-white/60 hover:text-white/80 text-xs transition-colors">Privacy Policy</a>
+        <a href="/terms" class="text-white/60 hover:text-white/80 text-xs transition-colors">Terms of Service</a>
+        <a href="/accessibility" class="text-white/60 hover:text-white/80 text-xs transition-colors">Accessibility</a>
+        <a href="/ai-info" class="text-white/60 hover:text-white/80 text-xs transition-colors">AI Info</a>
+        <a href="/llms.txt" class="text-white/60 hover:text-white/80 text-xs transition-colors">llms.txt</a>
+        <a href={business.clientPortalUrl} class="text-white/60 hover:text-white/80 text-xs transition-colors" rel="noopener">Client Portal</a>
+        <a href="/sitemap-index.xml" class="text-white/60 hover:text-white/80 text-xs transition-colors">Sitemap</a>
       </div>
-      <a href="https://theleadventure.com" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-white/60 text-xs transition-colors">
+      <a href="https://theleadventure.com" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-white/80 text-xs transition-colors">
         Built by The Lead Venture
       </a>
     </div>

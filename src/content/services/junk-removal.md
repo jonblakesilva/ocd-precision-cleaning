@@ -8,8 +8,8 @@ metaDescription: "Junk removal and trash-outs in Fostoria and Northwest Ohio. Fu
 icon: "lucide:trash-2"
 order: 9
 image:
-  src: "/images/ocd-junk-removal-cleanout.webp"
-  alt: "Cluttered room being cleared during a junk removal and trash-out in Northwest Ohio"
+  src: "/images/ocd-blog-garage-basement-estate-cleanouts.webp"
+  alt: "Cleaning crew sweeping concrete floor and wiping workbench after a junk removal and garage cleanout in Fostoria and Northwest Ohio"
 priceRange: "$100 to $230"
 benefits:
   - "Full removal"

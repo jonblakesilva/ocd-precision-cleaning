@@ -47,7 +47,7 @@ This queue feeds the **Weekly SEO Blog Publisher** automation (runs every Monday
   - Links to: `/services/deep-cleaning`, `/services/residential-cleaning`, `/locations/perrysburg-oh`, `/locations/maumee-oh`
   - Category: `Cleaning Tips`
 
-- [ ] **Garage, Basement & Estate Cleanouts: When to Hire Junk Removal Plus Deep Cleaning**
+- [x] **Garage, Basement & Estate Cleanouts: When to Hire Junk Removal Plus Deep Cleaning** *(Published 2026-12-14 as `garage-basement-estate-cleanouts-fostoria-findlay.md` + GBP post in `client/gmb-posts/2026-12-14-garage-basement-estate-cleanouts-fostoria-findlay.md`)*
   - Target keyword: `junk removal fostoria ohio`, `trash out cleaning service findlay`
   - Links to: `/services/junk-removal`, `/services/move-in-out-cleaning`, `/locations/fostoria-oh`, `/cleaning-prices`
   - Category: `Cleanouts`

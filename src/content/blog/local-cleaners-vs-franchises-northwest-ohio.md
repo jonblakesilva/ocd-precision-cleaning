@@ -75,4 +75,4 @@ Visit our [reviews page](/reviews) to read verified feedback from homeowners, re
 
 ## Experience the local difference
 
-Ready to switch from rushed or unreliable cleaners to a hometown team that treats your space like their own? Call or text **(567) 806-1698** for a free quote, or [book your free estimate online](/contact).
+Ready to switch from rushed or unreliable cleaners to a hometown team that treats your space like their own? Call or text **(567) 806-1698** for a free quote, or [request a free quote online](/contact).

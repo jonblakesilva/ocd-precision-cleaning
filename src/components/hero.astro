@@ -163,7 +163,7 @@ const webhookUrl = formProvider === "embed" ? (import.meta.env.PUBLIC_GHL_WEBHOO
           result.classList.remove("hidden");
           if (res.ok) {
             result.className = "text-center py-2 text-sm font-medium text-green-600";
-            result.textContent = "✓ Received! We'll be in touch soon.";
+            result.textContent = "Thank you for reaching out! We've received your request, and a member of our team will contact you directly to discuss your needs and coordinate scheduling.";
             form.reset();
             window.posthog?.capture("quote_submitted", { form: "hero-form", page: location.pathname });
           } else {

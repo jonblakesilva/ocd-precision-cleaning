@@ -36,7 +36,9 @@ const buttonText = {
   links: "Send Message",
 }[variant];
 const success =
-  variant === "survey" ? "Thank you. We read every answer." : "Thanks, we got it. We will be in touch soon.";
+  variant === "survey"
+    ? "Thank you. We read every answer."
+    : "Thank you for reaching out! We've received your request, and a member of our team will contact you directly to discuss your needs and coordinate scheduling.";
 const track = variant === "contact" || variant === "quote" || variant === "quiz" ? "quote_submitted" : "";
 ---
 

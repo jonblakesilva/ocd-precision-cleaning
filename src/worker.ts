@@ -166,6 +166,7 @@ async function handleLead(request: Request, env: Env): Promise<Response> {
     email: validEmail ? rawEmail.toLowerCase() : "",
     service: String(data.service ?? "").trim(),
     city: String(data.city ?? "").trim(),
+    service_address: String(data.service_address ?? "").trim(),
     message: String(data.message ?? "").trim(),
     sms_consent: Boolean(data.sms_consent),
     source: String(data.source ?? "Website Form").trim(),

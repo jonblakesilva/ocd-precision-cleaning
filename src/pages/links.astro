@@ -18,7 +18,7 @@ const socials = [
 
 <Layout
   title="Links"
-  description={`Book, call, text or learn more about ${business.name}.`}
+  description={`Request a free quote, call, text or learn more about ${business.name}.`}
   noindex
   minimal
 >
@@ -33,7 +33,7 @@ const socials = [
       </div>
 
       <div class="space-y-3">
-        <a href={business.bookingUrl} class={`${btn} bg-accent-500 hover:bg-accent-600 text-neutral-900`}>Book a free estimate</a>
+        <a href="#inquiry-form" class={`${btn} bg-accent-500 hover:bg-accent-600 text-neutral-900`}>Request a Free Quote</a>
         <a href={`tel:${business.phoneRaw}`} class={light}>Call {business.phone}</a>
         <a href={`sms:+1${business.phoneRaw}`} class={light}>Text us</a>
         <a href="/quiz" class={light}>Take the 60-second quiz</a>
@@ -55,8 +55,8 @@ const socials = [
         </div>
       )}
 
-      <div class="bg-white rounded-2xl p-6 mt-10">
-        <h2 class="font-heading text-xl font-bold text-primary-900 mb-4">Send us a message</h2>
+      <div id="inquiry-form" class="bg-white rounded-2xl p-6 mt-10">
+        <h2 class="font-heading text-xl font-bold text-primary-900 mb-4">Submit an Inquiry</h2>
         <FormEmbed slot="linksContactEmbed" />
       </div>
 

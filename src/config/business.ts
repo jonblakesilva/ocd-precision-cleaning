@@ -53,10 +53,8 @@ export const business = {
   heroImageAlt: "The three owners of O.C.D. Precision Cleaning, a house cleaning company serving Fostoria and Northwest Ohio",
 
   // ── Links used by /quiz, /survey and /links ──
-  // bookingUrl: your online booking calendar (free estimate). Used by the quiz result screen and /links.
   // reviewUrl:  your direct Google review link (Google Business Profile > "Ask for reviews" > copy link).
   // storeUrl:   optional. Leave "" and the "Visit our store" button on /links is hidden.
-  bookingUrl: "https://links.ocdprecisioncleaning.com/booking/OCD-Cleaning",
   reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJ9YmQTPfAZ2YRmp6o9a61uNM",
   storeUrl: "",
 
@@ -128,7 +126,7 @@ export const business = {
   // Shown in the FAQ section of the home page. Leave [] to use the built-in default questions.
   // Edit these so every answer is true for your business. Never promise a result you cannot back up.
   faqs: [
-    { question: "Do you offer free quotes?", answer: "Yes. Call or text (567) 806-1698, book a time online, or fill out the quote form. Quotes are free and there is no obligation." },
+    { question: "Do you offer free quotes?", answer: "Yes. Call or text (567) 806-1698 or submit an inquiry through our online form. Quotes are free and there is no obligation." },
     { question: "What cleaning services do you offer?", answer: "Residential cleaning, deep cleaning, move-in and move-out cleaning, apartment cleaning, recurring cleaning, commercial cleaning, Airbnb turnovers, property maintenance and unit turns, and junk removal and trash-outs." },
     { question: "What areas do you serve?", answer: "We are based in Fostoria and clean homes and businesses in Findlay, Tiffin, Bowling Green, Toledo, Perrysburg, Maumee, Sylvania, Fremont, Port Clinton and the towns in between." },
     { question: "Are you insured?", answer: "Yes. O.C.D. Precision Cleaning is fully insured, so you can feel good before every job begins." },

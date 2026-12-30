@@ -57,7 +57,7 @@ Whether you're walking into a new home or leaving one behind, O.C.D. Precision C
 
 ## What to expect
 
-1. **Book Your Clean:** Call or text (567) 806-1698 with your move date and the type of property.
+1. **Request Service:** Call or text (567) 806-1698 or [submit an inquiry](/contact) with your move-out details and the type of property.
 2. **Confirm Details:** We confirm the scope, access, and any specific requirements from landlords or property managers.
 3. **Professional Clean:** Our team cleans the entire space using a detailed move-in/move-out checklist.
 4. **Ready for Next Steps:** The space is spotless and ready, for you to unpack, or for the next tenant or deposit inspection.

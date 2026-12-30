@@ -82,4 +82,4 @@ Yes. We clean homes across Fostoria, Findlay, Tiffin, Bowling Green, Toledo and 
 
 ## Let us handle the holiday cleaning
 
-O.C.D. Precision Cleaning can deep clean your home before guests arrive, so you can focus on family. Call or text **(567) 806-1698** for a free quote, or [book online](/contact).
+O.C.D. Precision Cleaning can deep clean your home before guests arrive, so you can focus on family. Call or text **(567) 806-1698** for a free quote, or [submit an inquiry online](/contact).

@@ -19,11 +19,10 @@ import { business } from "@/config/business";
       </div>
 
       <h1 class="font-heading text-4xl font-bold text-primary-900 mb-4">
-        Message Received!
+        Request Received!
       </h1>
       <p class="text-neutral-600 text-lg leading-relaxed mb-8">
-        Thank you for contacting {business.name}. We've received your request and will
-        get back to you within one business day, usually much sooner.
+        Thank you for reaching out! We've received your request, and a member of our team will contact you directly to discuss your needs and coordinate scheduling.
       </p>
 
       <!-- What happens next -->
@@ -31,9 +30,9 @@ import { business } from "@/config/business";
         <h2 class="font-semibold text-primary-900 text-base mb-4">What happens next:</h2>
         <ol class="space-y-3">
           {[
-            "We'll review your request and reach out by phone or email.",
-            "We'll schedule a time to provide your free, no-obligation estimate.",
-            "You'll receive a clear, itemized quote, no hidden fees.",
+            "We'll review your inquiry and reach out directly by phone, text, or email.",
+            "We'll discuss your needs, answer your questions, and coordinate scheduling with you.",
+            "You'll receive a clear, free quote with no hidden fees.",
           ].map((step, i) => (
             <li class="flex items-start gap-3 text-sm text-neutral-600">
               <span class="w-6 h-6 bg-primary-900 text-white rounded-full flex items-center justify-center text-xs font-bold shrink-0">

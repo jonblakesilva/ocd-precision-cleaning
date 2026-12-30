@@ -119,7 +119,7 @@ const webhookUrl = import.meta.env.PUBLIC_GHL_WEBHOOK_URL ?? "";
           result.classList.remove("hidden");
           if (res.ok) {
             result.className = "text-center py-2 text-sm font-medium text-green-600";
-            result.textContent = "✓ Message sent! We'll be in touch within one business day.";
+            result.textContent = "Thank you for reaching out! We've received your request, and a member of our team will contact you directly to discuss your needs and coordinate scheduling.";
             form.reset();
             window.posthog?.capture("quote_submitted", { form: "contact-form", page: location.pathname });
           } else {

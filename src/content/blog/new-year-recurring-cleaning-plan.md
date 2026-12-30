@@ -66,4 +66,4 @@ Yes. We offer recurring [commercial cleaning](/services/commercial-cleaning) for
 
 ## Start the year clean
 
-O.C.D. Precision Cleaning sets up recurring cleaning for homes in Fostoria, Findlay, Tiffin, Bowling Green, Toledo and across Northwest Ohio. Call or text **(567) 806-1698** to book your free walkthrough.
+O.C.D. Precision Cleaning sets up recurring cleaning for homes in Fostoria, Findlay, Tiffin, Bowling Green, Toledo and across Northwest Ohio. Call or text **(567) 806-1698** or [request a free quote](/contact) to get started.

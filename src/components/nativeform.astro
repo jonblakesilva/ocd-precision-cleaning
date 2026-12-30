@@ -15,7 +15,10 @@ const id = formId ?? `ocd-${variant}-form`;
 const isCompact = variant === "hero" || variant === "links";
 const isCareers = variant === "careers";
 const turnstileAction = isCareers ? "careers" : "quote";
-const submitLabel = isCareers ? "Submit Application →" : isCompact ? "Get My Free Quote →" : "Request My Free Quote →";
+const submitLabel = isCareers ? "Submit Application →" : isCompact ? "Request a Free Quote →" : "Submit Inquiry →";
+const successMessage = isCareers
+  ? "Thank you for applying! We've received your application and will be in touch soon."
+  : "Thank you for reaching out! We've received your request, and a member of our team will contact you directly to discuss your needs and coordinate scheduling.";
 const sourceLabel =
   variant === "hero"
     ? "Website - Hero Quote Form"
@@ -37,6 +40,7 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neu
   action="/api/lead"
   data-ocd-native-form
   data-form-source={sourceLabel}
+  data-success-message={successMessage}
   data-turnstile-sitekey={turnstileSitekey}
   data-turnstile-action={turnstileAction}
   class="space-y-4"
@@ -110,7 +114,7 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neu
   ) : (
     <div class="grid sm:grid-cols-2 gap-3.5">
       <div>
-        <label for={`${id}-service`} class={labelClass}>Service Needed *</label>
+        <label for={`${id}-service`} class={labelClass}>Service Requested *</label>
         <select id={`${id}-service`} name="service" required class={inputClass}>
           <option value="" disabled selected>Select a service</option>
           {services.map((s) => (
@@ -132,25 +136,37 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neu
     </div>
   )}
 
-  {!isCompact && (
+  {!isCareers && (
     <div>
-      <label for={`${id}-message`} class={labelClass}>
-        {isCareers ? "Experience & Availability *" : "Tell Us About Your Space (Optional)"}
-      </label>
-      <textarea
-        id={`${id}-message`}
-        name="message"
-        rows={isCareers ? 4 : 3}
-        required={isCareers}
-        placeholder={
-          isCareers
-            ? "Share your past cleaning or work experience, reliable transportation, and preferred hours..."
-            : "Approx. bedrooms/bathrooms, preferred day, or any special focus areas..."
-        }
-        class={`${inputClass} resize-none`}
-      ></textarea>
+      <label for={`${id}-address`} class={labelClass}>Service Address (If Applicable)</label>
+      <input
+        id={`${id}-address`}
+        type="text"
+        name="service_address"
+        autocomplete="street-address"
+        placeholder="123 Main St, Fostoria, OH 44830"
+        class={inputClass}
+      />
     </div>
   )}
+
+  <div>
+    <label for={`${id}-message`} class={labelClass}>
+      {isCareers ? "Experience & Availability *" : "Additional Details or Message (Optional)"}
+    </label>
+    <textarea
+      id={`${id}-message`}
+      name="message"
+      rows={isCareers ? 4 : isCompact ? 2 : 3}
+      required={isCareers}
+      placeholder={
+        isCareers
+          ? "Share your past cleaning or work experience, reliable transportation, and preferred hours..."
+          : "Tell us about your space, approximate bedrooms/bathrooms, or any special focus areas..."
+      }
+      class={`${inputClass} resize-none`}
+    ></textarea>
+  </div>
 
   <!-- Unticked A2P-compliant SMS consent checkbox -->
   <label for={`${id}-sms`} class="flex items-start gap-2.5 text-xs text-neutral-600 leading-relaxed cursor-pointer">
@@ -162,7 +178,7 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neu
       class="mt-0.5 h-4 w-4 rounded border-neutral-300 text-primary-900 focus:ring-accent-500 shrink-0"
     />
     <span>
-      I agree to receive text messages from {business.name} about my quote, scheduling, and appointment reminders. Message and data rates may apply. See our <a href="/privacy" class="underline text-primary-900">Privacy Policy</a> and <a href="/terms" class="underline text-primary-900">Terms</a>.
+      I agree to receive text messages from {business.name} about my inquiry and quote request. Message and data rates may apply. See our <a href="/privacy" class="underline text-primary-900">Privacy Policy</a> and <a href="/terms" class="underline text-primary-900">Terms</a>.
     </span>
   </label>
 
@@ -316,6 +332,7 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neu
             email: payload.email,
             service: payload.service,
             city: payload.city,
+            service_address: payload.service_address,
             message: payload.message,
           }));
           if (draftBadge) {
@@ -332,7 +349,7 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neu
         const emailOk = emailInput ? isRealEmail(emailInput.value) : false;
         if (!phoneOk && !emailOk) return;
         const payload = collectPayload(true);
-        const sig = JSON.stringify([payload.first_name, payload.last_name, payload.phone, payload.email, payload.service, payload.city, payload.message]);
+        const sig = JSON.stringify([payload.first_name, payload.last_name, payload.phone, payload.email, payload.service, payload.city, payload.service_address, payload.message]);
         if (sig === lastPartialSig) return;
         lastPartialSig = sig;
         const body = JSON.stringify(payload);
@@ -450,7 +467,7 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-neu
             });
             if (status) {
               status.className = "rounded-xl p-4 text-sm font-semibold text-center bg-green-50 text-green-800 border border-green-200";
-              status.textContent = "Thanks! We received your request and will reach out shortly.";
+              status.textContent = form.dataset.successMessage || "Thank you for reaching out! We've received your request, and a member of our team will contact you directly to discuss your needs and coordinate scheduling.";
               status.classList.remove("hidden");
             }
             form.reset();

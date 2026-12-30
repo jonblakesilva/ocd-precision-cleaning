@@ -52,7 +52,7 @@ This queue feeds the **Weekly SEO Blog Publisher** automation (runs every Monday
   - Links to: `/services/junk-removal`, `/services/move-in-out-cleaning`, `/locations/fostoria-oh`, `/cleaning-prices`
   - Category: `Cleanouts`
 
-- [ ] **How to Prepare Your Home Before Your Cleaning Team Arrives**
+- [x] **How to Prepare Your Home Before Your Cleaning Team Arrives** *(Published 2026-12-30 as `how-to-prepare-for-house-cleaners.md` + GBP post in `client/gmb-posts/2026-12-30-how-to-prepare-for-house-cleaners.md`)*
   - Target keyword: `how to prepare for house cleaners`, `house cleaning tips sylvania oh`
   - Links to: `/services/residential-cleaning`, `/services/recurring-cleaning`, `/locations/sylvania-oh`, `/warranty`
   - Category: `Homeowner Guide`

@@ -80,7 +80,7 @@ export const business = {
   // Extra links shown in the footer.
   clientPortalUrl: "https://clientportal.ocdprecisioncleaning.com/",
   // Live chat bubble (from the CRM). "" turns it off. Loaded after the page settles so it never slows the first paint.
-  chatWidgetId: "6a7d18e88ce6e21783e69da9",
+  chatWidgetId: "",
   // CRM external form/visitor tracking script id (links.ocdprecisioncleaning.com/js/external-tracking.js). "" turns it off.
   externalTrackingId: "tk_643a60488001428dac93100af6bf1690",
   // Reviews widget shown on the home and /reviews pages. "" hides it.
